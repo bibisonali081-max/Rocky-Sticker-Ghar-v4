@@ -14,19 +14,10 @@ jobs:
           node-version: '20'
 
       - uses: actions/setup-java@v4
+        id: java
         with:
           distribution: 'temurin'
           java-version: '17'
-
-      - name: Cache Gradle packages
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('android/**/*.gradle*', 'android/**/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
 
       - name: Prepare web assets
         run: |
@@ -40,26 +31,30 @@ jobs:
         run: |
           if [ ! -f package.json ]; then
             npm init -y
-            npm install @capacitor/core @capacitor/cli @capacitor/android
+            npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
             npx cap init "Rocky Sticker Ghar" "com.rockystickerghar.v4" --web-dir www
             npx cap add android
           else
-            npm install
+            npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
             npx cap sync android
           fi
 
-      - name: Force Java 17 in Gradle builds
+      - name: Force Java 17 in Capacitor and Gradle
         run: |
+          JAVA17_PATH="${{ steps.java.outputs.path }}"
+          echo "org.gradle.java.home=$JAVA17_PATH" >> android/gradle.properties
           python3 - <<'PY'
           from pathlib import Path
-          for p in Path('android').rglob('build.gradle'):
+          for p in Path('android').rglob('*.gradle'):
               txt = p.read_text(encoding='utf-8')
               txt = txt.replace('JavaVersion.VERSION_21', 'JavaVersion.VERSION_17')
+              txt = txt.replace('VERSION_21', 'VERSION_17')
               p.write_text(txt, encoding='utf-8')
           PY
 
       - name: Build Debug APK
         env:
+          JAVA_HOME: ${{ steps.java.outputs.path }}
           GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx2560m"
         run: |
           cd android
