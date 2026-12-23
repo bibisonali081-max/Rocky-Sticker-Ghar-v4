@@ -23,9 +23,14 @@ jobs:
         run: |
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap init "Rocky Sticker Ghar v4" "com.rockystickerghar.v4" --web-dir .
+          mkdir -p www
+          cp index.html www/
+          [ -f logo.png ] && cp logo.png www/ || true
+          [ -f manifest-v4.json ] && cp manifest-v4.json www/ || true
+          [ -f owner.jpg ] && cp owner.jpg www/ || true
+          npx cap init "Rocky Sticker Ghar v4" "com.rockystickerghar.v4" --web-dir www
           npx cap add android
-          npx cap copy android
+          npx cap sync android
 
       - name: Apply custom app icon and splash from logo.png
         run: |
@@ -46,7 +51,7 @@ jobs:
             for d in res.glob('drawable*'):
                 splash = d / 'splash.png'
                 if splash.exists():
-                    shutil.copyfile(logo, splash)
+                            shutil.copyfile(logo, splash)
             PY
           fi
 
