@@ -93,6 +93,33 @@
     .row-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
     .row-item:last-child { border-bottom: none; }
     .thumb { width: 52px; height: 52px; border-radius: 11px; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
+    .avatar-chip {
+      width: 52px; height: 52px; border-radius: 11px; background: rgba(20,184,166,.18);
+      border: 1px solid var(--line); color: #5eead4; display: flex; align-items: center;
+      justify-content: center; font-weight: 800; font-size: 1.15rem; flex-shrink: 0;
+    }
+
+    .pos-toolbar { display: flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+    .pos-toolbar input { border: none; background: transparent; margin: 0; padding: 6px; flex: 1; min-width: 120px; }
+    .pos-toolbar button { width: auto; padding: 6px 10px; border-radius: 999px; }
+    .pos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+    .pos-card {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .pos-card img, .pos-card .pos-ph {
+      width: 100%; height: 92px; border-radius: 10px; object-fit: cover;
+      background: rgba(20,184,166,.14); display: flex; align-items: center; justify-content: center;
+      color: #5eead4; font-weight: 800; font-size: 1.5rem;
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 5px; }
+    .qty-ctrl button { width: 30px; padding: 5px 0; }
+    .qty-ctrl span { min-width: 22px; text-align: center; font-weight: 800; }
+    .badge-match { display: inline-block; font-size: .7rem; background: rgba(245,158,11,.2); color: #fcd34d; padding: 2px 6px; border-radius: 999px; }
+
+    .cap-alert { padding: 14px; border-radius: 16px; border: 1px solid var(--line); margin-bottom: 12px; }
+    .cap-alert.ok-box { background: rgba(34,197,94,.14); border-color: var(--ok); }
+    .cap-alert.warn-box { background: rgba(239,68,68,.16); border-color: var(--danger); }
 
     .sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; margin-top: 10px; }
     .sticker { background: #fff; color: #071b20; border-radius: 10px; padding: 10px; text-align: center; border: 1px dashed #0f766e; }
@@ -101,9 +128,9 @@
     nav.dock {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       background: var(--surface); border-top: 1px solid var(--line);
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; gap: 4px;
+      display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px; gap: 3px;
     }
-    nav.dock button { background: transparent; color: var(--muted); font-size: .78rem; padding: 8px 4px; border-radius: 10px; }
+    nav.dock button { background: transparent; color: var(--muted); font-size: .72rem; padding: 8px 2px; border-radius: 10px; }
     nav.dock button.active { background: rgba(20,184,166,.22); color: #5eead4; }
 
     .modal { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,.74); display: flex; align-items: center; justify-content: center; padding: 14px; }
@@ -178,7 +205,7 @@
           <img src="./owner.jpg" alt="Owner" style="width:48px;height:48px;border-radius:999px;object-fit:cover;border:2px solid var(--accent);" />
           <div>
             <strong>শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ</strong>
-            <div class="muted">৫টি ক্যাশ বক্স • ক্যামেরা স্টক • বারকোড শিট • প্রিন্ট মেমো</div>
+            <div class="muted">৫টি ক্যাশ বক্স • ছবি ও বারকোড বিলিং • পুঁজি অ্যালার্ট • প্রিন্ট মেমো</div>
           </div>
         </div>
         <button class="ok sm" onclick="go('pos')">+ নতুন বিল</button>
@@ -226,9 +253,15 @@
             <h3 style="margin:0;">বিলিং ও বারকোড স্ক্যান</h3>
             <div class="flex">
               <button class="info sm" onclick="openScanner()">📷 স্ক্যান</button>
-              <button class="ghost sm" onclick="cart=[];renderCart()">খালি</button>
+              <label class="amber sm" style="margin:0;cursor:pointer;">🖼️ ছবি দিয়ে খুঁজুন
+                <input id="photoMatchInput" type="file" accept="image/*" capture="environment" hidden onchange="matchByPhoto(this.files?.[0])" />
+              </label>
+              <button class="ghost sm" id="btnClearMatch" hidden onclick="clearPhotoMatch()">ফিল্টার মুছুন</button>
+              <button class="ghost sm" onclick="cart=[];renderCart();renderPOS();">খালি</button>
             </div>
           </div>
+          <div id="photoMatchStatus" class="muted" style="margin-top:6px;"></div>
+
           <div class="flex" style="margin-top:8px;">
             <button class="ghost sm" onclick="addSvc('ব্যাক স্টিকার','d1')">+ ব্যাক স্টিকার</button>
             <button class="ghost sm" onclick="addSvc('বাইক স্টিকার','d1')">+ বাইক স্টিকার</button>
@@ -236,6 +269,7 @@
             <button class="ghost sm" onclick="addSvc('জেরক্স/PVC','d3')">+ জেরক্স/PVC</button>
             <button class="ghost sm" onclick="addSvc('হেলমেট কাজ','d4')">+ হেলমেট</button>
           </div>
+
           <div id="cartBox" style="margin-top:10px;"></div>
           <div class="grid2" style="margin-top:10px;">
             <div><label>কাস্টমার / গাড়ি</label><input id="billCust" placeholder="WB-57 / রাহুল" /></div>
@@ -246,9 +280,26 @@
             <button class="ok sm" onclick="checkoutBill()">বিল সেভ ও প্রিন্ট</button>
           </div>
         </div>
+
         <div class="card">
-          <input id="posQ" placeholder="নাম বা বারকোড খুঁজুন..." oninput="renderPOS()" />
-          <div id="posList" style="margin-top:8px;"></div>
+          <div class="grid2" style="margin-bottom:8px;">
+            <div class="pos-toolbar">
+              <span>🔍</span>
+              <input id="posQ" placeholder="নাম, বারকোড বা সিরিয়াল খুঁজুন..." oninput="renderPOS()" />
+              <button type="button" class="ghost" title="ভয়েস সার্চ" onclick="voiceSearchPOS()">🎤</button>
+            </div>
+            <div class="flex" style="justify-content:space-between;">
+              <select id="posCat" onchange="renderPOS()" style="flex:1;margin:0;">
+                <option value="ALL">সব ক্যাটাগরি</option>
+                <option value="Sticker & Wrap">Sticker & Wrap</option>
+                <option value="Mug & Frame">Mug & Frame</option>
+                <option value="Bike & Helmet">Bike & Helmet</option>
+                <option value="Print & ID">Print & ID</option>
+              </select>
+              <button type="button" class="ok sm" onclick="go('stock')">+ নতুন আইটেম</button>
+            </div>
+          </div>
+          <div id="posList" class="pos-grid"></div>
         </div>
       </section>
 
@@ -258,6 +309,14 @@
           <form onsubmit="saveStock(event)">
             <div class="grid2">
               <div><label>নাম</label><input id="sName" required /></div>
+              <div><label>ক্যাটাগরি</label>
+                <select id="sCat">
+                  <option value="Sticker & Wrap">Sticker & Wrap</option>
+                  <option value="Mug & Frame">Mug & Frame</option>
+                  <option value="Bike & Helmet">Bike & Helmet</option>
+                  <option value="Print & ID">Print & ID</option>
+                </select>
+              </div>
               <div><label>বারকোড (ঐচ্ছিক)</label><input id="sCode" /></div>
               <div><label>বিক্রি দাম</label><input id="sPrice" type="number" min="1" required /></div>
               <div><label>কেনা দাম</label><input id="sCost" type="number" min="0" value="0" /></div>
@@ -297,6 +356,70 @@
           <div id="histList" style="margin-top:8px;"></div>
         </div>
       </section>
+
+      <section id="v-profit" hidden>
+        <div class="metrics">
+          <div class="metric sky"><small>মোট কেনা মাল (আসল পুঁজি)</small><strong style="color:var(--info);" id="pCost">₹0</strong></div>
+          <div class="metric"><small>সব বিক্রি হলে মোট টাকা</small><strong class="ok" id="pSale">₹0</strong></div>
+          <div class="metric amber"><small>সম্ভাব্য মোট লাভ</small><strong id="pGain">₹0</strong></div>
+          <div class="metric rose"><small>ভাঙা / নষ্ট / ক্ষয় ক্ষতি</small><strong class="rose-txt" id="pLoss">₹0</strong></div>
+        </div>
+
+        <div class="card">
+          <div class="between">
+            <div>
+              <h3 style="margin:0;">স্টক হেলথ চেক</h3>
+              <div class="muted" id="pHealthMsg">স্ন্যাপশট সেভ করলে আগের সাথে তুলনা দেখাবে</div>
+            </div>
+            <button class="info sm" onclick="saveStockSnapshot()">আজকের স্ন্যাপশট সেভ</button>
+          </div>
+          <div id="pSnapBox" class="muted" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px;">ভাঙা / নষ্ট / ক্ষতি এন্ট্রি (স্টক কমবে)</h3>
+          <form onsubmit="saveDamage(event)">
+            <div class="grid2">
+              <div><label>আইটেম</label><select id="dmgItem"></select></div>
+              <div><label>কত পিস নষ্ট/ভাঙা</label><input id="dmgQty" type="number" min="1" value="1" required /></div>
+              <div><label>কারণ</label><input id="dmgReason" placeholder="ভাঙা / ড্যামেজ / মিসিং" required /></div>
+            </div>
+            <button class="danger" style="margin-top:10px;" type="submit">ক্ষতি রেকর্ড ও স্টক কমান</button>
+          </form>
+          <div id="dmgList" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <section id="v-capital" hidden>
+        <div id="capBanner" class="cap-alert ok-box">
+          <strong id="capStatus">পুঁজি যাচাই হচ্ছে...</strong>
+          <div class="muted" id="capSub" style="margin-top:4px;"></div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric sky"><small>শুরুর পুঁজি</small><strong id="capStart">₹3,000</strong></div>
+          <div class="metric amber"><small>টার্গেট / বেঞ্চমার্ক পুঁজি</small><strong id="capTarget">₹5,00,000</strong></div>
+          <div class="metric"><small>বর্তমান মোট পুঁজি (স্টক + ক্যাশ)</small><strong class="ok" id="capNow">₹0</strong></div>
+          <div class="metric rose"><small>টার্গেটের তুলনায় পার্থক্য</small><strong id="capDiff">₹0</strong></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px;">পুঁজির হিসাব ভাঙন</h3>
+          <div class="between"><span>স্টকের কেনা দাম (আসল মাল)</span><strong id="capStockCost">₹0</strong></div>
+          <div class="between" style="margin-top:6px;"><span>৫টি ক্যাশ বক্সের মোট টাকা</span><strong id="capCashAll">₹0</strong></div>
+          <div class="grid2" style="margin-top:12px;">
+            <div>
+              <label>শুরুর পুঁজি (₹)</label>
+              <input id="inCapStart" type="number" min="0" value="3000" />
+            </div>
+            <div>
+              <label>টার্গেট / বেঞ্চমার্ক পুঁজি (₹)</label>
+              <input id="inCapTarget" type="number" min="0" value="500000" />
+            </div>
+          </div>
+          <button class="ok" style="margin-top:10px;" onclick="saveCapitalGoal()">টার্গেট সেভ করুন</button>
+        </div>
+      </section>
     </div>
 
     <nav class="dock no-print">
@@ -305,6 +428,8 @@
       <button data-v="stock" onclick="go('stock')">স্টক</button>
       <button data-v="barcode" onclick="go('barcode')">বারকোড</button>
       <button data-v="history" onclick="go('history')">ইতিহাস</button>
+      <button data-v="profit" onclick="go('profit')">লাভ-ক্ষতি</button>
+      <button data-v="capital" onclick="go('capital')">পুঁজি</button>
     </nav>
   </div>
 
@@ -387,13 +512,19 @@
     const DATA_KEY = 'rsg_fresh_grp_v4_store';
     const PRINT_KEY = 'rsg_fresh_grp_v4_print';
     const BIO_KEY = 'rsg_fresh_grp_v4_bio';
+    const CAP_KEY = 'rsg_fresh_grp_v4_cap_goal';
     const BOXES = [
       { id:'d1', name:'১. মেইন ক্যাশ' }, { id:'d2', name:'২. চাবি ক্যাশ' },
       { id:'d3', name:'৩. জেরক্স/PVC' }, { id:'d4', name:'৪. হেলমেট ক্যাশ' },
       { id:'d5', name:'৫. অনলাইন (UPI)' }
     ];
-    const seed = { boxes:{d1:0,d2:0,d3:0,d4:0,d5:0}, todaySale:0, todayExp:0, items:[{id:'1',code:'RSG-4001',name:'ম্যাট হেলমেট',price:1250,cost:900,qty:6,photo:''}], tx:[] };
+    const seed = {
+      boxes:{d1:0,d2:0,d3:0,d4:0,d5:0}, todaySale:0, todayExp:0,
+      items:[{id:'1',code:'RSG-4001',cat:'Bike & Helmet',name:'ম্যাট হেলমেট',price:1250,cost:900,qty:6,photo:''}],
+      tx:[], damages:[], snap:null
+    };
     let db = loadDB(), cart = [], tempPhoto = '', splashTimer = null, scanStream = null, scanTimer = null;
+    let photoMatchedScores = null;
 
     const fmt = n => '₹' + Number(n||0).toLocaleString('en-IN');
     const boxName = id => (BOXES.find(b=>b.id===id)||{name:'মেইন'}).name;
@@ -401,7 +532,18 @@
     const openModal = id => document.getElementById(id).hidden=false;
     const closeModal = id => document.getElementById(id).hidden=true;
 
-    function loadDB(){ try{ const r=localStorage.getItem(DATA_KEY); if(r) return Object.assign(structuredClone(seed),JSON.parse(r)); }catch(e){} return structuredClone(seed); }
+    function loadDB(){
+      try{
+        const r=localStorage.getItem(DATA_KEY);
+        if(r){
+          const parsed = Object.assign(structuredClone(seed), JSON.parse(r));
+          parsed.items = (parsed.items || []).map(it => ({ cat:'Sticker & Wrap', ...it }));
+          parsed.damages = parsed.damages || [];
+          return parsed;
+        }
+      }catch(e){}
+      return structuredClone(seed);
+    }
     function saveDB(){
       const raw = JSON.stringify(db);
       try{ localStorage.setItem(DATA_KEY, raw); }catch(e){ toast('ছবির সাইজ বড়'); }
@@ -462,15 +604,56 @@
     function saveBillPhoto(e){ const f=e.target.files?.[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'), sc=Math.min(1,200/Math.max(img.width,img.height)); c.width=img.width*sc; c.height=img.height*sc; c.getContext('2d').drawImage(img,0,0,c.width,c.height); const o=getPrintOpts(); o.customPhoto=c.toDataURL('image/jpeg',0.72); o.showOwner=true; localStorage.setItem(PRINT_KEY,JSON.stringify(o)); document.getElementById('optOwner').checked=true; toast('বিলের ছবি সেভ হয়েছে'); }; img.src=r.result; }; r.readAsDataURL(f); }
     function clearBillPhoto(){ const o=getPrintOpts(); o.customPhoto=''; o.showOwner=false; localStorage.setItem(PRINT_KEY,JSON.stringify(o)); document.getElementById('optOwner').checked=false; toast('ছবি মোছা হয়েছে'); }
 
-    function fillSelects(){ ['billBox','qBox','qFrom','rBox'].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=BOXES.map(b=>`<option value="${b.id}">${b.name}</option>`).join(''); }); document.getElementById('lblSel').innerHTML=db.items.map(i=>`<option value="${i.id}">${i.name} (${i.code})</option>`).join(''); }
-    function go(v){ ['board','pos','stock','barcode','history'].forEach(x=>document.getElementById('v-'+x).hidden=x!==v); document.querySelectorAll('nav.dock button').forEach(b=>b.classList.toggle('active',b.dataset.v===v)); renderAll(); }
+    function fillSelects(){
+      ['billBox','qBox','qFrom','rBox'].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=BOXES.map(b=>`<option value="${b.id}">${b.name}</option>`).join(''); });
+      document.getElementById('lblSel').innerHTML=db.items.map(i=>`<option value="${i.id}">${i.name} (${i.code})</option>`).join('');
+      const dmg=document.getElementById('dmgItem');
+      if(dmg) dmg.innerHTML=db.items.map(i=>`<option value="${i.id}">${i.name} (স্টক: ${i.qty})</option>`).join('');
+    }
+    function go(v){
+      ['board','pos','stock','barcode','history','profit','capital'].forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
+      document.querySelectorAll('nav.dock button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+      renderAll();
+    }
 
-    function pickPhoto(e){ const f=e.target.files?.[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'), sc=Math.min(1,260/Math.max(img.width,img.height)); c.width=img.width*sc; c.height=img.height*sc; c.getContext('2d').drawImage(img,0,0,c.width,c.height); tempPhoto=c.toDataURL('image/jpeg',0.72); document.getElementById('photoPrev').innerHTML=`<img src="${tempPhoto}" class="thumb"/>`; }; img.src=r.result; }; r.readAsDataURL(f); }
-    function saveStock(e){ e.preventDefault(); db.items.unshift({id:String(Date.now()),code:(document.getElementById('sCode').value||('RSG-'+(4001+db.items.length))).toUpperCase(),name:document.getElementById('sName').value.trim(),price:Number(document.getElementById('sPrice').value),cost:Number(document.getElementById('sCost').value||0),qty:Number(document.getElementById('sQty').value),photo:tempPhoto}); tempPhoto=''; document.getElementById('photoPrev').innerHTML=''; e.target.reset(); fillSelects(); saveDB(); renderAll(); toast('স্টক সেভ হয়েছে'); }
+    function pickPhoto(e){
+      const f=e.target.files?.[0]; if(!f) return;
+      const r=new FileReader();
+      r.onload=()=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'), sc=Math.min(1,360/Math.max(img.width,img.height)); c.width=img.width*sc; c.height=img.height*sc; c.getContext('2d').drawImage(img,0,0,c.width,c.height); tempPhoto=c.toDataURL('image/jpeg',0.72); document.getElementById('photoPrev').innerHTML=`<img src="${tempPhoto}" class="thumb"/>`; }; img.src=r.result; };
+      r.readAsDataURL(f);
+    }
+    function saveStock(e){
+      e.preventDefault();
+      db.items.unshift({
+        id:String(Date.now()),
+        code:(document.getElementById('sCode').value||('RSG-'+(4001+db.items.length))).toUpperCase(),
+        cat:document.getElementById('sCat').value,
+        name:document.getElementById('sName').value.trim(),
+        price:Number(document.getElementById('sPrice').value),
+        cost:Number(document.getElementById('sCost').value||0),
+        qty:Number(document.getElementById('sQty').value),
+        photo:tempPhoto
+      });
+      tempPhoto=''; document.getElementById('photoPrev').innerHTML=''; e.target.reset();
+      fillSelects(); saveDB(); renderAll(); toast('স্টক সেভ হয়েছে');
+    }
 
     function addSvc(name,box){ cart.push({id:'s'+Date.now()+Math.random(),name,price:Number(prompt(name+'-এর টাকা:','100')||0),qty:1,svc:true}); document.getElementById('billBox').value=box; renderCart(); }
-    function addToCart(id){ const it=db.items.find(x=>x.id===id); if(!it||it.qty<=0) return toast('স্টক শেষ'); const ex=cart.find(c=>c.id===id&&!c.svc); if(ex){ if(ex.qty>=it.qty) return toast('স্টক সীমিত'); ex.qty++; } else cart.push({id:it.id,name:it.name,price:it.price,qty:1,photo:it.photo}); renderCart(); }
-    function renderCart(){ document.getElementById('cartBox').innerHTML=cart.map((c,i)=>`<div class="row-item"><div class="flex">${c.photo?`<img src="${c.photo}" class="thumb"/>`:''}<div><strong>${c.name}</strong><div class="muted">${fmt(c.price)} × ${c.qty}</div></div></div><div class="flex"><strong>${fmt(c.price*c.qty)}</strong><button class="danger sm" onclick="cart.splice(${i},1);renderCart()">×</button></div></div>`).join('')||'<p class="muted">বিল খালি</p>'; document.getElementById('billSum').textContent=fmt(cart.reduce((s,c)=>s+c.price*c.qty,0)); }
+    function addToCart(id){ const it=db.items.find(x=>x.id===id); if(!it||it.qty<=0) return toast('স্টক শেষ'); const ex=cart.find(c=>c.id===id&&!c.svc); if(ex){ if(ex.qty>=it.qty) return toast('স্টক সীমিত'); ex.qty++; } else cart.push({id:it.id,name:it.name,price:it.price,qty:1,photo:it.photo}); renderCart(); renderPOS(); }
+    function changeCartQty(id, delta){
+      const idx = cart.findIndex(c=>c.id===id&&!c.svc);
+      if(idx === -1){ if(delta>0) addToCart(id); return; }
+      const it = db.items.find(x=>x.id===id);
+      const next = cart[idx].qty + delta;
+      if(next <= 0) cart.splice(idx,1);
+      else if(it && next > it.qty) return toast('স্টক সীমিত');
+      else cart[idx].qty = next;
+      renderCart(); renderPOS();
+    }
+    function renderCart(){
+      document.getElementById('cartBox').innerHTML=cart.map((c,i)=>`<div class="row-item"><div class="flex">${c.photo?`<img src="${c.photo}" class="thumb"/>`:`<div class="avatar-chip">${(c.name||'?')[0]}</div>`}<div><strong>${c.name}</strong><div class="muted">${fmt(c.price)} × ${c.qty}</div></div></div><div class="flex"><strong>${fmt(c.price*c.qty)}</strong><button class="danger sm" onclick="cart.splice(${i},1);renderCart();renderPOS()">×</button></div></div>`).join('')||'<p class="muted">বিল খালি — নিচের কার্ডে ক্লিক করে আইটেম যোগ করুন</p>';
+      document.getElementById('billSum').textContent=fmt(cart.reduce((s,c)=>s+c.price*c.qty,0));
+    }
     function checkoutBill(){
       const total=cart.reduce((s,c)=>s+c.price*c.qty,0); if(!total) return toast('আইটেম যোগ করুন');
       const box=document.getElementById('billBox').value, cust=document.getElementById('billCust').value.trim()||'কাস্টমার';
@@ -485,7 +668,58 @@
       cart=[]; document.getElementById('billCust').value=''; saveDB(); renderAll(); openModal('memoModal');
     }
 
-    async function openScanner(){ openModal('scanModal'); try{ scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); const v=document.getElementById('scanVid'); v.srcObject=scanStream; if('BarcodeDetector' in window){ const det=new BarcodeDetector({formats:['code_128','ean_13','qr_code']}); scanTimer=setInterval(async()=>{ try{ const codes=await det.detect(v); if(codes[0]?.rawValue) applyCode(codes[0].rawValue); }catch(e){} },500); } }catch(e){ document.getElementById('scanMsg').textContent='নিচে কোড লিখুন।'; } }
+    function voiceSearchPOS(){
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(!SR) return toast('এই ব্রাউজারে ভয়েস সার্চ নেই');
+      const rec = new SR(); rec.lang = 'bn-IN';
+      rec.onresult = e => { document.getElementById('posQ').value = e.results[0][0].transcript; renderPOS(); };
+      rec.start();
+    }
+
+    function getImgVec(src){
+      return new Promise(resolve => {
+        if(!src) return resolve(null);
+        const img = new Image(); img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          const c = document.createElement('canvas'); c.width = 8; c.height = 8;
+          const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, 8, 8);
+          const d = ctx.getImageData(0, 0, 8, 8).data, v = [];
+          for(let i=0;i<d.length;i+=4) v.push(d[i],d[i+1],d[i+2]);
+          resolve(v);
+        };
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+    async function matchByPhoto(file){
+      if(!file) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        const target = await getImgVec(r.result);
+        const scores = {};
+        for(const it of db.items){
+          const vec = await getImgVec(it.photo || './logo.png');
+          if(!target || !vec){ scores[it.id] = 0; continue; }
+          let diff = 0;
+          for(let i=0;i<target.length;i++) diff += Math.abs(target[i]-vec[i]);
+          scores[it.id] = 1 - diff/(target.length*255);
+        }
+        photoMatchedScores = scores;
+        document.getElementById('btnClearMatch').hidden = false;
+        document.getElementById('photoMatchStatus').textContent = 'ছবির সাথে সবচেয়ে কাছাকাছি আইটেমগুলো উপরে দেখানো হচ্ছে';
+        renderPOS();
+      };
+      r.readAsDataURL(file);
+    }
+    function clearPhotoMatch(){
+      photoMatchedScores = null;
+      document.getElementById('photoMatchInput').value = '';
+      document.getElementById('btnClearMatch').hidden = true;
+      document.getElementById('photoMatchStatus').textContent = '';
+      renderPOS();
+    }
+
+    async function openScanner(){ openModal('scanModal'); try{ scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); const v=document.getElementById('scanVid'); v.srcObject=scanStream; if('BarcodeDetector' in window){ const det=new BarcodeDetector({formats:['code_128','ean_13','qr_code','upc_a']}); scanTimer=setInterval(async()=>{ try{ const codes=await det.detect(v); if(codes[0]?.rawValue) applyCode(codes[0].rawValue); }catch(e){} },500); } }catch(e){ document.getElementById('scanMsg').textContent='নিচে কোড লিখুন।'; } }
     function closeScanner(){ clearInterval(scanTimer); scanStream?.getTracks().forEach(t=>t.stop()); closeModal('scanModal'); }
     function applyCode(code){ const it=db.items.find(x=>x.code.toLowerCase()===(code||'').trim().toLowerCase()); if(!it) return toast('কোড পাওয়া যায়নি'); closeScanner(); addToCart(it.id); go('pos'); }
 
@@ -496,16 +730,158 @@
     function dlBackup(){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'})); a.download='rocky-sticker-ghar-v4.json'; a.click(); }
     function restoreFile(e){ const f=e.target.files?.[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ db=Object.assign(structuredClone(seed),JSON.parse(r.result)); saveDB(); fillSelects(); renderAll(); toast('রিস্টোর সম্পন্ন'); }catch(err){ toast('ভুল ফাইল'); } }; r.readAsText(f); }
     function exportCSV(){ const rows=[['Memo','Type','Title','Box','Amount','Time'],...db.tx.map(t=>[t.id,t.type,t.title,boxName(t.box),t.amt,t.time])]; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv;charset=utf-8;'})); a.download='rocky-sticker-ghar-v4.csv'; a.click(); }
-    function renderPOS(){ const q=(document.getElementById('posQ').value||'').toLowerCase(); document.getElementById('posList').innerHTML=db.items.filter(i=>i.name.toLowerCase().includes(q)||i.code.toLowerCase().includes(q)).map(i=>`<div class="row-item"><div class="flex">${i.photo?`<img src="${i.photo}" class="thumb"/>`:''}<div><strong>${i.name}</strong><div class="muted">${i.code} · স্টক ${i.qty}</div></div></div><div class="flex"><strong>${fmt(i.price)}</strong><button class="ok sm" ${i.qty<=0?'disabled':''} onclick="addToCart('${i.id}')">+ বিল</button></div></div>`).join(''); }
+
+    function saveStockSnapshot(){
+      const costVal = db.items.reduce((s,i)=>s+(Number(i.cost)||0)*(Number(i.qty)||0),0);
+      const saleVal = db.items.reduce((s,i)=>s+(Number(i.price)||0)*(Number(i.qty)||0),0);
+      const prev = db.snap;
+      db.snap = { time: new Date().toLocaleString('bn-BD'), costVal, saleVal, profitVal: saleVal - costVal };
+      saveDB(); renderProfit(prev); toast('আজকের স্টক স্ন্যাপশট সেভ হয়েছে');
+    }
+    function saveDamage(e){
+      e.preventDefault();
+      const id = document.getElementById('dmgItem').value;
+      const qty = Math.max(1, Number(document.getElementById('dmgQty').value || 1));
+      const reason = document.getElementById('dmgReason').value.trim() || 'ক্ষয়';
+      const it = db.items.find(x => x.id === id);
+      if(!it) return toast('আইটেম পাওয়া যায়নি');
+      if(qty > it.qty) return toast('স্টকের চেয়ে বেশি ক্ষতি দেওয়া যাবে না');
+      it.qty -= qty;
+      const lossCost = (Number(it.cost) || 0) * qty;
+      db.damages.unshift({ id:'D'+Date.now().toString().slice(-5), name:it.name, qty, reason, lossCost, time:new Date().toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'}) });
+      db.todayExp = (db.todayExp || 0) + lossCost;
+      db.tx.unshift({id:'D'+Date.now().toString().slice(-5),type:'out',title:`${it.name} (${reason} ×${qty})`,box:'d1',amt:lossCost,time:'এখনই'});
+      e.target.reset(); saveDB(); fillSelects(); renderAll(); toast('ক্ষতি রেকর্ড হয়েছে ও স্টক কমেছে');
+    }
+    function renderProfit(prevSnap){
+      const costVal = db.items.reduce((s,i)=>s+(Number(i.cost)||0)*(Number(i.qty)||0),0);
+      const saleVal = db.items.reduce((s,i)=>s+(Number(i.price)||0)*(Number(i.qty)||0),0);
+      const gainVal = saleVal - costVal;
+      const pct = costVal > 0 ? ((gainVal / costVal) * 100).toFixed(1) : '0.0';
+      const lossVal = (db.damages || []).reduce((s,d)=>s+(Number(d.lossCost)||0),0);
+
+      document.getElementById('pCost').textContent = fmt(costVal);
+      document.getElementById('pSale').textContent = fmt(saleVal);
+      document.getElementById('pGain').textContent = `${fmt(gainVal)} (${pct}%)`;
+      document.getElementById('pLoss').textContent = fmt(lossVal);
+
+      const base = prevSnap || db.snap;
+      const msgEl = document.getElementById('pHealthMsg');
+      const snapEl = document.getElementById('pSnapBox');
+      if(base){
+        const diff = costVal - base.costVal;
+        if(diff < 0) msgEl.innerHTML = `<span class="rose-txt">সতর্কতা: আগের তুলনায় আসল পুঁজি ${fmt(Math.abs(diff))} কমেছে</span>`;
+        else if(diff > 0) msgEl.innerHTML = `<span class="ok">ভালো: আগের তুলনায় আসল পুঁজি ${fmt(diff)} বেড়েছে</span>`;
+        else msgEl.textContent = 'আগের স্ন্যাপশটের সমান আছে';
+        snapEl.textContent = `শেষ স্ন্যাপশট (${base.time}): কেনা ${fmt(base.costVal)} • বিক্রি ${fmt(base.saleVal)} • লাভ ${fmt(base.profitVal)}`;
+      } else {
+        msgEl.textContent = 'প্রথমবার "আজকের স্ন্যাপশট সেভ" চাপুন';
+        snapEl.textContent = '';
+      }
+
+      document.getElementById('dmgList').innerHTML = (db.damages || []).map(d=>`
+        <div class="row-item">
+          <div><strong>${d.name} × ${d.qty}</strong><div class="muted">#${d.id} · ${d.reason} · ${d.time}</div></div>
+          <strong class="rose-txt">-${fmt(d.lossCost)}</strong>
+        </div>`).join('') || '<p class="muted">কোনো ভাঙা/নষ্ট এন্ট্রি নেই</p>';
+    }
+
+    function getCapGoal(){
+      try{ return Object.assign({start:3000, target:500000}, JSON.parse(localStorage.getItem(CAP_KEY)||'{}')); }
+      catch(e){ return {start:3000, target:500000}; }
+    }
+    function saveCapitalGoal(){
+      const start = Math.max(0, Number(document.getElementById('inCapStart').value || 0));
+      const target = Math.max(0, Number(document.getElementById('inCapTarget').value || 0));
+      localStorage.setItem(CAP_KEY, JSON.stringify({start, target}));
+      renderCapital(); toast('পুঁজির টার্গেট সেভ হয়েছে');
+    }
+    function renderCapital(){
+      const goal = getCapGoal();
+      const sEl = document.getElementById('inCapStart');
+      const tEl = document.getElementById('inCapTarget');
+      if(sEl && document.activeElement !== sEl) sEl.value = goal.start;
+      if(tEl && document.activeElement !== tEl) tEl.value = goal.target;
+
+      const stockCost = db.items.reduce((s,i)=>s+(Number(i.cost)||0)*(Number(i.qty)||0),0);
+      const cashAll = Object.values(db.boxes||{}).reduce((s,v)=>s+(Number(v)||0),0);
+      const nowCap = stockCost + cashAll;
+      const diff = nowCap - goal.target;
+
+      document.getElementById('capStart').textContent = fmt(goal.start);
+      document.getElementById('capTarget').textContent = fmt(goal.target);
+      document.getElementById('capNow').textContent = fmt(nowCap);
+      document.getElementById('capStockCost').textContent = fmt(stockCost);
+      document.getElementById('capCashAll').textContent = fmt(cashAll);
+
+      const diffEl = document.getElementById('capDiff');
+      const banner = document.getElementById('capBanner');
+      const status = document.getElementById('capStatus');
+      const sub = document.getElementById('capSub');
+
+      if(diff < 0){
+        diffEl.className = 'rose-txt';
+        diffEl.textContent = '-' + fmt(Math.abs(diff));
+        banner.className = 'cap-alert warn-box';
+        status.textContent = `সতর্কতা: পুঁজি টার্গেটের চেয়ে ${fmt(Math.abs(diff))} নিচে নেমে গেছে!`;
+        sub.textContent = 'খরচ কমান এবং স্টকের মাল বাড়ান—নইলে আসল পুঁজি ক্ষয় হবে।';
+      } else {
+        diffEl.className = 'ok';
+        diffEl.textContent = '+' + fmt(diff);
+        banner.className = 'cap-alert ok-box';
+        status.textContent = `ভালো অবস্থায় আছেন: টার্গেটের চেয়ে ${fmt(diff)} বেশি আছে`;
+        sub.textContent = 'স্টক ও ক্যাশ দুটোই ধরে রাখুন যাতে এই সীমার নিচে না নামে।';
+      }
+    }
+
+    function renderPOS(){
+      const q=(document.getElementById('posQ').value||'').toLowerCase().trim();
+      const cat=document.getElementById('posCat').value;
+      let list = db.items.filter(i =>
+        (cat==='ALL' || (i.cat||'Sticker & Wrap')===cat) &&
+        (!q || i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q))
+      );
+      if(photoMatchedScores){
+        list = [...list].sort((a,b) => (photoMatchedScores[b.id]||0) - (photoMatchedScores[a.id]||0));
+      }
+      document.getElementById('posList').innerHTML = list.map(i => {
+        const inCart = cart.find(c=>c.id===i.id&&!c.svc);
+        const qty = inCart ? inCart.qty : 0;
+        const low = i.qty <= 2;
+        const matchPct = photoMatchedScores ? Math.round((photoMatchedScores[i.id]||0)*100) : null;
+        return `
+          <div class="pos-card">
+            <div>
+              ${i.photo ? `<img src="${i.photo}" alt="${i.name}" />` : `<div class="pos-ph">${(i.name||'?')[0].toUpperCase()}</div>`}
+              <div style="font-weight:700;margin-top:6px;font-size:.92rem;">${i.name}</div>
+              <div class="muted" style="font-size:.75rem;">${i.code}</div>
+              <div class="between" style="margin-top:4px;">
+                <strong class="ok">${fmt(i.price)}</strong>
+                <span style="font-size:.75rem;color:${low?'#fca5a5':'var(--muted)'}">স্টক: ${i.qty}</span>
+              </div>
+              ${matchPct!==null ? `<div style="margin-top:4px;"><span class="badge-match">মিল ${matchPct}%</span></div>` : ''}
+            </div>
+            ${qty===0
+              ? `<button class="ok sm" style="width:100%;" ${i.qty<=0?'disabled':''} onclick="addToCart('${i.id}')">ADD +</button>`
+              : `<div class="qty-ctrl">
+                   <button class="ghost" onclick="changeCartQty('${i.id}',-1)">-</button>
+                   <span>${qty}</span>
+                   <button class="ok" onclick="changeCartQty('${i.id}',1)">+</button>
+                 </div>`
+            }
+          </div>`;
+      }).join('') || '<p class="muted">কোনো আইটেম পাওয়া যায়নি</p>';
+    }
+
     function renderAll(){
       const cash=['d1','d2','d3','d4'].reduce((s,k)=>s+(db.boxes[k]||0),0);
       document.getElementById('mCash').textContent=fmt(cash); document.getElementById('mOnline').textContent=fmt(db.boxes.d5||0);
       document.getElementById('mSale').textContent=fmt(db.todaySale); document.getElementById('mExp').textContent=fmt(db.todayExp);
       document.getElementById('mStock').textContent=fmt(db.items.reduce((s,i)=>s+i.price*i.qty,0));
       document.getElementById('boxCards').innerHTML=BOXES.map(b=>`<div class="metric"><small>${b.name}</small><strong>${fmt(db.boxes[b.id]||0)}</strong></div>`).join('');
-      document.getElementById('stockList').innerHTML=db.items.map(i=>`<div class="row-item"><div class="flex">${i.photo?`<img src="${i.photo}" class="thumb"/>`:''}<div><strong>${i.name}</strong><div class="muted">${i.code} · বিক্রি ${fmt(i.price)} · কেনা ${fmt(i.cost)}</div></div></div><strong>${i.qty} পিস</strong></div>`).join('');
+      document.getElementById('stockList').innerHTML=db.items.map(i=>`<div class="row-item"><div class="flex">${i.photo?`<img src="${i.photo}" class="thumb"/>`:`<div class="avatar-chip">${(i.name||'?')[0].toUpperCase()}</div>`}<div><strong>${i.name}</strong><div class="muted">${i.code} · ${i.cat||'Sticker & Wrap'} · বিক্রি ${fmt(i.price)} · কেনা ${fmt(i.cost)}</div></div></div><strong>${i.qty} পিস</strong></div>`).join('');
       document.getElementById('histList').innerHTML=db.tx.map(t=>`<div class="row-item"><div><strong>${t.title}</strong><div class="muted">#${t.id} · ${boxName(t.box)} · ${t.time}</div></div><strong class="${t.type==='in'?'ok':'rose-txt'}">${t.type==='in'?'+':'-'}${fmt(t.amt)}</strong></div>`).join('')||'<p class="muted">কোনো হিসাব নেই</p>';
-      renderPOS(); renderCart(); renderLabels();
+      renderPOS(); renderCart(); renderLabels(); renderProfit(); renderCapital();
     }
     showSplash();
   </script>
