@@ -8,33 +8,52 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
-      - run: |
+          java-version: '17'
+
+      - name: Prepare web assets
+        run: |
           mkdir -p www
-          cat << 'EOF' > www/index.html
-          <!doctype html>
-          <html>
-            <head><meta charset="utf-8" /><title>Rocky Sticker Ghar v4</title></head>
-            <body style="background:#071b20;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif">
-              <script>window.location.replace("https://bibisonali081-max.github.io/Rocky-Sticker-Ghar-v4/");</script>
-            </body>
-          </html>
-          EOF
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Rocky Sticker Ghar v4" "com.rockystickerghar.v4" --web-dir www
-          npx cap add android
-          npx cap copy android
-      - run: |
+          cp index.html www/index.html
+          [ -f manifest-v4.json ] && cp manifest-v4.json www/manifest-v4.json || true
+          [ -f logo.png ] && cp logo.png www/logo.png || true
+          [ -f owner.jpg ] && cp owner.jpg www/owner.jpg || true
+
+      - name: Setup Capacitor Android
+        run: |
+          if [ ! -f package.json ]; then
+            npm init -y
+            npm install @capacitor/core @capacitor/cli @capacitor/android
+            npx cap init "Rocky Sticker Ghar" "com.rockystickerghar.v4" --web-dir www
+            npx cap add android
+          else
+            npm install
+            npx cap sync android
+          fi
+
+      - name: Force Java 17 in Gradle builds
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path('android').rglob('build.gradle'):
+              txt = p.read_text(encoding='utf-8')
+              txt = txt.replace('JavaVersion.VERSION_21', 'JavaVersion.VERSION_17')
+              p.write_text(txt, encoding='utf-8')
+          PY
+
+      - name: Build Debug APK
+        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+
       - uses: actions/upload-artifact@v4
         with:
           name: Rocky-Sticker-Ghar-v4-apk
