@@ -35,24 +35,7 @@ jobs:
       - name: Apply custom app icon and splash from logo.png
         run: |
           if [ -f logo.png ]; then
-            python3 - <<'PY'
-            from pathlib import Path
-            import shutil
-
-            logo = Path('logo.png')
-            res = Path('android/app/src/main/res')
-            for d in ['mipmap-mdpi', 'mipmap-hdpi', 'mipmap-xhdpi', 'mipmap-xxhdpi', 'mipmap-xxxhdpi']:
-                folder = res / d
-                if folder.exists():
-                    for name in ['ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png']:
-                        target = folder / name
-                        if target.exists():
-                            shutil.copyfile(logo, target)
-            for d in res.glob('drawable*'):
-                splash = d / 'splash.png'
-                if splash.exists():
-                            shutil.copyfile(logo, splash)
-            PY
+            python3 -c "import shutil; from pathlib import Path; logo=Path('logo.png'); res=Path('android/app/src/main/res'); [shutil.copyfile(logo,res/d/n) for d in ['mipmap-mdpi','mipmap-hdpi','mipmap-xhdpi','mipmap-xxhdpi','mipmap-xxxhdpi'] for n in ['ic_launcher.png','ic_launcher_round.png','ic_launcher_foreground.png'] if (res/d/n).exists()]; [shutil.copyfile(logo,d/'splash.png') for d in res.glob('drawable*') if (d/'splash.png').exists()]"
           fi
 
       - name: Build Debug APK
