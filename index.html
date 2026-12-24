@@ -16,7 +16,7 @@
       --danger: #ef4444; --info: #38bdf8;
     }
     * { box-sizing: border-box; font-family: system-ui, "Hind Siliguri", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 186px; font-size: 16px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 122px; font-size: 16px; }
     [hidden] { display: none !important; }
 
     #splash {
@@ -127,14 +127,14 @@
     .sticker { background: #fff; color: #071b20; border-radius: 10px; padding: 12px; text-align: center; border: 1px dashed #0f766e; }
     .bars { height: 46px; margin: 7px auto; width: 92%; background: repeating-linear-gradient(90deg,#071b20 0 2px,#fff 2px 4px,#071b20 4px 7px,#fff 7px 8px); }
 
-    /* ৩×৩ কালারিং নেভিগেশন গ্রিড */
+    /* ২ লাইনের ৫-কলাম কালারিং নেভিগেশন গ্রিড */
     nav.dock {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       background: var(--surface); border-top: 2px solid var(--line);
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 6px;
     }
     nav.dock button {
-      font-size: .88rem; font-weight: 900; padding: 10px 6px; border-radius: 12px;
+      font-size: .78rem; font-weight: 900; padding: 8px 4px; border-radius: 9px;
       color: #041014; white-space: nowrap;
     }
     nav.dock button[data-v="board"] { background: #14b8a6; }
@@ -146,13 +146,12 @@
     nav.dock button[data-v="wallet"] { background: #fb7185; }
     nav.dock button[data-v="profit"] { background: #eab308; }
     nav.dock button[data-v="capital"] { background: #2dd4bf; }
-    nav.dock button.active { outline: 3px solid #fff; transform: translateY(-1px); }
+    nav.dock button.active { outline: 2px solid #fff; transform: translateY(-1px); }
 
     .modal { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,.76); display: flex; align-items: center; justify-content: center; padding: 14px; }
     .modal-card { width: 100%; max-width: 660px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
-    .toast { position: fixed; bottom: 176px; left: 50%; transform: translateX(-50%); z-index: 120; background: #041014; color: #fff; border: 1px solid var(--line); padding: 10px 18px; border-radius: 999px; font-size: .95rem; }
+    .toast { position: fixed; bottom: 114px; left: 50%; transform: translateX(-50%); z-index: 120; background: #041014; color: #fff; border: 1px solid var(--line); padding: 10px 18px; border-radius: 999px; font-size: .95rem; }
 
-    /* বিল বুক টেবিল ও প্রফেশনাল BILL OF SUPPLY */
     .bill-lines { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .95rem; }
     .bill-lines th, .bill-lines td { border-bottom: 1px solid var(--line); padding: 9px 6px; text-align: left; }
     .bill-lines th:last-child, .bill-lines td:last-child { text-align: right; }
@@ -706,6 +705,10 @@
       <div class="between"><h3 style="margin:0;">বারকোড স্ক্যান</h3><button class="ghost sm" onclick="closeScanner()">বন্ধ</button></div>
       <video id="scanVid" autoplay playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"></video>
       <p id="scanMsg" class="muted">ক্যামেরা চালু হচ্ছে...</p>
+      <label class="flex" style="cursor:pointer;margin:8px 0;">
+        <input id="scanKeepOpen" type="checkbox" checked style="width:auto;margin:0;" />
+        <span>একটানা স্ক্যান (স্ক্যান হলেই বিলে যোগ হবে, বন্ধ হবে না)</span>
+      </label>
       <div class="flex"><input id="manCode" placeholder="কোড লিখুন" style="flex:1;margin:0;" /><button class="ok sm" onclick="applyCode(document.getElementById('manCode').value)">যোগ</button></div>
     </div>
   </div>
@@ -762,7 +765,7 @@
       tx:[], damages:[], snap:null
     };
     let db = loadDB(), cart = [], tempPhoto = '', splashTimer = null, scanStream = null, scanTimer = null;
-    let photoMatchedScores = null, lastActive = Date.now();
+    let photoMatchedScores = null, lastActive = Date.now(), lastScannedCode = '', lastScannedAt = 0;
 
     const fmt = n => '₹' + Number(n||0).toLocaleString('en-IN');
     const boxName = id => (BOXES.find(b=>b.id===id)||{name:'১. মেইন ক্যাশ'}).name;
@@ -1027,7 +1030,7 @@
       const disc = Math.max(0, Number(document.getElementById('billDisc')?.value || 0));
       const labor = Math.max(0, Number(document.getElementById('billLabor')?.value || 0));
       if(!cart.length){
-        document.getElementById('cartBox').innerHTML='<p class="muted">বিল খালি — নিচের কার্ডে ক্লিক করে লাইন বাই লাইন আইটেম যোগ করুন</p>';
+        document.getElementById('cartBox').innerHTML='<p class="muted">বিল খালি — নিচের কার্ডে ক্লিক বা বারকোড স্ক্যান করে লাইন বাই লাইন আইটেম যোগ করুন</p>';
         document.getElementById('billSum').textContent = fmt(Math.max(0, labor - disc));
         return;
       }
@@ -1282,9 +1285,78 @@
     }
     function clearPhotoMatch(){ photoMatchedScores = null; document.getElementById('photoMatchInput').value = ''; document.getElementById('btnClearMatch').hidden = true; document.getElementById('photoMatchStatus').textContent = ''; renderPOS(); }
 
-    async function openScanner(){ openModal('scanModal'); try{ scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); const v=document.getElementById('scanVid'); v.srcObject=scanStream; if('BarcodeDetector' in window){ const det=new BarcodeDetector({formats:['code_128','ean_13','qr_code','upc_a']}); scanTimer=setInterval(async()=>{ try{ const codes=await det.detect(v); if(codes[0]?.rawValue) applyCode(codes[0].rawValue); }catch(e){} },500); } }catch(e){ document.getElementById('scanMsg').textContent='নিচে কোড লিখুন।'; } }
+    function playScanBeep(ok = true){
+      try{
+        if(navigator.vibrate) navigator.vibrate(ok ? 60 : [80, 40, 80]);
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if(!Ctx) return;
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = ok ? 1046 : 320;
+        gain.gain.value = 0.08;
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, ok ? 110 : 220);
+      }catch(e){}
+    }
+    async function openScanner(){
+      openModal('scanModal');
+      document.getElementById('scanMsg').textContent = 'ক্যামেরা চালু হচ্ছে...';
+      try{
+        scanStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+        const v = document.getElementById('scanVid');
+        v.srcObject = scanStream;
+        if('BarcodeDetector' in window){
+          const det = new BarcodeDetector({formats:['code_128','ean_13','qr_code','upc_a']});
+          scanTimer = setInterval(async()=>{
+            try{ const codes = await det.detect(v); if(codes[0]?.rawValue) applyCode(codes[0].rawValue); }catch(e){}
+          }, 500);
+        }
+      }catch(e){
+        document.getElementById('scanMsg').textContent = 'ক্যামেরা না খুললে নিচে কোড লিখুন বা স্ক্যানার মারুন।';
+      }
+    }
     function closeScanner(){ clearInterval(scanTimer); scanStream?.getTracks().forEach(t=>t.stop()); closeModal('scanModal'); }
-    function applyCode(code){ const it=db.items.find(x=>x.code.toLowerCase()===(code||'').trim().toLowerCase()); if(!it) return toast('কোড পাওয়া যায়নি'); closeScanner(); addToCart(it.id); go('pos'); }
+    function applyCode(code){
+      const clean = (code||'').trim().toLowerCase();
+      if(!clean) return;
+      const now = Date.now();
+      if(clean === lastScannedCode && (now - lastScannedAt) < 1200) return;
+      lastScannedCode = clean; lastScannedAt = now;
+
+      const it = db.items.find(x => (x.code||'').toLowerCase() === clean);
+      if(!it){
+        playScanBeep(false);
+        document.getElementById('scanMsg').textContent = `কোড "${code}" স্টকে পাওয়া যায়নি`;
+        return toast('কোড পাওয়া যায়নি');
+      }
+      const keepOpen = !!document.getElementById('scanKeepOpen')?.checked;
+      if(!keepOpen) closeScanner();
+      go('pos');
+      addToCart(it.id);
+      playScanBeep(true);
+      document.getElementById('manCode').value = '';
+      document.getElementById('scanMsg').textContent = `যোগ হয়েছে: ${it.name} (${it.code})`;
+      toast(`${it.name} বিলে যোগ হয়েছে`);
+    }
+
+    let hwScanBuf = '', hwScanTimer = null;
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if(document.getElementById('app')?.hidden) return;
+      if(e.key === 'Enter'){
+        if(hwScanBuf.length >= 3){ e.preventDefault(); applyCode(hwScanBuf); }
+        hwScanBuf = ''; return;
+      }
+      if(e.key.length === 1){
+        hwScanBuf += e.key;
+        clearTimeout(hwScanTimer);
+        hwScanTimer = setTimeout(() => { hwScanBuf = ''; }, 120);
+      }
+    });
 
     function renderLabels(){ const it=db.items.find(x=>x.id===document.getElementById('lblSel').value)||db.items[0]; const n=Math.min(40,Math.max(1,Number(document.getElementById('lblQty').value||6))); if(!it) return; document.getElementById('labelSheet').innerHTML=Array.from({length:n},()=>`<div class="sticker"><div style="font-weight:700;font-size:.9rem;">${it.name}</div><div class="bars"></div><div style="font-size:.85rem;">${it.code} • ${fmt(it.price)}</div></div>`).join(''); }
     function openQuick(type){ document.getElementById('qType').value=type; document.getElementById('qTitle').textContent=type==='income'?'আয়':type==='expense'?'খরচ':'ট্রান্সফার'; document.getElementById('qFromWrap').hidden=type!=='transfer'; openModal('quickModal'); }
@@ -1382,7 +1454,15 @@
       document.getElementById('wInTotal').textContent = fmt(wIn);
       document.getElementById('wFamilyTotal').textContent = fmt(wFamily);
       document.getElementById('wPocketTotal').textContent = fmt(wPocket);
-      document.getElementById('walletList').innerHTML = wRows.map(x=>`<div class="row-item"><div><strong>${x.cat} — ${x.note}</strong><div class="muted">${x.date} · ${x.time}${x.type==='in'&&x.src!=='none'?' · '+boxName(x.src):''}</div></div><div class="flex"><strong class="${x.type==='in'?'ok':'rose-txt'}">${x.type==='in'?'+':'-'}${fmt(x.amt)}</strong><button class="ghost sm" onclick="deleteWalletTx('${x.id}')">×</button></div></div>`).join('') || '<p class="muted">পার্স/সংসার/হাত খরচে এখনো কোনো এন্ট্রি নেই</p>';
+
+      let running = bal;
+      const rowsHtml = wRows.map(x => {
+        const srcText = (x.type === 'in' && x.src && x.src !== 'none') ? ` · উৎস: ${boxName(x.src)}` : '';
+        const line = `<div class="row-item"><div><strong>${x.cat} — ${x.note}</strong><div class="muted">${x.date} · ${x.time}${srcText} · বাকি পার্স: ${fmt(running)}</div></div><div class="flex"><strong class="${x.type==='in'?'ok':'rose-txt'}">${x.type==='in'?'+':'-'}${fmt(x.amt)}</strong><button class="ghost sm" onclick="deleteWalletTx('${x.id}')">×</button></div></div>`;
+        running = (x.type === 'in') ? (running - Number(x.amt||0)) : (running + Number(x.amt||0));
+        return line;
+      }).join('');
+      document.getElementById('walletList').innerHTML = rowsHtml || '<p class="muted">পার্স/সংসার/হাত খরচে এখনো কোনো এন্ট্রি নেই</p>';
     }
 
     function renderPOS(){
