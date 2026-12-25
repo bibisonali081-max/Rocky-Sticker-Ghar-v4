@@ -810,6 +810,38 @@
         await fetch(url, { method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
       }catch(e){}
     }
+    async function syncPublicCatalog(items){
+      const cfg = getSyncCfg();
+      if(!cfg.config) return;
+      try{
+        const c = JSON.parse(cfg.config);
+        if(!c.projectId) return;
+        const base = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents/shops/${encodeURIComponent(cfg.shopId)}/public_catalog`;
+        for(const it of (items || [])){
+          const docUrl = `${base}/${encodeURIComponent(it.id)}`;
+          const qty = Number(it.qty || 0);
+          if(qty <= 0){
+            await fetch(docUrl, { method:'DELETE' });
+          }else{
+            const body = {
+              fields: {
+                name: { stringValue: String(it.name || '') },
+                cat: { stringValue: String(it.cat || 'Sticker & Wrap') },
+                price: { integerValue: String(Number(it.price || 0)) },
+                photo: { stringValue: String(it.photo || '') },
+                inStock: { booleanValue: true },
+                updatedAt: { stringValue: new Date().toISOString() }
+              }
+            };
+            await fetch(docUrl, {
+              method:'PATCH',
+              headers:{'Content-Type':'application/json'},
+              body: JSON.stringify(body)
+            });
+          }
+        }
+      }catch(e){}
+    }
     async function pullFirestoreSync(){
       const cfg = getSyncCfg();
       if(!cfg.config) return toast('আগে Firebase Config দিন');
@@ -854,6 +886,7 @@
         }
       }catch(e){}
       pushFirestoreSync();
+      syncPublicCatalog(db.items);
     }
     async function sha(s){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
 
