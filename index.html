@@ -127,7 +127,6 @@
     .sticker { background: #fff; color: #071b20; border-radius: 10px; padding: 12px; text-align: center; border: 1px dashed #0f766e; }
     .bars { height: 46px; margin: 7px auto; width: 92%; background: repeating-linear-gradient(90deg,#071b20 0 2px,#fff 2px 4px,#071b20 4px 7px,#fff 7px 8px); }
 
-    /* ২ লাইনের ৫-কলাম কালারিং নেভিগেশন গ্রিড */
     nav.dock {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       background: var(--surface); border-top: 2px solid var(--line);
@@ -788,7 +787,7 @@
       const config = document.getElementById('syncConfig').value.trim();
       if(config){ try{ JSON.parse(config); }catch(e){ return toast('Firebase JSON সঠিক নয়'); } }
       localStorage.setItem(SYNC_KEY, JSON.stringify({shopId, config}));
-      updateSyncBadge(); closeModal('syncModal'); pushFirestoreSync(); toast('সিঙ্ক সেটিংস সেভ হয়েছে');
+      updateSyncBadge(); closeModal('syncModal'); pushFirestoreSync(); syncPublicCatalog(db.items); toast('সিঙ্ক সেটিংস সেভ হয়েছে');
     }
     function clearSyncConfig(){
       localStorage.setItem(SYNC_KEY, JSON.stringify({shopId:'rocky-sticker-ghar-v4', config:''}));
