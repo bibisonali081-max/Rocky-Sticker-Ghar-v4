@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest-v4.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
-  <title>Rocky Sticker Ghar v5.9.4</title>
+  <title>Rocky Sticker Ghar v5.9.6</title>
   <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
@@ -253,6 +253,34 @@
     }
     .cat-pill strong { color: var(--ink); }
 
+
+
+    .pos-mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .pos-mode-btn { padding: 9px 10px; border-radius: 12px; font-size: .88rem; font-weight: 900; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+    .pos-mode-btn.active { background: var(--brand); color: #041014; border-color: var(--brand); }
+    .color-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .color-chip { width: auto; padding: 6px 10px; border-radius: 999px; font-size: .8rem; font-weight: 800; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
+    .color-chip.selected { outline: 2px solid var(--accent); background: rgba(245,158,11,.22); color: #fde68a; }
+    @media (max-width: 720px) {
+      .pos-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .pos-card { padding: 7px; border-radius: 11px; gap: 5px; }
+      .pos-ph { height: 48px; font-size: 1.05rem; }
+      .pos-card strong { font-size: .78rem; line-height: 1.2; }
+      .pos-card .badge { font-size: .64rem; padding: 1px 5px; }
+      .pos-card .muted, .pos-card .ok { font-size: .72rem; }
+      .pos-card button.sm { padding: 5px 4px; font-size: .72rem; }
+      .pos-split.mobile-show-bill .pos-col-work { display: none; }
+      .pos-split.mobile-show-work .pos-col-bill { display: none; }
+    }
+    .pay-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+
+    .pay-pill {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
+      padding: 8px 10px; border-radius: 10px; font-size: .85rem; font-weight: 800;
+    }
+    .pay-pill.active-cash { background: rgba(34,197,94,.22); color: #86efac; border-color: var(--ok); }
+    .pay-pill.active-upi { background: rgba(56,189,248,.22); color: #7dd3fc; border-color: var(--info); }
+
     #printStage { display: none; }
     @media print {
       @page { size: A4 portrait; margin: 8mm; }
@@ -340,7 +368,7 @@
         <img src="./logo.png" alt="RSG" style="width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid var(--accent);flex:0 0 auto;" />
         <div class="topbar-title">
           <strong data-shop-name>Rocky Sticker Ghar</strong>
-          <div class="muted" id="syncBadge" style="font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">v5.9.4 • rocky-sticker-ghar-v4</div>
+          <div class="muted" id="syncBadge" style="font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">v5.9.6 • rocky-sticker-ghar-v4</div>
         </div>
         <span class="stock-pill" id="topStockPill">📦 0</span>
       </div>
@@ -414,8 +442,13 @@
       </section>
 
       <section id="v-pos">
-        <div class="pos-split">
-          <div class="card pos-live-sticky">
+        <div class="pos-mode-bar">
+          <button type="button" class="pos-mode-btn active" id="posTabWork" onclick="setPosMobileMode('work')">✂️ কাটিং ও মাল (৩-৪ গ্রিড)</button>
+          <button type="button" class="pos-mode-btn" id="posTabBill" onclick="setPosMobileMode('bill')">📄 লাইভ বিল (ফুল স্ক্রিন)</button>
+        </div>
+
+        <div class="pos-split mobile-show-work" id="posSplitWrap">
+          <div class="card pos-live-sticky pos-col-bill">
             <div class="between" style="margin-bottom:8px;">
               <strong>📄 লাইভ বিল</strong>
               <div class="flex">
@@ -438,17 +471,27 @@
                 <div id="plateScanStatus" class="muted" style="font-size:.78rem;margin-top:3px;"></div>
               </div>
               <div>
-                <label>পেমেন্ট মোড</label>
-                <select id="billPayMode" onchange="renderLiveBillPreview()">
+                <label>পেমেন্ট মোড (শেষেও বদলানো যাবে)</label>
+                <select id="billPayMode" onchange="syncPayModePills();renderLiveBillPreview()">
                   <option value="COUNTER">নগদ (কাউন্টারে)</option>
                   <option value="ONLINE_UPI">কমন অনলাইন (UPI)</option>
+                  <option value="SPLIT">ভাগাভাগি (নগদ + UPI)</option>
                 </select>
+                <div class="pay-pills">
+                  <button type="button" class="pay-pill active-cash" id="pillCash" onclick="setLivePayMode('COUNTER')">💵 নগদ</button>
+                  <button type="button" class="pay-pill" id="pillUpi" onclick="setLivePayMode('ONLINE_UPI')">📱 UPI</button>
+                  <button type="button" class="pay-pill" id="pillSplit" onclick="setLivePayMode('SPLIT')">🔀 নগদ+UPI</button>
+                </div>
               </div>
+            </div>
+            <div id="splitPayWrap" class="grid2" style="margin-top:6px;" hidden>
+              <div><label>নগদ দিয়েছে (₹)</label><input id="billCashPart" type="number" min="0" step="any" oninput="syncSplitFromCash()" placeholder="0" /></div>
+              <div><label>অনলাইন UPI দিয়েছে (₹)</label><input id="billUpiPart" type="number" min="0" step="any" oninput="renderLiveBillPreview()" placeholder="0" /></div>
             </div>
             <div class="grid3" style="margin-top:6px;">
               <div><label>ছাড় (₹)</label><input id="billDisc" type="number" min="0" step="any" value="0" oninput="renderCart()" /></div>
               <div><label>মজুরি (₹)</label><input id="billLabor" type="number" min="0" step="any" value="0" oninput="renderCart()" /></div>
-              <div><label>জমা (খালি=পুরো)</label><input id="billPaid" type="number" min="0" step="any" oninput="renderLiveBillPreview()" placeholder="500" /></div>
+              <div><label>জমা (খালি=পুরো)</label><input id="billPaid" type="number" min="0" step="any" oninput="syncSplitFromPaid();renderLiveBillPreview()" placeholder="500" /></div>
             </div>
             <div class="between" style="margin-top:10px;">
               <strong style="font-size:1.15rem;">নেট: <span class="ok" id="billSum">₹0</span></strong>
@@ -457,50 +500,53 @@
             <div id="cartBox" style="margin-top:8px;"></div>
           </div>
 
-          <div>
-            <div class="card">
+          <div class="pos-col-work">
+            <div class="card" style="padding:12px;">
               <div class="between">
-                <strong>⚡ দ্রুত শর্টকাট বিল</strong>
+                <strong style="color:var(--accent);">✂️ রেডিয়াম ফাস্ট কাটিং (ধাপে ধাপে)</strong>
                 <div class="flex">
-                  <button type="button" class="info sm" onclick="openCameraScanner()">📷 ক্যামেরা স্ক্যান</button>
-                  <label class="amber sm" style="margin:0;cursor:pointer;">📸 ছবি ম্যাচ <input type="file" accept="image/*" capture="environment" hidden onchange="handlePhotoMatch(event)" /></label>
+                  <button type="button" class="info sm" onclick="openCameraScanner()">📷 স্ক্যান</button>
+                  <label class="amber sm" style="margin:0;cursor:pointer;">📸 ছবি <input type="file" accept="image/*" capture="environment" hidden onchange="handlePhotoMatch(event)" /></label>
                 </div>
               </div>
-              <div class="grid2" style="margin-top:8px;">
-                <input id="quickCodeInput" placeholder="কোড / বারকোড লিখে Enter চাপুন..." onkeydown="if(event.key==='Enter'){event.preventDefault();quickAddByCode();}" />
-                <button type="button" class="ok" onclick="quickAddByCode()">+ কোড দিয়ে বিলে দিন</button>
-              </div>
-              <div id="photoMatchBanner" class="muted" style="margin-top:6px;"></div>
 
-              <div class="card" style="margin-top:10px;margin-bottom:0;background:var(--surface-2);padding:12px;">
-                <strong style="color:var(--accent);">✂️ কাস্টম কাটিং / ইঞ্চি থেকে বর্গইঞ্চি (sq.in) মাইনাস</strong>
-                <div class="grid4" style="margin-top:4px;">
-                  <div><label>নাম / বিবরণ</label><input id="csName" placeholder="Rediyam 🟥" /></div>
-                  <div><label>কাউন্টার</label><select id="csBox"></select></div>
-                  <div><label>পিস</label><input id="csQty" type="number" min="1" value="1" oninput="calcInchPreview()" /></div>
-                  <div><label>মোট টাকা (₹)</label><input id="csPrice" type="number" min="0.01" step="any" placeholder="নিজের রেট" /></div>
-                </div>
-                <div class="grid2" style="margin-top:6px;">
-                  <div>
-                    <label>রোল স্টক (কোনটা থেকে মাইনাস হবে)</label>
-                    <select id="csRollId" onchange="calcInchPreview()"></select>
-                  </div>
-                  <div>
-                    <label>কাটিং সাইজ (ইঞ্চি, ঐচ্ছিক)</label>
-                    <input id="csInch" placeholder="যেমন: 6x2 বা 3x3" oninput="calcInchPreview()" />
-                  </div>
-                </div>
-                <div class="calc-strip" id="csSqftHint">ইঞ্চি সাইজ না দিলে শুধু পিস হিসেবে বিলে যোগ হবে।</div>
-                <div class="flex" style="margin-top:8px;">
-                  <button type="button" class="ghost sm" id="btnRateNormal" onclick="applyRatePreset('normal')">নরমাল (₹3.5/in)</button>
-                  <button type="button" class="ghost sm" id="btnRateMid" onclick="applyRatePreset('mid')">মাঝারি (₹7/in)</button>
-                  <button type="button" class="amber sm" id="btnRateHard" onclick="applyRatePreset('hard')">কঠিন (₹10/in)</button>
-                  <button type="button" class="ok sm" onclick="addCustomStickerToCart()">+ কাস্টম কাটিং বিলে দিন</button>
-                </div>
+              <div class="color-chips" id="rediyamColorChips">
+                <button type="button" class="color-chip selected" onclick="pickRediyamColor('লাল', '🟥', this)">🟥 লাল</button>
+                <button type="button" class="color-chip" onclick="pickRediyamColor('নীল', '🟦', this)">🟦 নীল</button>
+                <button type="button" class="color-chip" onclick="pickRediyamColor('সবুজ', '🟩', this)">🟩 সবুজ</button>
+                <button type="button" class="color-chip" onclick="pickRediyamColor('কালো', '⬛', this)">⬛ কালো</button>
+                <button type="button" class="color-chip" onclick="pickRediyamColor('সাদা', '⬜', this)">⬜ সাদা</button>
+                <button type="button" class="color-chip" onclick="pickRediyamColor('হলুদ', '🟨', this)">🟨 হলুদ</button>
               </div>
+
+              <div class="grid4" style="margin-top:6px;">
+                <div><label>নাম</label><input id="csName" value="Rediyam 🟥" /></div>
+                <div><label>সরাসরি sq.in (যেমন: 12)</label><input id="csSqinDirect" type="number" min="0" step="any" placeholder="6×2 = 12" oninput="calcInchPreview()" /></div>
+                <div><label>পিস</label><input id="csQty" type="number" min="1" value="1" oninput="calcInchPreview()" /></div>
+                <div><label>মোট টাকা (₹)</label><input id="csPrice" type="number" min="0.01" step="any" placeholder="রেট" /></div>
+              </div>
+
+              <div class="grid2" style="margin-top:6px;">
+                <div><label>কাউন্টার</label><select id="csBox"></select></div>
+                <div><label>রোল স্টক (ঐচ্ছিক)</label><select id="csRollId" onchange="calcInchPreview()"></select></div>
+              </div>
+              <input id="csInch" type="hidden" />
+              <div class="calc-strip" id="csSqftHint">কালার চুজ করুন → sq.in লিখুন (যেমন 12) → রেট চাপুন → ✓ বিলে দিন।</div>
+              <div class="flex" style="margin-top:8px;">
+                <button type="button" class="ghost sm" id="btnRateNormal" onclick="applyRatePreset('normal')">নরমাল (₹3.5)</button>
+                <button type="button" class="ghost sm" id="btnRateMid" onclick="applyRatePreset('mid')">মাঝারি (₹7)</button>
+                <button type="button" class="amber sm" id="btnRateHard" onclick="applyRatePreset('hard')">কঠিন (₹10)</button>
+                <button type="button" class="ok sm" onclick="addCustomStickerToCart(true)">✓ বিলে দিন ও বিল দেখুন</button>
+              </div>
+
+              <div class="grid2" style="margin-top:10px;">
+                <input id="quickCodeInput" placeholder="কোড / বারকোড লিখে Enter..." onkeydown="if(event.key==='Enter'){event.preventDefault();quickAddByCode();}" />
+                <button type="button" class="ghost sm" onclick="quickAddByCode()">+ কোড দিয়ে দিন</button>
+              </div>
+              <div id="photoMatchBanner" class="muted" style="margin-top:4px;"></div>
             </div>
 
-            <div class="card">
+            <div class="card" style="padding:12px;">
               <div class="grid2">
                 <input id="posQ" placeholder="নাম বা কোড খুঁজুন..." oninput="renderPOS()" />
                 <select id="posBoxFilter" onchange="renderPOS()"></select>
@@ -950,7 +996,20 @@
           <button type="button" class="ghost sm" onclick="closeModal('memoModal')">বন্ধ</button>
         </div>
       </div>
-      <div id="memoBody" style="margin-top:10px;"></div>
+      <div class="card" style="margin-top:10px;margin-bottom:8px;padding:10px 12px;background:var(--surface-2);">
+        <div class="between">
+          <div>
+            <strong style="color:var(--accent);">💳 পেমেন্ট মোড বদলান (ব্যাক না গিয়েই)</strong>
+            <div class="muted" id="memoPayHint">কাস্টমার শেষে অনলাইন চাইলে এখান থেকেই UPI করুন</div>
+          </div>
+          <div class="flex">
+            <button type="button" class="ghost sm" id="memoBtnCash" onclick="switchMemoPayMode('COUNTER')">💵 নগদ</button>
+            <button type="button" class="info sm" id="memoBtnUpi" onclick="switchMemoPayMode('ONLINE_UPI')">📱 অনলাইন UPI</button>
+            <button type="button" class="amber sm" onclick="editMemoPaid()">💰 জমা বদলান</button>
+          </div>
+        </div>
+      </div>
+      <div id="memoBody" style="margin-top:6px;"></div>
       <div class="card" style="margin-top:12px;background:var(--surface-2);">
         <strong style="color:var(--accent);">+ ভুলে যাওয়া আইটেম যোগ করুন</strong>
         <div class="grid3" style="margin-top:8px;">
@@ -1247,8 +1306,8 @@
 
     function applyRatePreset(level) {
       const pcs = Math.max(1, Number(document.getElementById('csQty')?.value || 1));
-      const sqIn = inchToSqin(document.getElementById('csInch')?.value || '');
-      if (sqIn <= 0) return toast('আগে ইঞ্চি সাইজ দিন (যেমন: 6x2)');
+      const sqIn = getDirectSqin();
+      if (sqIn <= 0) return toast('আগে sq.in লিখুন (যেমন: 12)');
       const rate = getRatePresetValue(level);
       const total = Number((sqIn * pcs * rate).toFixed(2));
       document.getElementById('csPrice').value = total;
@@ -1267,15 +1326,15 @@
 
     function calcInchPreview() {
       const pcs = Math.max(1, Number(document.getElementById('csQty')?.value || 1));
-      const sqIn = inchToSqin(document.getElementById('csInch')?.value || '');
+      const sqIn = getDirectSqin();
       const el = document.getElementById('csSqftHint');
       if (!el) return;
       if (sqIn > 0) {
         const totalSqIn = Number((sqIn * pcs).toFixed(2));
         const n = getRatePresetValue('normal'), m = getRatePresetValue('mid'), h = getRatePresetValue('hard');
-        el.textContent = `কাটবে: ${totalSqIn} sq.in • অনুমান: নরমাল ₹${(totalSqIn * n).toFixed(0)} | মাঝারি ₹${(totalSqIn * m).toFixed(0)} | কঠিন ₹${(totalSqIn * h).toFixed(0)}`;
+        el.textContent = `কাটবে: ${totalSqIn} sq.in • নরমাল ₹${(totalSqIn * n).toFixed(0)} | মাঝারি ₹${(totalSqIn * m).toFixed(0)} | কঠিন ₹${(totalSqIn * h).toFixed(0)}`;
       } else {
-        el.textContent = 'ইঞ্চি সাইজ না দিলে শুধু পিস হিসেবে বিলে যোগ হবে।';
+        el.textContent = 'কালার চুজ করুন → sq.in লিখুন (যেমন 12) → রেট চাপুন → ✓ বিলে দিন।';
       }
     }
 
@@ -1480,7 +1539,7 @@
       const s = db.settings;
       document.querySelectorAll('[data-shop-name]').forEach(el => { el.textContent = s.shopName || 'Rocky Sticker Ghar'; });
       document.querySelectorAll('[data-shop-addr]').forEach(el => { el.textContent = s.shopAddr || ''; });
-      document.getElementById('syncBadge').textContent = `v5.9.4 • ${activeShopId()}`;
+      document.getElementById('syncBadge').textContent = `v5.9.6 • ${activeShopId()}`;
       document.body.classList.toggle('has-dock', !!s.showDock);
       document.getElementById('topStockPill').hidden = !s.showTopStock;
       document.getElementById('setShopName').value = s.shopName;
@@ -1633,14 +1692,13 @@
       renderCart(); renderPOS();
     }
 
-    function addCustomStickerToCart() {
+    function addCustomStickerToCart(goBill = false) {
       const name = (document.getElementById('csName').value || '').trim();
       const box = document.getElementById('csBox').value || 'd1';
       const pcs = Math.max(1, Number(document.getElementById('csQty').value || 1));
       const price = Number(document.getElementById('csPrice').value || 0);
       const rollId = document.getElementById('csRollId')?.value || '';
-      const inchTxt = (document.getElementById('csInch')?.value || '').trim();
-      const sqIn = inchToSqin(inchTxt);
+      const sqIn = getDirectSqin();
       const isInchCut = sqIn > 0;
       const deductQty = isInchCut ? Number((sqIn * pcs).toFixed(4)) : pcs;
       if (!name || price <= 0) return toast('নাম ও দাম দিন');
@@ -1649,7 +1707,7 @@
       cart.push({
         id: rollId || ('CUSTOM-' + Date.now()),
         rollId,
-        name: inchTxt ? `✂️ ${name} (${inchTxt}")` : `✂️ ${name}`,
+        name: isInchCut ? `✂️ ${name} (${sqIn} sq.in)` : `✂️ ${name}`,
         code: rollId ? (rollItem?.code || 'ROLL') : 'CUSTOM',
         box,
         price,
@@ -1660,13 +1718,14 @@
         isCustom: !rollId,
         isInchCut
       });
-      document.getElementById('csName').value = '';
+      if (document.getElementById('csSqinDirect')) document.getElementById('csSqinDirect').value = '';
       document.getElementById('csInch').value = '';
       document.getElementById('csPrice').value = '';
       document.getElementById('csQty').value = '1';
       calcInchPreview();
       renderCart();
       toast('বিলে যুক্ত হয়েছে');
+      if (goBill) setPosMobileMode('bill');
     }
 
     function clearCartSafe() { cart = []; renderCart(); renderPOS(); }
@@ -1725,7 +1784,15 @@
       entries.forEach(([boxId, amt], idx) => {
         const share = idx === entries.length - 1 ? Math.max(0, paid - allocated) : Math.round((amt / sum) * paid);
         allocated += share;
-        if (b.payMode === 'ONLINE_UPI') { db.onlineTotal = Math.max(0, Number(db.onlineTotal || 0) + sign * share); db.onlineByCounter[boxId] = Math.max(0, Number(db.onlineByCounter[boxId] || 0) + sign * share); }
+        if (b.payMode === 'SPLIT') {
+          const totalPaid = Math.max(1, Number(b.paid || paid));
+          const cashRatio = Math.min(1, Math.max(0, Number(b.cashPart || 0) / totalPaid));
+          const cashShare = Math.round(share * cashRatio);
+          const upiShare = Math.max(0, share - cashShare);
+          db.boxes[boxId] = Math.max(0, Number(db.boxes[boxId] || 0) + sign * cashShare);
+          db.onlineTotal = Math.max(0, Number(db.onlineTotal || 0) + sign * upiShare);
+          db.onlineByCounter[boxId] = Math.max(0, Number(db.onlineByCounter[boxId] || 0) + sign * upiShare);
+        } else if (b.payMode === 'ONLINE_UPI') { db.onlineTotal = Math.max(0, Number(db.onlineTotal || 0) + sign * share); db.onlineByCounter[boxId] = Math.max(0, Number(db.onlineByCounter[boxId] || 0) + sign * share); }
         else { db.boxes[boxId] = Math.max(0, Number(db.boxes[boxId] || 0) + sign * share); }
       });
     }
@@ -1755,14 +1822,16 @@
         return { id: c.id, rollId: c.rollId || '', name: c.name, code: c.code || '-', box: c.box || 'd1', qty: c.qty, deductQty: deduct, price: c.isInchCut ? amt : c.price, cost: Number(it ? it.cost : c.cost || 0), amt, isCustom: !!c.isCustom, isInchCut: !!c.isInchCut };
       });
       const seq = nextBillSerial();
-      const bill = { serialNo: seq.serialNo, memoNo: seq.memoNo, cust: (document.getElementById('billCust').value || '').trim() || 'নগদ কাস্টমার', platePhoto: billPlatePhoto || '', payMode, rows, itemsTotal, labor, disc, total, paid, edited: false, date: todayISO(), time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }) };
+      const cashPart = payMode === 'SPLIT' ? Math.max(0, Number(document.getElementById('billCashPart')?.value || 0)) : (payMode === 'COUNTER' ? paid : 0);
+      const upiPart = payMode === 'SPLIT' ? Math.max(0, Number(document.getElementById('billUpiPart')?.value || Math.max(0, paid - cashPart))) : (payMode === 'ONLINE_UPI' ? paid : 0);
+      const bill = { serialNo: seq.serialNo, memoNo: seq.memoNo, cust: (document.getElementById('billCust').value || '').trim() || 'নগদ কাস্টমার', platePhoto: billPlatePhoto || '', payMode, cashPart, upiPart, rows, itemsTotal, labor, disc, total, paid, edited: false, date: todayISO(), time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }) };
       applyBillSettlement(bill, +1);
       db.bills.unshift(bill);
       cart = []; billPlatePhoto = '';
       document.getElementById('billPlatePreview').hidden = true;
       document.getElementById('plateScanStatus').textContent = '';
       ['billCust', 'billPaid'].forEach(id => { document.getElementById(id).value = ''; });
-      document.getElementById('billDisc').value = '0'; document.getElementById('billLabor').value = '0';
+      document.getElementById('billDisc').value = '0'; document.getElementById('billLabor').value = '0'; syncPayModePills();
       saveDB(); fillSelects(); renderAll(); openBillCopy(bill.memoNo); toast(`বিল ${bill.memoNo} সেভ হয়েছে`);
     }
 
@@ -1783,7 +1852,52 @@
     }
 
     function recalcAndReverseBill(b, fn) { applyBillSettlement(b, -1); fn(b); b.itemsTotal = (b.rows || []).reduce((s, r) => s + Number(r.amt ?? (Number(r.qty || 0) * Number(r.price || 0))), 0); b.total = Math.max(0, b.itemsTotal + Number(b.labor || 0) - Number(b.disc || 0)); if (Number(b.paid || 0) > b.total) b.paid = b.total; b.edited = true; applyBillSettlement(b, +1); saveDB(); renderAll(); fillMissingSelect(); document.getElementById('memoBody').innerHTML = buildInvoiceHTML(b, true); }
-    function openBillCopy(memoNo) { const b = db.bills.find(x => x.memoNo === memoNo); if (!b) return; activeMemoNo = memoNo; fillMissingSelect(); document.getElementById('memoBody').innerHTML = buildInvoiceHTML(b, true); openModal('memoModal'); }
+
+    function syncPayModePills() {
+      const mode = document.getElementById('billPayMode')?.value || 'COUNTER';
+      const c = document.getElementById('pillCash');
+      const u = document.getElementById('pillUpi');
+      const s = document.getElementById('pillSplit');
+      const sp = document.getElementById('splitPayWrap');
+      if (c) c.classList.toggle('active-cash', mode === 'COUNTER');
+      if (u) u.classList.toggle('active-upi', mode === 'ONLINE_UPI');
+      if (s) s.classList.toggle('active-upi', mode === 'SPLIT');
+      if (sp) sp.hidden = mode !== 'SPLIT';
+    }
+    function setLivePayMode(mode) {
+      const sel = document.getElementById('billPayMode');
+      if (sel) sel.value = mode;
+      syncPayModePills();
+      renderLiveBillPreview();
+      toast(mode === 'SPLIT' ? 'ভাগাভাগি (নগদ + UPI) চালু' : (mode === 'ONLINE_UPI' ? 'বিল অনলাইন (UPI) করা হয়েছে' : 'বিল নগদ (কাউন্টার) করা হয়েছে'));
+    }
+    function switchMemoPayMode(mode) {
+      const b = db.bills.find(x => x.memoNo === activeMemoNo);
+      if (!b) return;
+      if (b.payMode === mode) return toast('ইতিমধ্যেই এই মোডে আছে');
+      recalcAndReverseBill(b, bill => { bill.payMode = mode; });
+      syncMemoPayButtons(b);
+      toast(mode === 'ONLINE_UPI' ? 'বিল অনলাইন (UPI)-তে ট্রান্সফার হয়েছে' : 'বিল নগদে ট্রান্সফার হয়েছে');
+    }
+    function editMemoPaid() {
+      const b = db.bills.find(x => x.memoNo === activeMemoNo);
+      if (!b) return;
+      const raw = prompt(`মোট বিল: ₹${Number(b.total || 0)} — কত টাকা জমা/পেড হয়েছে?`, String(Number(b.paid || 0)));
+      if (raw === null) return;
+      const nextPaid = Math.min(Number(b.total || 0), Math.max(0, Number(raw)));
+      recalcAndReverseBill(b, bill => { bill.paid = nextPaid; });
+      toast(`জমা আপডেট: ₹${nextPaid}`);
+    }
+    function syncMemoPayButtons(b) {
+      const c = document.getElementById('memoBtnCash');
+      const u = document.getElementById('memoBtnUpi');
+      const h = document.getElementById('memoPayHint');
+      if (c) c.className = b.payMode === 'COUNTER' ? 'ok sm' : 'ghost sm';
+      if (u) u.className = b.payMode === 'ONLINE_UPI' ? 'ok sm' : 'info sm';
+      if (h) h.textContent = `বর্তমান মোড: ${b.payMode === 'ONLINE_UPI' ? 'অনলাইন (UPI)' : 'নগদ (কাউন্টার)'} • জমা ${fmt(b.paid || 0)} / ${fmt(b.total || 0)}`;
+    }
+
+    function openBillCopy(memoNo) { const b = db.bills.find(x => x.memoNo === memoNo); if (!b) return; activeMemoNo = memoNo; fillMissingSelect(); syncMemoPayButtons(b); document.getElementById('memoBody').innerHTML = buildInvoiceHTML(b, true); openModal('memoModal'); }
     function saveAndCloseMemo() { saveDB(); renderAll(); closeModal('memoModal'); toast('বিল এডিট সেভ হয়েছে'); }
     function adjustBillRow(idx, d) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || !b.rows[idx]) return; recalcAndReverseBill(b, bill => { const r = bill.rows[idx]; const next = r.qty + d; const it = r.rollId ? db.items.find(i => i.id === r.rollId) : (!r.isCustom ? db.items.find(i => i.id === r.id) : null); const unitDeduct = Number(r.deductQty ?? r.qty) / Math.max(1, r.qty); if (next <= 0) { if (it) it.qty = Number((Number(it.qty || 0) + Number(r.deductQty ?? r.qty)).toFixed(4)); bill.rows.splice(idx, 1); } else { if (it) it.qty = Math.max(0, Number((Number(it.qty || 0) - d * unitDeduct).toFixed(4))); r.qty = next; r.deductQty = Number((next * unitDeduct).toFixed(4)); r.amt = r.qty * r.price; } }); }
     function editBillRow(idx) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || !b.rows[idx]) return; const r = b.rows[idx]; const qRaw = prompt(`${r.name} — নতুন পিস:`, String(r.qty)); if (qRaw === null) return; const pRaw = prompt(`${r.name} — নতুন মোট/দর:`, String(r.amt ?? r.price)); if (pRaw === null) return; const nq = Math.max(0, Number(qRaw)), np = Math.max(0, Number(pRaw)); recalcAndReverseBill(b, bill => { const it = r.rollId ? db.items.find(i => i.id === r.rollId) : (!r.isCustom ? db.items.find(i => i.id === r.id) : null); const oldDeduct = Number(r.deductQty ?? r.qty); const unitDeduct = oldDeduct / Math.max(1, r.qty); if (nq === 0) { if (it) it.qty = Number((Number(it.qty || 0) + oldDeduct).toFixed(4)); bill.rows.splice(idx, 1); } else { const newDeduct = Number((nq * unitDeduct).toFixed(4)); if (it) it.qty = Math.max(0, Number((Number(it.qty || 0) - (newDeduct - oldDeduct)).toFixed(4))); r.qty = nq; r.deductQty = newDeduct; r.price = r.isInchCut ? np : (nq ? Number((np / nq).toFixed(2)) : np); r.amt = np; } }); }
@@ -1794,6 +1908,53 @@
     function printMemo() { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; document.getElementById('printStage').innerHTML = buildInvoiceHTML(b, false); setTimeout(() => window.print(), 120); }
 
     function saveTransfer(e) { e.preventDefault(); const fromId = document.getElementById('trFrom').value, toId = document.getElementById('trTo').value; const amt = Math.max(0.01, Number(document.getElementById('trAmt').value || 0)); const note = (document.getElementById('trNote').value || '').trim(); if (fromId === toId) return toast('উৎস ও গন্তব্য আলাদা হতে হবে'); const curFrom = readBalance(fromId); if (curFrom < amt) return toast('উৎস অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই'); writeBalance(fromId, curFrom - amt); writeBalance(toId, readBalance(toId) + amt); db.transfers.unshift({ id: 'TR' + Date.now().toString().slice(-5), fromId, toId, amt, note, date: todayISO() }); e.target.reset(); closeModal('transferModal'); saveDB(); renderAll(); toast('ট্রান্সফার হয়েছে'); }
+
+    let currentRediyamColor = 'লাল';
+    function setPosMobileMode(mode) {
+      const wrap = document.getElementById('posSplitWrap');
+      const bWork = document.getElementById('posTabWork');
+      const bBill = document.getElementById('posTabBill');
+      if (wrap) {
+        wrap.classList.toggle('mobile-show-bill', mode === 'bill');
+        wrap.classList.toggle('mobile-show-work', mode !== 'bill');
+      }
+      if (bWork) bWork.classList.toggle('active', mode !== 'bill');
+      if (bBill) bBill.classList.toggle('active', mode === 'bill');
+      if (mode === 'bill') renderLiveBillPreview();
+    }
+    function pickRediyamColor(name, emoji, btn) {
+      currentRediyamColor = name;
+      document.querySelectorAll('#rediyamColorChips .color-chip').forEach(el => el.classList.remove('selected'));
+      if (btn) btn.classList.add('selected');
+      const inp = document.getElementById('csName');
+      if (inp) inp.value = `Rediyam ${emoji}`;
+    }
+    function getDirectSqin() {
+      const d = Number(document.getElementById('csSqinDirect')?.value || 0);
+      if (d > 0) return d;
+      return inchToSqin(document.getElementById('csInch')?.value || '');
+    }
+    function syncSplitFromCash() {
+      const disc = Math.max(0, Number(document.getElementById('billDisc')?.value || 0));
+      const labor = Math.max(0, Number(document.getElementById('billLabor')?.value || 0));
+      const net = Math.max(0, cart.reduce((s, c) => s + cartLineAmt(c), 0) + labor - disc);
+      const cash = Math.max(0, Number(document.getElementById('billCashPart')?.value || 0));
+      const upi = Math.max(0, net - cash);
+      const upiEl = document.getElementById('billUpiPart');
+      const paidEl = document.getElementById('billPaid');
+      if (upiEl) upiEl.value = String(upi);
+      if (paidEl) paidEl.value = String(Math.min(net, cash + upi));
+      renderLiveBillPreview();
+    }
+    function syncSplitFromPaid() {
+      const mode = document.getElementById('billPayMode')?.value;
+      if (mode !== 'SPLIT') return;
+      const paid = Math.max(0, Number(document.getElementById('billPaid')?.value || 0));
+      const cash = Math.max(0, Number(document.getElementById('billCashPart')?.value || 0));
+      const upiEl = document.getElementById('billUpiPart');
+      if (upiEl) upiEl.value = String(Math.max(0, paid - cash));
+    }
+
     let personalPaneMode = 'both';
     function setPersonalPane(mode) {
       personalPaneMode = mode;
@@ -1850,7 +2011,7 @@
       saveDB(); renderAll(); toast('মেশিন লগ সেভ হয়েছে');
     }
 
-    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v594-${todayISO()}.json`; a.click(); }
+    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v596-${todayISO()}.json`; a.click(); }
     async function restoreFile(e) { const f = e.target.files?.[0]; if (!f) return; const ok = await requestDeleteWithPin('রিস্টোর (বর্তমান ডেটা বদলাবে)'); if (!ok) { e.target.value = ''; return; } const r = new FileReader(); r.onload = () => { try { db = normalizeDB(JSON.parse(r.result)); saveDB(); applySettingsUI(); fillSelects(); renderAll(); toast('রিস্টোর হয়েছে'); } catch (err) { toast('ফাইল সঠিক নয়'); } }; r.readAsText(f); }
 
     function renderPOS() {
