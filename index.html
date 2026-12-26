@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest-v4.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
-  <title>Rocky Sticker Ghar — Business POS v4.7</title>
+  <title>Rocky Sticker Ghar — Business POS v4.8</title>
   <style>
     :root {
       --bg: #0b1220;
@@ -488,10 +488,11 @@
   </style>
 </head>
 <body>
-  <div id="splash" onclick="toGate()">
+  <div id="splash" onclick="forceEnterGate()" role="button" tabindex="0">
     <img class="splash-logo" data-brand-logo src="./logo.png" alt="Rocky Sticker Ghar" />
     <h1 style="margin:0;font-size:1.55rem;" data-shop-name>Rocky Sticker Ghar</h1>
     <div class="muted" data-shop-addr>শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ • ট্যাপ করে ঢুকুন</div>
+    <button type="button" class="ok sm" style="margin-top:8px;" onclick="event.stopPropagation();forceEnterGate();">এখনই ঢুকুন</button>
   </div>
 
   <div id="gate" hidden>
@@ -711,7 +712,7 @@
       <section id="v-settings" hidden>
         <div class="panel">
           <div class="between">
-            <h3 style="margin:0;">⚙️ ড্যাশবোর্ড ও সফটওয়্যার কন্ট্রোল (v4.7)</h3>
+            <h3 style="margin:0;">⚙️ ড্যাশবোর্ড ও সফটওয়্যার কন্ট্রোল (v4.8)</h3>
             <button class="ghost sm" onclick="resetSettingsToDefault()">ডিফল্ট সেটিংসে ফিরুন</button>
           </div>
           <div class="bio-box">
@@ -830,7 +831,7 @@
     const PASS_KEY = 'rsg_v4_pass';
     const BIO_CRED_KEY = 'rsg_v4_bio_cred';
     const MAIN_DATA_KEY = 'rsg_pos_main_db';
-    const LEGACY_KEYS = ['rsg_v4_data_v46', 'rsg_v4_data_v45', 'rsg_v4_data_v44', 'rsg_v4_data_v43', 'rsg_v4_data_v42', 'rsg_v4_data_v4'];
+    const LEGACY_KEYS = ['rsg_v4_data_v47', 'rsg_v4_data_v46', 'rsg_v4_data_v45', 'rsg_v4_data_v44', 'rsg_v4_data_v43', 'rsg_v4_data_v42', 'rsg_v4_data_v4'];
     const DEFAULT_CATS = ['Sticker & Wrap', 'Mug & Frame', 'Bike & Helmet', 'Print & ID'];
     const THEMES = {
       teal: { teal: '#14b8a6', amber: '#f59e0b', info: '#38bdf8' },
@@ -868,6 +869,7 @@
     let customerMode = false;
     let activeMemoNo = null;
     let tempPlatePhoto = '';
+    let __gateOpened = false;
 
     const fmt = n => '₹' + Number(n || 0).toLocaleString('en-IN');
     const openModal = id => { document.getElementById(id).hidden = false; };
@@ -879,6 +881,33 @@
       clearTimeout(toast._t);
       toast._t = setTimeout(() => { e.hidden = true; }, 2300);
     };
+
+    function hideNativeSplashIfAny() {
+      try {
+        const cap = window.Capacitor;
+        const plugin = cap && cap.Plugins && cap.Plugins.SplashScreen;
+        if (plugin && typeof plugin.hide === 'function') {
+          plugin.hide({ fadeOutDuration: 150 }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function forceEnterGate() {
+      if (__gateOpened) return;
+      __gateOpened = true;
+      hideNativeSplashIfAny();
+      const splash = document.getElementById('splash');
+      const gate = document.getElementById('gate');
+      if (splash) {
+        splash.style.display = 'none';
+        splash.hidden = true;
+      }
+      if (gate) {
+        gate.hidden = false;
+        gate.style.display = 'flex';
+      }
+      try { toGate(); } catch (e) {}
+    }
 
     function loadAndMigrateDB(fallbackDB) {
       const merged = JSON.parse(JSON.stringify(fallbackDB));
@@ -1730,8 +1759,16 @@
       renderStockTable();
       renderDashboardExtras();
     }
+
     applySettingsUI();
     renderAll();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      hideNativeSplashIfAny();
+      setTimeout(forceEnterGate, 1200);
+    });
+    window.addEventListener('error', () => { forceEnterGate(); });
+    window.addEventListener('unhandledrejection', () => { forceEnterGate(); });
   </script>
 </body>
 </html>
