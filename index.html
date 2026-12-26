@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest-v4.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
-  <title>Rocky Sticker Ghar v5.2</title>
+  <title>Rocky Sticker Ghar v5.3</title>
   <style>
     :root {
       --bg: #071b20; --surface: #0e2b33; --surface-2: #061418;
@@ -220,7 +220,7 @@
         <img src="./logo.png" alt="RSG" style="width:40px;height:40px;border-radius:11px;object-fit:cover;border:1px solid var(--accent);" />
         <div>
           <strong data-shop-name>Rocky Sticker Ghar</strong>
-          <div class="muted" id="syncBadge" style="font-size:.78rem;">v5.2 • লাইভ ID: rocky-sticker-ghar-v4</div>
+          <div class="muted" id="syncBadge" style="font-size:.78rem;">v5.3 • লাইভ ID: rocky-sticker-ghar-v4</div>
         </div>
         <span class="stock-pill" id="topStockPill">📦 0 আইটেম • ••••</span>
       </div>
@@ -237,15 +237,14 @@
       <div class="hero-strip">
         <div>
           <strong style="font-size:1.1rem;" data-shop-addr>শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ</strong>
-          <div class="muted">৫টি একরূপ ক্যাশ কাউন্টার • কমন অনলাইন (UPI) • পাই-টু-পাই ট্রান্সফার • প্রাইভেসি মোড</div>
+          <div class="muted">৫টি একরূপ ক্যাশ কাউন্টার • কমন অনলাইন (UPI) • পাই-টু-পাই ট্রান্সফার • দুই-মুখী সিঙ্ক</div>
         </div>
         <div class="flex">
           <button type="button" class="info sm" onclick="openModal('transferModal')">⇄ ট্রান্সফার / জমা</button>
-          <button type="button" class="ghost sm" onclick="pushFirestoreSync(true)">☁️ সিঙ্ক</button>
+          <button type="button" class="ghost sm" onclick="pullAndSyncFirestore(true)">☁️ সিঙ্ক</button>
         </div>
       </div>
 
-      <!-- ১. বোর্ড -->
       <section id="v-board">
         <div class="between" style="margin-bottom:10px;">
           <div class="flex">
@@ -291,7 +290,6 @@
         </div>
       </section>
 
-      <!-- ২. বিল বুক (বামে ফর্ম ও স্টক, ডানে লাইভ বিল প্রিভিউ) -->
       <section id="v-pos" hidden>
         <div class="pos-split">
           <div>
@@ -344,7 +342,6 @@
         </div>
       </section>
 
-      <!-- ৩. স্টক এন্ট্রি -->
       <section id="v-stock" hidden>
         <div class="card">
           <div class="between" style="margin-bottom:8px;">
@@ -365,7 +362,6 @@
         </div>
       </section>
 
-      <!-- ৪. স্টক চেক -->
       <section id="v-stockcheck" hidden>
         <div class="card">
           <div class="between" style="margin-bottom:8px;">
@@ -380,7 +376,6 @@
         </div>
       </section>
 
-      <!-- ৫. বিল খাতা (তারিখ ও মাস ভিত্তিক) -->
       <section id="v-bills" hidden>
         <div class="card">
           <div class="between" style="margin-bottom:8px;">
@@ -396,7 +391,6 @@
         </div>
       </section>
 
-      <!-- ৬. বারকোড -->
       <section id="v-barcode" hidden>
         <div class="card">
           <div class="between">
@@ -411,7 +405,6 @@
         </div>
       </section>
 
-      <!-- ৭. পার্সোনাল -->
       <section id="v-personal" hidden>
         <div class="card">
           <div class="between">
@@ -450,7 +443,6 @@
         </div>
       </section>
 
-      <!-- ৮. সেটিংস -->
       <section id="v-settings" hidden>
         <div class="card">
           <div class="between">
@@ -545,6 +537,7 @@
     const PASS_KEY = 'rsg_v5_pass';
     const BIO_CRED_KEY = 'rsg_v4_bio_cred';
     const DATA_KEY = 'rsg_pos_main_db';
+    const SYNC_TS_KEY = 'rsg_v5_updated_at';
     const AUTH_DB_NAME = 'rsg_auth_idb';
     const AUTH_STORE = 'auth';
     const LEGACY_KEYS = ['rsg_fresh_grp_v4_store', 'rsg_v4_data_v48', 'rsg_v4_data_v4'];
@@ -628,6 +621,18 @@
 
     let db = loadDB(), cart = [], activeMemoNo = null, privacyHidden = !!db.settings.defaultHidden, __addingMissing = false, __gateOpened = false, lastActive = Date.now();
 
+    function getLocalUpdatedAt() { return Number(localStorage.getItem(SYNC_TS_KEY) || 0); }
+    function setLocalUpdatedAt(ts) { const n = Number(ts || Date.now()); try { localStorage.setItem(SYNC_TS_KEY, String(n)); } catch (e) {} return n; }
+    function hasMeaningfulData(d) {
+      if (!d) return false;
+      const billsLen = Array.isArray(d.bills) ? d.bills.length : 0;
+      const logsLen = Array.isArray(d.personal?.logs) ? d.personal.logs.length : 0;
+      const trLen = Array.isArray(d.transfers) ? d.transfers.length : 0;
+      const boxSum = Object.values(d.boxes || {}).reduce((s, v) => s + Number(v || 0), 0);
+      const accSum = Object.values(d.accounts || {}).reduce((s, v) => s + Number(v || 0), 0);
+      return billsLen > 0 || logsLen > 0 || trLen > 0 || boxSum > 0 || accSum > 0 || Number(d.onlineTotal || 0) > 0;
+    }
+
     function authIdbPut(key, val) {
       return new Promise(resolve => {
         try {
@@ -657,7 +662,9 @@
       return v;
     }
 
-    function saveDB() {
+    function saveDB(options = {}) {
+      const skipPush = !!options.skipPush;
+      const ts = options.updatedAt ? setLocalUpdatedAt(options.updatedAt) : setLocalUpdatedAt(Date.now());
       const raw = JSON.stringify(db);
       try { localStorage.setItem(DATA_KEY, raw); } catch (e) {}
       try {
@@ -667,16 +674,44 @@
           req.onsuccess = () => req.result.transaction('kv', 'readwrite').objectStore('kv').put(raw, DATA_KEY);
         }
       } catch (e) {}
-      pushFirestoreSync(false);
+      if (!skipPush) pushFirestoreSync(false, ts);
     }
 
-    async function pushFirestoreSync(showToast) {
-      if (!navigator.onLine) return showToast && toast('অফলাইন—লোকাল ডেটা সেভ আছে');
+    async function pushFirestoreSync(showToast = false, ts = getLocalUpdatedAt()) {
+      if (!navigator.onLine) { if (showToast) toast('অফলাইন—লোকাল ডেটা সেভ আছে'); return; }
       try {
         const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/shops/${encodeURIComponent(SHOP_ID)}`;
-        const body = { fields: { payload: { stringValue: JSON.stringify(db) }, updatedAt: { stringValue: new Date().toISOString() } } };
-        await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        if (showToast) toast('ক্লাউডে সিঙ্ক হয়েছে');
+        const body = { fields: { payload: { stringValue: JSON.stringify(db) }, updatedAtMs: { integerValue: String(ts || Date.now()) }, updatedAt: { stringValue: new Date(ts || Date.now()).toISOString() } } };
+        const res = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (showToast) toast('Firebase-এ সিঙ্ক হয়েছে');
+      } catch (e) { if (showToast) toast('Firebase সিঙ্ক করা যায়নি'); }
+    }
+
+    async function pullAndSyncFirestore(showToast = false) {
+      if (!navigator.onLine) { if (showToast) toast('অফলাইন—লোকাল ডেটা দেখাচ্ছে'); return; }
+      const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/shops/${encodeURIComponent(SHOP_ID)}`;
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (res.status === 404) { if (hasMeaningfulData(db)) await pushFirestoreSync(showToast, getLocalUpdatedAt() || Date.now()); return; }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const doc = await res.json();
+        const fields = doc?.fields || {};
+        const cloudPayload = fields.payload?.stringValue;
+        const cloudTs = Number(fields.updatedAtMs?.integerValue || Date.parse(fields.updatedAt?.stringValue || '') || 0);
+        const localTs = getLocalUpdatedAt();
+        if (cloudPayload && cloudTs > localTs) {
+          const parsed = normalizeDB(JSON.parse(cloudPayload));
+          if (hasMeaningfulData(parsed) || !hasMeaningfulData(db)) {
+            db = parsed;
+            saveDB({ skipPush: true, updatedAt: cloudTs });
+            applySettingsUI(); fillSelects(); renderAll();
+            if (showToast) toast('Firebase থেকে লেটেস্ট হিসাব এসেছে');
+            return;
+          }
+        }
+        if (localTs > cloudTs && hasMeaningfulData(db)) await pushFirestoreSync(showToast, localTs);
+        else if (showToast) toast('ইতিমধ্যেই লেটেস্ট হিসাব আছে');
       } catch (e) { if (showToast) toast('সিঙ্ক করা যায়নি'); }
     }
 
@@ -692,9 +727,7 @@
       else db.accounts[id] = v;
     }
 
-    function hideNativeSplashIfAny() {
-      try { const p = window.Capacitor?.Plugins?.SplashScreen; if (p && typeof p.hide === 'function') p.hide({ fadeOutDuration: 120 }).catch(() => {}); } catch (e) {}
-    }
+    function hideNativeSplashIfAny() { try { const p = window.Capacitor?.Plugins?.SplashScreen; if (p && typeof p.hide === 'function') p.hide({ fadeOutDuration: 120 }).catch(() => {}); } catch (e) {} }
     function getNativeBiometricPlugin() { const p = window.Capacitor?.Plugins; return p ? (p.NativeBiometric || p.BiometricAuth || null) : null; }
     function b64ToBuf(b64) { const bin = atob(b64); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out.buffer; }
     function bufToB64(buf) { const arr = new Uint8Array(buf); let s = ''; for (let i = 0; i < arr.length; i++) s += String.fromCharCode(arr[i]); return btoa(s); }
@@ -704,7 +737,6 @@
       const btnUnlock = document.getElementById('btnBioUnlock'), btnEnroll = document.getElementById('btnBioEnroll'), btnReset = document.getElementById('btnBioReset');
       const nativeBio = getNativeBiometricPlugin();
       const cred = await loadAuthSecret(BIO_CRED_KEY);
-
       if (nativeBio && typeof nativeBio.verifyIdentity === 'function') {
         badge.textContent = 'APK রেডি'; badge.className = 'badge badge-ok';
         status.textContent = 'ফোনের নেটিভ ফিঙ্গারপ্রিন্ট দিয়ে সরাসরি ঢুকতে পারবেন।';
@@ -730,16 +762,7 @@
       const err = document.getElementById('gErr');
       if (!(window.PublicKeyCredential && window.isSecureContext)) { err.textContent = 'HTTPS বা APK ছাড়া সেটআপ হবে না।'; return; }
       try {
-        const cred = await navigator.credentials.create({
-          publicKey: {
-            challenge: crypto.getRandomValues(new Uint8Array(32)),
-            rp: { name: db.settings.shopName || 'Rocky Sticker Ghar' },
-            user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'rocky-pos', displayName: 'Rocky Sticker Ghar' },
-            pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
-            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
-            timeout: 60000
-          }
-        });
+        const cred = await navigator.credentials.create({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), rp: { name: db.settings.shopName || 'Rocky Sticker Ghar' }, user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'rocky-pos', displayName: 'Rocky Sticker Ghar' }, pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' }, timeout: 60000 } });
         await saveAuthSecret(BIO_CRED_KEY, bufToB64(cred.rawId));
         err.textContent = ''; await refreshBioUI(); toast('ফিঙ্গারপ্রিন্ট সেটআপ সফল');
       } catch (e) { err.textContent = 'ফিঙ্গারপ্রিন্ট সেটআপ বাতিল হয়েছে।'; }
@@ -749,24 +772,16 @@
       const err = document.getElementById('gErr'); err.textContent = '';
       const nativeBio = getNativeBiometricPlugin();
       if (nativeBio && typeof nativeBio.verifyIdentity === 'function') {
-        try {
-          await nativeBio.verifyIdentity({ reason: 'Rocky Sticker Ghar খুলতে ফিঙ্গারপ্রিন্ট দিন', title: 'ফিঙ্গারপ্রিন্ট লক', subtitle: 'আঙুলের ছাপ দিন', negativeButtonText: 'পাসওয়ার্ড' });
-          openAppAfterAuth(); return;
-        } catch (e) { err.textContent = 'ফিঙ্গারপ্রিন্ট মেলেনি—পাসওয়ার্ড দিন।'; return; }
+        try { await nativeBio.verifyIdentity({ reason: 'Rocky Sticker Ghar খুলতে ফিঙ্গারপ্রিন্ট দিন', title: 'ফিঙ্গারপ্রিন্ট লক', subtitle: 'আঙুলের ছাপ দিন', negativeButtonText: 'পাসওয়ার্ড' }); openAppAfterAuth(); return; }
+        catch (e) { err.textContent = 'ফিঙ্গারপ্রিন্ট মেলেনি—পাসওয়ার্ড দিন।'; return; }
       }
       const credB64 = await loadAuthSecret(BIO_CRED_KEY);
       if (!credB64 || !(window.PublicKeyCredential && window.isSecureContext)) { err.textContent = 'ফিঙ্গারপ্রিন্ট সেটআপ নেই—পাসওয়ার্ড দিন।'; return; }
-      try {
-        await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ id: b64ToBuf(credB64), type: 'public-key' }], userVerification: 'required', timeout: 60000 } });
-        openAppAfterAuth();
-      } catch (e) { err.textContent = 'ফিঙ্গারপ্রিন্ট মেলেনি—পাসওয়ার্ড দিন।'; }
+      try { await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ id: b64ToBuf(credB64), type: 'public-key' }], userVerification: 'required', timeout: 60000 } }); openAppAfterAuth(); }
+      catch (e) { err.textContent = 'ফিঙ্গারপ্রিন্ট মেলেনি—পাসওয়ার্ড দিন।'; }
     }
 
-    async function resetFingerprint() {
-      try { localStorage.removeItem(BIO_CRED_KEY); } catch (e) {}
-      await authIdbPut(BIO_CRED_KEY, null);
-      await refreshBioUI(); toast('ফিঙ্গারপ্রিন্ট রিসেট হয়েছে');
-    }
+    async function resetFingerprint() { try { localStorage.removeItem(BIO_CRED_KEY); } catch (e) {} await authIdbPut(BIO_CRED_KEY, null); await refreshBioUI(); toast('ফিঙ্গারপ্রিন্ট রিসেট হয়েছে'); }
 
     async function forceEnterGate() {
       if (__gateOpened) return; __gateOpened = true;
@@ -792,11 +807,9 @@
       document.getElementById('billMonthFilter').value = t.slice(0, 7);
       lastActive = Date.now();
       clearInterval(window._autoLockTimer);
-      window._autoLockTimer = setInterval(() => {
-        const mins = Number(db.settings.autoLockMin || 0);
-        if (mins > 0 && !document.getElementById('app').hidden && (Date.now() - lastActive > mins * 60000)) lockApp();
-      }, 15000);
+      window._autoLockTimer = setInterval(() => { const mins = Number(db.settings.autoLockMin || 0); if (mins > 0 && !document.getElementById('app').hidden && (Date.now() - lastActive > mins * 60000)) lockApp(); }, 15000);
       applySettingsUI(); fillSelects(); go(db.settings.defaultView || 'pos');
+      pullAndSyncFirestore(false);
     }
     ['click', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
 
@@ -804,11 +817,8 @@
     async function submitGate() {
       const p1 = document.getElementById('gPass').value.trim(), p2 = document.getElementById('gConfirm').value.trim(), err = document.getElementById('gErr');
       const saved = await loadAuthSecret(PASS_KEY);
-      if (!saved) {
-        if (p1.length < 4) return err.textContent = 'কমপক্ষে ৪ অক্ষর দিন।';
-        if (p1 !== p2) return err.textContent = 'পাসওয়ার্ড মেলেনি।';
-        await saveAuthSecret(PASS_KEY, await sha(p1));
-      } else if (await sha(p1) !== saved) return err.textContent = 'ভুল পাসওয়ার্ড!';
+      if (!saved) { if (p1.length < 4) return err.textContent = 'কমপক্ষে ৪ অক্ষর দিন।'; if (p1 !== p2) return err.textContent = 'পাসওয়ার্ড মেলেনি।'; await saveAuthSecret(PASS_KEY, await sha(p1)); }
+      else if (await sha(p1) !== saved) return err.textContent = 'ভুল পাসওয়ার্ড!';
       openAppAfterAuth();
     }
     async function lockApp() { document.getElementById('app').hidden = true; document.getElementById('gate').hidden = false; document.getElementById('gPass').value = ''; await refreshBioUI(); }
@@ -864,15 +874,7 @@
 
     function saveStock(e) {
       e.preventDefault();
-      db.items.unshift({
-        id: String(Date.now()),
-        code: (document.getElementById('sCode').value || ('RSG-' + (4001 + db.items.length))).toUpperCase(),
-        box: document.getElementById('sBox').value,
-        name: document.getElementById('sName').value.trim(),
-        price: Number(document.getElementById('sPrice').value),
-        cost: Number(document.getElementById('sCost').value || 0),
-        qty: Number(document.getElementById('sQty').value)
-      });
+      db.items.unshift({ id: String(Date.now()), code: (document.getElementById('sCode').value || ('RSG-' + (4001 + db.items.length))).toUpperCase(), box: document.getElementById('sBox').value, name: document.getElementById('sName').value.trim(), price: Number(document.getElementById('sPrice').value), cost: Number(document.getElementById('sCost').value || 0), qty: Number(document.getElementById('sQty').value) });
       e.target.reset(); fillSelects(); saveDB(); renderAll(); toast('স্টক সেভ হয়েছে');
     }
 
@@ -904,28 +906,22 @@
       const total = Math.max(0, itemsTotal + labor - disc);
       const paidRaw = (document.getElementById('billPaid')?.value || '').trim();
       const paid = paidRaw === '' ? total : Math.min(total, Math.max(0, Number(paidRaw)));
-      const draft = {
-        memoNo: 'DRAFT-LIVE',
-        cust: (document.getElementById('billCust')?.value || '').trim() || 'নগদ কাস্টমার',
-        phone: (document.getElementById('billPhone')?.value || '').trim(),
-        payMode: document.getElementById('billPayMode')?.value || 'COUNTER',
-        rows: cart.map(c => ({ name: c.name, code: c.code || '-', qty: c.qty, price: c.price, amt: c.qty * c.price })),
-        total, paid, edited: false, date: todayISO(), time: 'LIVE'
-      };
+      const draft = { memoNo: 'DRAFT-LIVE', cust: (document.getElementById('billCust')?.value || '').trim() || 'নগদ কাস্টমার', phone: (document.getElementById('billPhone')?.value || '').trim(), payMode: document.getElementById('billPayMode')?.value || 'COUNTER', rows: cart.map(c => ({ name: c.name, code: c.code || '-', qty: c.qty, price: c.price, amt: c.qty * c.price })), total, paid, edited: false, date: todayISO(), time: 'LIVE' };
       el.innerHTML = buildInvoiceHTML(draft, false);
     }
 
     function applyBillSettlement(b, sign) {
-      const paid = Number(b.paid || 0), rows = b.rows || [], sum = rows.reduce((s, r) => s + Number(r.amt || 0), 0) || paid;
-      rows.forEach(r => {
-        const boxId = BOXES.some(x => x.id === r.box) ? r.box : 'd1';
-        const share = Math.round(sum > 0 ? (Number(r.amt || 0) / sum) * paid : paid);
-        if (b.payMode === 'ONLINE_UPI') {
-          db.onlineTotal = Math.max(0, Number(db.onlineTotal || 0) + sign * share);
-          db.onlineByCounter[boxId] = Math.max(0, Number(db.onlineByCounter[boxId] || 0) + sign * share);
-        } else {
-          db.boxes[boxId] = Math.max(0, Number(db.boxes[boxId] || 0) + sign * share);
-        }
+      const paid = Number(b.paid || 0), rows = b.rows || [];
+      if (!rows.length || paid <= 0) return;
+      const boxTotals = {};
+      rows.forEach(r => { const boxId = BOXES.some(x => x.id === r.box) ? r.box : 'd1'; boxTotals[boxId] = (boxTotals[boxId] || 0) + Number(r.amt || 0); });
+      const entries = Object.entries(boxTotals), sum = entries.reduce((s, [, v]) => s + v, 0) || paid;
+      let allocated = 0;
+      entries.forEach(([boxId, amt], idx) => {
+        const share = idx === entries.length - 1 ? Math.max(0, paid - allocated) : Math.round((amt / sum) * paid);
+        allocated += share;
+        if (b.payMode === 'ONLINE_UPI') { db.onlineTotal = Math.max(0, Number(db.onlineTotal || 0) + sign * share); db.onlineByCounter[boxId] = Math.max(0, Number(db.onlineByCounter[boxId] || 0) + sign * share); }
+        else { db.boxes[boxId] = Math.max(0, Number(db.boxes[boxId] || 0) + sign * share); }
       });
     }
 
@@ -938,18 +934,8 @@
       const paidRaw = (document.getElementById('billPaid')?.value || '').trim();
       const paid = paidRaw === '' ? total : Math.min(total, Math.max(0, Number(paidRaw)));
       const payMode = document.getElementById('billPayMode').value;
-      const rows = cart.map(c => {
-        const it = db.items.find(x => x.id === c.id);
-        if (it) it.qty = Math.max(0, it.qty - c.qty);
-        return { id: c.id, name: c.name, code: c.code || '-', box: c.box || 'd1', qty: c.qty, price: c.price, amt: c.price * c.qty };
-      });
-      const bill = {
-        memoNo: 'ROCKY-' + Date.now().toString().slice(-5),
-        cust: (document.getElementById('billCust').value || '').trim() || 'নগদ কাস্টমার',
-        phone: (document.getElementById('billPhone').value || '').trim(),
-        payMode, rows, itemsTotal, labor, disc, total, paid, edited: false,
-        date: todayISO(), time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })
-      };
+      const rows = cart.map(c => { const it = db.items.find(x => x.id === c.id); if (it) it.qty = Math.max(0, it.qty - c.qty); return { id: c.id, name: c.name, code: c.code || '-', box: c.box || 'd1', qty: c.qty, price: c.price, amt: c.price * c.qty }; });
+      const bill = { memoNo: 'ROCKY-' + Date.now().toString().slice(-5), cust: (document.getElementById('billCust').value || '').trim() || 'নগদ কাস্টমার', phone: (document.getElementById('billPhone').value || '').trim(), payMode, rows, itemsTotal, labor, disc, total, paid, edited: false, date: todayISO(), time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }) };
       applyBillSettlement(bill, +1);
       db.bills.unshift(bill);
       cart = [];
@@ -1004,9 +990,9 @@
       const amt = Math.max(1, Number(document.getElementById('trAmt').value || 0));
       const note = (document.getElementById('trNote').value || '').trim();
       if (fromId === toId) return toast('উৎস ও গন্তব্য আলাদা হতে হবে');
-      const curFrom = readBalance(db, fromId);
+      const curFrom = readBalance(fromId);
       if (curFrom < amt) return toast('উৎস অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই');
-      writeBalance(fromId, curFrom - amt); writeBalance(toId, readBalance(db, toId) + amt);
+      writeBalance(fromId, curFrom - amt); writeBalance(toId, readBalance(toId) + amt);
       db.transfers.unshift({ id: 'TR' + Date.now().toString().slice(-5), fromId, toId, amt, note, date: todayISO() });
       e.target.reset(); closeModal('transferModal'); saveDB(); renderAll(); toast('ট্রান্সফার হয়েছে');
     }
@@ -1016,7 +1002,7 @@
       const src = document.getElementById(category === 'household' ? 'pfSource' : 'phSource').value;
       const amt = Math.max(1, Number(document.getElementById(category === 'household' ? 'pfAmt' : 'phAmt').value || 0));
       const note = (document.getElementById(category === 'household' ? 'pfNote' : 'phNote').value || '').trim();
-      const cur = readBalance(db, src);
+      const cur = readBalance(src);
       if (cur < amt) return toast('নির্বাচিত মাধ্যমে পর্যাপ্ত টাকা নেই');
       writeBalance(src, cur - amt);
       db.personal[category] = Number(db.personal[category] || 0) + amt;
@@ -1024,7 +1010,7 @@
       e.target.reset(); saveDB(); renderAll(); toast('খরচ সেভ হয়েছে');
     }
 
-    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v52-${todayISO()}.json`; a.click(); }
+    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v53-${todayISO()}.json`; a.click(); }
     function restoreFile(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { db = normalizeDB(JSON.parse(r.result)); saveDB(); applySettingsUI(); fillSelects(); renderAll(); toast('রিস্টোর হয়েছে'); } catch (err) { toast('ফাইল সঠিক নয়'); } }; r.readAsText(f); }
 
     function renderPOS() {
