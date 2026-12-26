@@ -486,7 +486,7 @@
               <div><label id="lblSName">মেন ক্যাশ আইটেম (রোল বা পিস)</label><input id="sName" required /></div>
               <div><label>ক্যাশ কাউন্টার</label><select id="sBox" onchange="syncCatWithBox()"></select></div>
               <div><label>কেনা দাম (₹)</label><input id="sCost" type="number" min="0" step="any" value="0" /></div>
-              <div><label>বিক্রি দাম (₹)</label><input id="sPrice" type="number" min="0.01" step="any" required /></div>
+              <div><label>বিক্রি দাম (₹)</label><input id="sPrice" type="number" min="0" step="any" placeholder="খালি রাখলে 0" /></div>
               <div><label id="lblSQty">পরিমাণ (PCS)</label><input id="sQty" type="number" min="0" step="any" required /></div>
               <div id="wrapSCode">
                 <label>কোড / বারকোড (অটো আসবে, ইচ্ছেমতো বদলাতে পারবেন)</label>
@@ -594,11 +594,33 @@
           </div>
           <div class="grid2">
             <form class="card" style="background:var(--surface-2);margin:0;" onsubmit="savePersonalExpense(event, 'household')">
-              <strong>🏠 সংসার খরচ</strong>
+              <strong>🏠 সংসার খরচ (শর্টকাট)</strong>
+              <label>কার খরচ</label>
+              <select id="pfTag">
+                <option value="সবাই">সবাই</option>
+                <option value="রকি">রকি</option>
+                <option value="সোনালী">সোনালী</option>
+                <option value="আয়ুষ">আয়ুষ</option>
+                <option value="রোকিয়া">রোকিয়া</option>
+              </select>
+              <label>কারণ</label>
+              <select id="pfReason">
+                <option value="বাজার">বাজার</option>
+                <option value="মাছ-মাংস">মাছ-মাংস</option>
+                <option value="চাল-ডাল">চাল-ডাল</option>
+                <option value="গ্যাস">গ্যাস</option>
+                <option value="কারেন্ট">কারেন্ট</option>
+                <option value="ওষুধ">ওষুধ</option>
+                <option value="কাপড়">কাপড়</option>
+                <option value="পড়াশোনা">পড়াশোনা</option>
+                <option value="চা-নাস্তা">চা-নাস্তা</option>
+                <option value="রিচার্জ">রিচার্জ</option>
+                <option value="যাতায়াত">যাতায়াত</option>
+                <option value="অন্যান্য">অন্যান্য</option>
+              </select>
               <label>কোন মাধ্যম থেকে কাটবে</label><select id="pfSource" class="acc-select"></select>
-              <label>টাকা (₹)</label><input id="pfAmt" type="number" min="1" step="any" required />
-              <label>বিবরণ</label><input id="pfNote" placeholder="বাজার, চাল-ডাল, গ্যাস" required />
-              <button class="danger" style="margin-top:10px;" type="submit">সংসার খরচে লিখুন</button>
+              <label>টাকা (₹)</label><input id="pfAmt" type="number" min="1" step="any" placeholder="যেমন: 500" required />
+              <button class="danger" style="margin-top:10px;" type="submit">খরচ সেভ করুন</button>
             </form>
             <form class="card" style="background:var(--surface-2);margin:0;" onsubmit="savePersonalExpense(event, 'hand')">
               <strong>☕ হাত খরচ</strong>
@@ -608,6 +630,10 @@
               <button class="amber" style="margin-top:10px;" type="submit">হাত খরচে লিখুন</button>
             </form>
           </div>
+        </div>
+        <div class="card" style="background:var(--surface-2);">
+          <strong style="color:var(--accent);">📊 কার কত খরচ</strong>
+          <div id="personSummaryGrid" class="grid4" style="margin-top:8px;"></div>
         </div>
         <div class="card">
           <h3 style="margin:0 0 8px;">পার্সোনাল ও ট্রান্সফার খাতা</h3>
@@ -1438,7 +1464,7 @@
         code: finalCode,
         box,
         name: document.getElementById('sName').value.trim(),
-        price: Number(document.getElementById('sPrice').value),
+        price: Number(document.getElementById('sPrice').value || 0),
         cost: Number(document.getElementById('sCost').value || 0),
         qty: Number(document.getElementById('sQty').value),
         photo: sPhotoData || ''
@@ -1579,8 +1605,16 @@
       });
     }
 
+    function checkBillRates(items) {
+      const missing = (items || []).filter(i => Number(i.price || 0) <= 0);
+      if (!missing.length) return true;
+      const names = missing.map(i => i.name || 'Sticker').join(', ');
+      return confirm(`সতর্কতা: নিচের আইটেমের রেট দেওয়া হয়নি:\n${names}\n\nরেট বাকি রেখেই বিল সেভ করবেন?`);
+    }
+
     function checkoutBill() {
       if (!cart.length) return toast('আগে আইটেম যোগ করুন');
+      if (!checkBillRates(cart)) return;
       const disc = Math.max(0, Number(document.getElementById('billDisc')?.value || 0));
       const labor = Math.max(0, Number(document.getElementById('billLabor')?.value || 0));
       const itemsTotal = cart.reduce((s, c) => s + cartLineAmt(c), 0);
@@ -1635,7 +1669,25 @@
     function printMemo() { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; document.getElementById('printStage').innerHTML = buildInvoiceHTML(b, false); setTimeout(() => window.print(), 120); }
 
     function saveTransfer(e) { e.preventDefault(); const fromId = document.getElementById('trFrom').value, toId = document.getElementById('trTo').value; const amt = Math.max(0.01, Number(document.getElementById('trAmt').value || 0)); const note = (document.getElementById('trNote').value || '').trim(); if (fromId === toId) return toast('উৎস ও গন্তব্য আলাদা হতে হবে'); const curFrom = readBalance(fromId); if (curFrom < amt) return toast('উৎস অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই'); writeBalance(fromId, curFrom - amt); writeBalance(toId, readBalance(toId) + amt); db.transfers.unshift({ id: 'TR' + Date.now().toString().slice(-5), fromId, toId, amt, note, date: todayISO() }); e.target.reset(); closeModal('transferModal'); saveDB(); renderAll(); toast('ট্রান্সফার হয়েছে'); }
-    function savePersonalExpense(e, category) { e.preventDefault(); const src = document.getElementById(category === 'household' ? 'pfSource' : 'phSource').value; const amt = Math.max(0.01, Number(document.getElementById(category === 'household' ? 'pfAmt' : 'phAmt').value || 0)); const note = (document.getElementById(category === 'household' ? 'pfNote' : 'phNote').value || '').trim(); const cur = readBalance(src); if (cur < amt) return toast('নির্বাচিত মাধ্যমে পর্যাপ্ত টাকা নেই'); writeBalance(src, cur - amt); db.personal[category] = Number(db.personal[category] || 0) + amt; db.personal.logs.unshift({ id: 'P' + Date.now().toString().slice(-5), category, src, amt, note, date: todayISO() }); e.target.reset(); saveDB(); renderAll(); toast('খরচ সেভ হয়েছে'); }
+    function savePersonalExpense(e, category) {
+      e.preventDefault();
+      const isHouse = category === 'household';
+      const src = document.getElementById(isHouse ? 'pfSource' : 'phSource').value;
+      const amt = Math.max(0.01, Number(document.getElementById(isHouse ? 'pfAmt' : 'phAmt').value || 0));
+      const tag = isHouse ? (document.getElementById('pfTag')?.value || 'সবাই') : 'রকি';
+      const note = isHouse
+        ? (document.getElementById('pfReason')?.value || 'সংসার খরচ')
+        : ((document.getElementById('phNote')?.value || '').trim() || 'হাত খরচ');
+      const cur = readBalance(src);
+      if (cur < amt) return toast('নির্বাচিত মাধ্যমে পর্যাপ্ত টাকা নেই');
+      writeBalance(src, cur - amt);
+      db.personal[category] = Number(db.personal[category] || 0) + amt;
+      db.personal.logs.unshift({ id: 'P' + Date.now().toString().slice(-5), category, tag, src, amt, note, date: todayISO() });
+      e.target.reset();
+      saveDB();
+      renderAll();
+      toast(`${tag} — ${note} (${fmt(amt)}) সেভ হয়েছে`);
+    }
 
     function saveShopExpense(e) {
       e.preventDefault();
@@ -1706,9 +1758,10 @@
       const mBills = db.bills.filter(b => String(b.date || '').startsWith(m));
       const mSaleSum = mBills.reduce((s, b) => s + Number(b.total || 0), 0);
       const mDueSum = mBills.reduce((s, b) => s + Math.max(0, Number(b.total || 0) - Number(b.paid || 0)), 0);
-      const stockSell = db.items.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 0), 0);
-      const stockCost = db.items.reduce((s, i) => s + Number(i.cost || 0) * Number(i.qty || 0), 0);
-      const mGrossProfit = mBills.reduce((s, b) => { const rowsCost = (b.rows || []).reduce((rs, r) => { const it = db.items.find(x => x.id === r.id); return rs + Number(r.cost ?? (it ? it.cost : 0) ?? 0) * Number(r.qty || 0); }, 0); return s + (Number(b.total || 0) - rowsCost); }, 0);
+      const pricedItems = db.items.filter(i => Number(i.price || 0) > 0 && Number(i.cost || 0) > 0);
+      const stockSell = pricedItems.reduce((s, i) => s + Number(i.price) * Number(i.qty || 0), 0);
+      const stockCost = pricedItems.reduce((s, i) => s + Number(i.cost) * Number(i.qty || 0), 0);
+      const mGrossProfit = mBills.reduce((s, b) => { const rowsCost = (b.rows || []).filter(r => Number(r.cost || 0) > 0).reduce((rs, r) => { const it = db.items.find(x => x.id === r.id); return rs + Number(r.cost ?? (it ? it.cost : 0) ?? 0) * Number(r.qty || 1); }, 0); return s + (Number(b.total || 0) - rowsCost); }, 0);
       const mExpSum = (db.shopExpenses || []).filter(x => String(x.date || '').startsWith(m)).reduce((s, x) => s + Number(x.amt || 0), 0);
       const mMlSum = (db.machineLogs || []).filter(x => String(x.date || '').startsWith(m)).reduce((s, x) => s + Number(x.amt || 0), 0);
       const mNetProfit = mGrossProfit - mExpSum - mMlSum;
@@ -1738,9 +1791,20 @@
       document.getElementById('pVault').textContent = mask(db.accounts.HOME_VAULT);
       document.getElementById('pHouse').textContent = mask(db.personal.household);
       document.getElementById('pHand').textContent = mask(db.personal.hand);
+      const totals = { 'সবাই': 0, 'রকি': 0, 'সোনালী': 0, 'আয়ুষ': 0, 'রোকিয়া': 0 };
+      (db.personal.logs || []).forEach(l => {
+        const key = totals[l.tag] !== undefined ? l.tag : 'সবাই';
+        totals[key] += Number(l.amt || 0);
+      });
+      const sumGrid = document.getElementById('personSummaryGrid');
+      if (sumGrid) {
+        sumGrid.innerHTML = Object.entries(totals).map(([name, val]) =>
+          `<div class="metric" style="padding:10px;"><small>${name}</small><strong>${mask(val)}</strong></div>`
+        ).join('');
+      }
       const logs = [
         ...(db.transfers || []).map(t => ({ date: t.date, txt: `⇄ ট্রান্সফার: ${accName(t.fromId)} → ${accName(t.toId)} (${t.note || '-'})`, amt: mask(t.amt) })),
-        ...(db.personal.logs || []).map(l => ({ date: l.date, txt: `${l.category === 'household' ? '🏠 সংসার' : '☕ হাত খরচ'} (${accName(l.src)}): ${l.note}`, amt: '-' + mask(l.amt) }))
+        ...(db.personal.logs || []).map(l => ({ date: l.date, txt: `${l.tag || 'সবাই'} • ${l.note} (${accName(l.src)})`, amt: '-' + mask(l.amt) }))
       ];
       document.getElementById('personalLog').innerHTML = logs.map(x => `<div class="row-item"><div><strong>${x.txt}</strong><div class="muted">${x.date}</div></div><strong>${x.amt}</strong></div>`).join('') || '<p class="muted">কোনো এন্ট্রি নেই</p>';
     }
