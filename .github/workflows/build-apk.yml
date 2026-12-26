@@ -22,7 +22,7 @@ jobs:
       - name: Setup Capacitor 6 and sync web files
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capgo/capacitor-native-biometric
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capgo/capacitor-native-biometric@6 --legacy-peer-deps
           mkdir -p www
           cp index.html www/
           [ -f logo.png ] && cp logo.png www/ || true
