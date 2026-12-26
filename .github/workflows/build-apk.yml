@@ -22,15 +22,23 @@ jobs:
       - name: Setup Capacitor 6 and sync web files
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capgo/capacitor-native-biometric@6 --legacy-peer-deps
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capgo/capacitor-native-biometric@6 --legacy-peer-deps || npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 --legacy-peer-deps
           mkdir -p www
           cp index.html www/
           [ -f logo.png ] && cp logo.png www/ || true
           [ -f manifest-v4.json ] && cp manifest-v4.json www/ || true
           [ -f owner.jpg ] && cp owner.jpg www/ || true
           npx cap init "Rocky Sticker Ghar v4" "com.rockystickerghar.v4" --web-dir www
+          [ -f capacitor.config.json ] && cp capacitor.config.json android/app/src/main/assets/capacitor.config.json || true
           npx cap add android
           npx cap sync android
+
+      - name: Ensure biometric permission in AndroidManifest
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ] && ! grep -q "USE_BIOMETRIC" "$MANIFEST"; then
+            python3 -c "from pathlib import Path; p=Path('$MANIFEST'); s=p.read_text(); p.write_text(s.replace('<application', '<uses-permission android:name=\"android.permission.USE_BIOMETRIC\" />\n    <application', 1))"
+          fi
 
       - name: Apply custom app icon and splash from logo.png
         run: |
