@@ -190,7 +190,7 @@
         <img src="./logo.png" alt="Logo" />
         <div>
           <h2 style="margin:0;font-size:1.25rem;">Rocky Sticker Ghar</h2>
-          <div id="gateHint" class="muted">নিজের পাসওয়ার্ড দিন</div>
+          <div id="gateHint" class="muted">ফিঙ্গারপ্রিন্ট বা পাসওয়ার্ড দিন</div>
         </div>
       </div>
 
@@ -199,7 +199,7 @@
         <button id="bioEnroll" type="button" class="ghost" style="margin-top:6px;" onclick="enrollBio()">+ ফিঙ্গারপ্রিন্ট সেট করুন</button>
       </div>
 
-      <label>পাসওয়ার্ড</label>
+      <label>ব্যাকআপ পাসওয়ার্ড (ঐচ্ছিক যদি ফিঙ্গারপ্রিন্ট না থাকে)</label>
       <input id="gPass" type="password" placeholder="নিজের ইচ্ছামতো পাসওয়ার্ড" />
       <div id="gConfirmWrap">
         <label>পাসওয়ার্ড নিশ্চিত করুন</label>
@@ -221,7 +221,7 @@
         <img src="./logo.png" alt="RSG" style="width:44px;height:44px;border-radius:11px;object-fit:cover;border:1px solid var(--accent);" />
         <div>
           <strong style="font-size:1.12rem;">Rocky Sticker Ghar</strong>
-          <div class="muted" id="syncBadge" style="font-size:.82rem;">v4 • লোকাল + সিঙ্ক রেডি</div>
+          <div class="muted" id="syncBadge" style="font-size:.82rem;">v4 • লাইভ ID: rocky-sticker-ghar-v4</div>
         </div>
       </div>
       <div class="flex">
@@ -650,7 +650,7 @@
       </p>
       <label>শপ আইডি (মোবাইল ও PC-তে একই রাখুন)</label>
       <input id="syncShopId" placeholder="rocky-sticker-ghar-v4" />
-      <label>Firebase Config (JSON — ঐচ্ছিক)</label>
+      <label>Firebase Config (JSON — ডিফল্ট সেট আছে)</label>
       <textarea id="syncConfig" rows="4" placeholder='{"apiKey":"...","projectId":"..."}'></textarea>
       <div class="flex" style="margin-top:12px;">
         <button class="ok sm" onclick="saveSyncConfig()">সেভ ও সিঙ্ক</button>
@@ -751,6 +751,19 @@
     const PRINT_KEY = 'rsg_fresh_grp_v4_print';
     const BIO_KEY = 'rsg_fresh_grp_v4_bio';
     const SYNC_KEY = 'rsg_fresh_grp_v4_sync';
+    const FORCE_LOCAL_KEY = 'rsg_fresh_grp_v4_force_local';
+
+    const DEFAULT_SHOP_ID = 'rocky-sticker-ghar-v4';
+    const DEFAULT_FIREBASE_CONFIG = JSON.stringify({
+      apiKey: "AIzaSyBZ5SAzqwrDQ-jiCxIeEf6VED6w_J4P9sM",
+      authDomain: "rocky-sticker-ghar.firebaseapp.com",
+      projectId: "rocky-sticker-ghar",
+      storageBucket: "rocky-sticker-ghar.firebasestorage.app",
+      messagingSenderId: "1043747984337",
+      appId: "1:1043747984337:web:dce27180252117dd9386f0",
+      measurementId: "G-RFTM8WP5JB"
+    });
+
     const BOXES = [
       { id:'d1', name:'১. মেইন ক্যাশ' }, { id:'d2', name:'২. চাবি ক্যাশ' },
       { id:'d3', name:'৩. জেরক্স/PVC' }, { id:'d4', name:'৪. হেলমেট ক্যাশ' },
@@ -773,24 +786,34 @@
     const closeModal = id => document.getElementById(id).hidden=true;
 
     function getSyncCfg(){
-      try{ return Object.assign({shopId:'rocky-sticker-ghar-v4', config:''}, JSON.parse(localStorage.getItem(SYNC_KEY)||'{}')); }
-      catch(e){ return {shopId:'rocky-sticker-ghar-v4', config:''}; }
+      const forcedLocal = localStorage.getItem(FORCE_LOCAL_KEY) === '1';
+      try{
+        const saved = JSON.parse(localStorage.getItem(SYNC_KEY) || 'null');
+        if(saved && typeof saved === 'object'){
+          const shopId = (saved.shopId || DEFAULT_SHOP_ID).trim();
+          const config = forcedLocal ? '' : (saved.config || DEFAULT_FIREBASE_CONFIG);
+          return { shopId, config };
+        }
+      }catch(e){}
+      return { shopId: DEFAULT_SHOP_ID, config: forcedLocal ? '' : DEFAULT_FIREBASE_CONFIG };
     }
     function openSyncModal(){
       const cfg = getSyncCfg();
-      document.getElementById('syncShopId').value = cfg.shopId || 'rocky-sticker-ghar-v4';
+      document.getElementById('syncShopId').value = cfg.shopId || DEFAULT_SHOP_ID;
       document.getElementById('syncConfig').value = cfg.config || '';
       openModal('syncModal');
     }
     function saveSyncConfig(){
-      const shopId = (document.getElementById('syncShopId').value || 'rocky-sticker-ghar-v4').trim();
+      const shopId = (document.getElementById('syncShopId').value || DEFAULT_SHOP_ID).trim();
       const config = document.getElementById('syncConfig').value.trim();
       if(config){ try{ JSON.parse(config); }catch(e){ return toast('Firebase JSON সঠিক নয়'); } }
+      localStorage.removeItem(FORCE_LOCAL_KEY);
       localStorage.setItem(SYNC_KEY, JSON.stringify({shopId, config}));
       updateSyncBadge(); closeModal('syncModal'); pushFirestoreSync(); syncPublicCatalog(db.items); toast('সিঙ্ক সেটিংস সেভ হয়েছে');
     }
     function clearSyncConfig(){
-      localStorage.setItem(SYNC_KEY, JSON.stringify({shopId:'rocky-sticker-ghar-v4', config:''}));
+      localStorage.setItem(FORCE_LOCAL_KEY, '1');
+      localStorage.setItem(SYNC_KEY, JSON.stringify({shopId:DEFAULT_SHOP_ID, config:''}));
       updateSyncBadge(); closeModal('syncModal'); toast('লোকাল মোডে রাখা হয়েছে');
     }
     function updateSyncBadge(){
@@ -893,11 +916,19 @@
     function replaySplash(){ document.getElementById('gate').hidden=true; showSplash(); }
     function toGate(){ clearTimeout(splashTimer); document.getElementById('splash').style.display='none'; document.getElementById('gate').hidden=false; initGate(); }
 
-    async function bioOk(){ try{ return !!(window.PublicKeyCredential && navigator.credentials && (location.protocol==='https:'||location.hostname==='localhost') && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); }catch(e){ return false; } }
+    async function bioOk(){
+      try{
+        if(!(window.PublicKeyCredential && navigator.credentials)) return false;
+        if(typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function'){
+          return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+        }
+        return true;
+      }catch(e){ return true; }
+    }
     async function initGate(){
       const has=!!localStorage.getItem(PASS_KEY);
       document.getElementById('gConfirmWrap').hidden=has;
-      document.getElementById('gateHint').textContent=has?'নিজের পাসওয়ার্ড দিন':'প্রথমবার নিজের পাসওয়ার্ড তৈরি করুন';
+      document.getElementById('gateHint').textContent=has?'ফিঙ্গারপ্রিন্ট বা পাসওয়ার্ড দিন':'প্রথমবার ফিঙ্গারপ্রিন্ট সেট করুন বা পাসওয়ার্ড দিন';
       const ok=await bioOk(), savedBio=!!localStorage.getItem(BIO_KEY);
       document.getElementById('bioPanel').style.display=ok?'block':'none';
       document.getElementById('bioUnlock').style.display=(ok&&savedBio)?'block':'none';
@@ -907,7 +938,7 @@
       try{
         const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Rocky Sticker Ghar'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'raki@v4',displayName:'Raki'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
         if(cred?.rawId){ localStorage.setItem(BIO_KEY,btoa(String.fromCharCode(...new Uint8Array(cred.rawId)))); toast('ফিঙ্গারপ্রিন্ট সেট হয়েছে'); initGate(); }
-      }catch(e){ document.getElementById('gErr').textContent='ফিঙ্গারপ্রিন্ট সেট হয়নি, পাসওয়ার্ড দিন।'; }
+      }catch(e){ document.getElementById('gErr').textContent='এই স্ক্রিনে ফিঙ্গারপ্রিন্ট সেট হয়নি; পাসওয়ার্ড দিয়ে ঢুকুন।'; }
     }
     async function unlockBio(){
       const b64=localStorage.getItem(BIO_KEY); if(!b64) return;
@@ -915,12 +946,17 @@
         const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
         const res=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:raw,transports:['internal']}],userVerification:'required',timeout:60000}});
         if(res) openApp();
-      }catch(e){ document.getElementById('gErr').textContent='ফিঙ্গারপ্রিন্ট মেলেনি, পাসওয়ার্ড দিন।'; }
+      }catch(e){ document.getElementById('gErr').textContent='ফিঙ্গারপ্রিন্ট মেলেনি; পাসওয়ার্ড দিয়ে ঢুকুন।'; }
     }
     async function submitGate(){
       const p1=document.getElementById('gPass').value.trim(), p2=document.getElementById('gConfirm').value.trim(), err=document.getElementById('gErr');
       const saved=localStorage.getItem(PASS_KEY);
-      if(!saved){ if(p1.length<4) return err.textContent='কমপক্ষে ৪ অক্ষর দিন।'; if(p1!==p2) return err.textContent='পাসওয়ার্ড মেলেনি।'; localStorage.setItem(PASS_KEY,await sha(p1)); }
+      if(!saved){
+        if(!p1 && localStorage.getItem(BIO_KEY)) return openApp();
+        if(p1.length<4) return err.textContent='কমপক্ষে ৪ অক্ষর দিন (অথবা ফিঙ্গারপ্রিন্ট সেট করুন)।';
+        if(p1!==p2) return err.textContent='পাসওয়ার্ড মেলেনি।';
+        localStorage.setItem(PASS_KEY,await sha(p1));
+      }
       else if(await sha(p1)!==saved) return err.textContent='ভুল পাসওয়ার্ড!';
       err.textContent=''; openApp();
     }
@@ -933,6 +969,8 @@
         if(!document.getElementById('app').hidden && Date.now() - lastActive > 120000) lockApp();
       }, 15000);
       updateSyncBadge(); fillSelects(); renderAll();
+      const cfg = getSyncCfg();
+      if(cfg.config && db.items.length <= 1 && !db.tx.length) pullFirestoreSync();
     }
     ['click','touchstart','keydown'].forEach(ev => document.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
     function lockApp(){ document.getElementById('app').hidden=true; document.getElementById('gate').hidden=false; document.getElementById('gPass').value=''; initGate(); }
@@ -1542,6 +1580,7 @@
       document.getElementById('histList').innerHTML=txRows.map(t=>`<div class="row-item"><div><strong>${t.title}</strong><div class="muted">#${t.id} · ${boxName(t.box)} · ${t.date||todayISO()} ${t.time}</div></div><strong style="font-size:1.1rem;" class="${t.type==='in'?'ok':'rose-txt'}">${t.type==='in'?'+':'-'}${fmt(t.amt)}</strong></div>`).join('')||'<p class="muted">কোনো হিসাব নেই</p>';
       renderPOS(); renderCart(); renderLabels(); renderWallet(); renderProfit(); renderCapital();
     }
+    updateSyncBadge();
     showSplash();
   </script>
 </body>
