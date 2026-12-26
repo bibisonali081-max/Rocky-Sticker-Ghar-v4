@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest-v4.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
-  <title>Rocky Sticker Ghar v5.9.3</title>
+  <title>Rocky Sticker Ghar v5.9.4</title>
   <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
@@ -208,6 +208,51 @@
     .rsk-inv-foot { width: 100%; border-collapse: collapse; border-top: 2px solid #0f172a; background: #fce8e8; font-weight: 800; }
     .rsk-inv-foot td { padding: 7px 8px; border-top: 1px solid #cbd5e1; }
 
+
+    .exp-subbar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 6px; border-radius: 14px; background: var(--surface-2);
+      border: 1px solid var(--line); margin: 12px 0;
+    }
+    .exp-subtab {
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      padding: 10px 12px; border-radius: 10px; font-size: .95rem; font-weight: 800;
+    }
+    .exp-subtab.active {
+      background: linear-gradient(135deg, var(--brand), #0d9488);
+      color: #041014; box-shadow: 0 6px 18px rgba(20,184,166,.28);
+    }
+    .exp-split {
+      display: grid; grid-template-columns: 1fr; gap: 14px; position: relative;
+    }
+    @media (min-width: 900px) {
+      .exp-split { grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+      .exp-split::before {
+        content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+        width: 1px; background: linear-gradient(180deg, transparent, var(--line), transparent);
+        transform: translateX(-50%); pointer-events: none;
+      }
+    }
+    .exp-pane {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 14px;
+    }
+    .exp-pane-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid rgba(33,91,107,.65);
+    }
+    .month-total-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
+      margin: 12px 0; padding: 12px; border-radius: 16px;
+      background: linear-gradient(125deg, rgba(20,184,166,.16), rgba(245,158,11,.12));
+      border: 1px solid var(--line);
+    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .cat-pill {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+      padding: 5px 10px; font-size: .8rem; color: var(--muted);
+    }
+    .cat-pill strong { color: var(--ink); }
+
     #printStage { display: none; }
     @media print {
       @page { size: A4 portrait; margin: 8mm; }
@@ -295,7 +340,7 @@
         <img src="./logo.png" alt="RSG" style="width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid var(--accent);flex:0 0 auto;" />
         <div class="topbar-title">
           <strong data-shop-name>Rocky Sticker Ghar</strong>
-          <div class="muted" id="syncBadge" style="font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">v5.9.3 • rocky-sticker-ghar-v4</div>
+          <div class="muted" id="syncBadge" style="font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">v5.9.4 • rocky-sticker-ghar-v4</div>
         </div>
         <span class="stock-pill" id="topStockPill">📦 0</span>
       </div>
@@ -580,64 +625,144 @@
       <section id="v-personal" hidden>
         <div class="card">
           <div class="between">
-            <h3 style="margin:0;">👛 পার্সোনাল — মানিব্যাগ, ঘরের জমা, সংসার ও হাত খরচ</h3>
+            <div>
+              <h3 style="margin:0;">👛 পার্সোনাল ও সংসার খরচ খাতা</h3>
+              <div class="muted">বামে সংসার খরচ, ডানে পার্সোনাল/হাত খরচ — মাঝে সুইচ ও মাসের টোটাল হিসাব</div>
+            </div>
             <div class="flex">
+              <input id="pMonthFilter" type="month" onchange="renderPersonal()" style="width:auto;margin:0;" />
               <button type="button" class="ghost sm" onclick="togglePrivacy()">👁️ হাইড/শো</button>
               <button type="button" class="info sm" onclick="openModal('transferModal')">⇄ ট্রান্সফার / জমা</button>
             </div>
           </div>
-          <div class="metrics" style="margin-top:12px;">
+
+          <div class="exp-subbar" role="tablist">
+            <button type="button" class="exp-subtab active" id="subtabBoth" onclick="setPersonalPane('both')">⚡ দুটো একসাথে (ভাগ করা)</button>
+            <button type="button" class="exp-subtab" id="subtabSplit" onclick="setPersonalPane('focus')">🏠 সংসার / 🧍 পার্সোনাল আলাদা</button>
+          </div>
+
+          <div class="month-total-strip">
+            <div class="metric" style="margin:0;padding:11px;">
+              <small id="pMonthLbl">মাসের টোটাল খরচ</small>
+              <strong class="rose-txt" id="pMonthTotal">••••</strong>
+            </div>
+            <div class="metric amber" style="margin:0;padding:11px;">
+              <small>মাসের সংসার খরচ</small>
+              <strong id="pMonthHouse">••••</strong>
+            </div>
+            <div class="metric sky" style="margin:0;padding:11px;">
+              <small>মাসের পার্সোনাল খরচ</small>
+              <strong style="color:var(--info);" id="pMonthPersonal">••••</strong>
+            </div>
+            <div class="metric" style="margin:0;padding:11px;">
+              <small>মানিব্যাগ / ঘরের সেফ</small>
+              <strong class="ok" id="pCashVaultMini">••••</strong>
+            </div>
+          </div>
+
+          <div class="metrics" style="margin-top:10px;">
             <div class="metric amber"><small>মানিব্যাগ (পকেট)</small><strong id="pWallet">••••</strong></div>
             <div class="metric"><small>ঘরের জমা (সেফ)</small><strong class="ok" id="pVault">••••</strong></div>
-            <div class="metric rose"><small>সংসার খরচ</small><strong class="rose-txt" id="pHouse">••••</strong></div>
-            <div class="metric sky"><small>হাত খরচ</small><strong style="color:var(--info);" id="pHand">••••</strong></div>
+            <div class="metric rose"><small>মোট সংসার খরচ</small><strong class="rose-txt" id="pHouse">••••</strong></div>
+            <div class="metric sky"><small>মোট পার্সোনাল খরচ</small><strong style="color:var(--info);" id="pHand">••••</strong></div>
           </div>
-          <div class="grid2">
-            <form class="card" style="background:var(--surface-2);margin:0;" onsubmit="savePersonalExpense(event, 'household')">
-              <strong>🏠 সংসার খরচ (শর্টকাট)</strong>
-              <label>কার খরচ</label>
-              <select id="pfTag">
-                <option value="সবাই">সবাই</option>
-                <option value="রকি">রকি</option>
-                <option value="সোনালী">সোনালী</option>
-                <option value="আয়ুষ">আয়ুষ</option>
-                <option value="রোকিয়া">রোকিয়া</option>
-              </select>
-              <label>কারণ</label>
-              <select id="pfReason">
-                <option value="বাজার">বাজার</option>
-                <option value="মাছ-মাংস">মাছ-মাংস</option>
-                <option value="চাল-ডাল">চাল-ডাল</option>
-                <option value="গ্যাস">গ্যাস</option>
-                <option value="কারেন্ট">কারেন্ট</option>
-                <option value="ওষুধ">ওষুধ</option>
-                <option value="কাপড়">কাপড়</option>
-                <option value="পড়াশোনা">পড়াশোনা</option>
-                <option value="চা-নাস্তা">চা-নাস্তা</option>
-                <option value="রিচার্জ">রিচার্জ</option>
-                <option value="যাতায়াত">যাতায়াত</option>
-                <option value="অন্যান্য">অন্যান্য</option>
-              </select>
-              <label>কোন মাধ্যম থেকে কাটবে</label><select id="pfSource" class="acc-select"></select>
-              <label>টাকা (₹)</label><input id="pfAmt" type="number" min="1" step="any" placeholder="যেমন: 500" required />
-              <button class="danger" style="margin-top:10px;" type="submit">খরচ সেভ করুন</button>
-            </form>
-            <form class="card" style="background:var(--surface-2);margin:0;" onsubmit="savePersonalExpense(event, 'hand')">
-              <strong>☕ হাত খরচ</strong>
-              <label>কোন মাধ্যম থেকে কাটবে</label><select id="phSource" class="acc-select"></select>
-              <label>টাকা (₹)</label><input id="phAmt" type="number" min="1" step="any" required />
-              <label>বিবরণ</label><input id="phNote" placeholder="চা, নাস্তা, টোটো" required />
-              <button class="amber" style="margin-top:10px;" type="submit">হাত খরচে লিখুন</button>
-            </form>
+
+          <div class="exp-split" id="personalSplitWrap">
+            <div class="exp-pane" id="paneHousehold">
+              <div class="exp-pane-hdr">
+                <strong style="color:var(--accent);">🏠 সংসার খরচ (প্রয়োজনীয় সব)</strong>
+                <span class="badge badge-warn" id="houseCountBadge">0 এন্ট্রি</span>
+              </div>
+              <form onsubmit="savePersonalExpense(event, 'household')">
+                <label>কার খরচ</label>
+                <select id="pfTag">
+                  <option value="সবাই">সবাই</option>
+                  <option value="রকি">রকি</option>
+                  <option value="সোনালী">সোনালী</option>
+                  <option value="আয়ুষ">আয়ুষ</option>
+                  <option value="রোকিয়া">রোকিয়া</option>
+                </select>
+                <label>খরচের ধরন / কারণ</label>
+                <select id="pfReason">
+                  <option value="মুদিখানা">মুদিখানা</option>
+                  <option value="সবজি বাজার">সবজি বাজার</option>
+                  <option value="চাল-ডাল-তেল">চাল-ডাল-তেল</option>
+                  <option value="মাছ-মাংস-ডিম">মাছ-মাংস-ডিম</option>
+                  <option value="ওষুধ ও ডাক্তার">ওষুধ ও ডাক্তার</option>
+                  <option value="দুধ ও শিশুর খাবার">দুধ ও শিশুর খাবার</option>
+                  <option value="গ্যাস সিলিন্ডার">গ্যাস সিলিন্ডার</option>
+                  <option value="কারেন্ট বিল">কারেন্ট বিল</option>
+                  <option value="পড়াশোনা ও বই">পড়াশোনা ও বই</option>
+                  <option value="কাপড় ও জুতা">কাপড় ও জুতা</option>
+                  <option value="চা-নাস্তা">চা-নাস্তা</option>
+                  <option value="মোবাইল রিচার্জ">মোবাইল রিচার্জ</option>
+                  <option value="যাতায়াত / টোটো">যাতায়াত / টোটো</option>
+                  <option value="বাড়ি ভাড়া / মেরামত">বাড়ি ভাড়া / মেরামত</option>
+                  <option value="অন্যান্য সংসার">অন্যান্য সংসার</option>
+                </select>
+                <label>কোন মাধ্যম থেকে কাটবে</label>
+                <select id="pfSource" class="acc-select"></select>
+                <label>টাকা (₹)</label>
+                <input id="pfAmt" type="number" min="1" step="any" placeholder="যেমন: 500" required />
+                <label>নোট (ঐচ্ছিক)</label>
+                <input id="pfNote" placeholder="যেমন: প্যারাসিটামল / আলু-পটল" />
+                <button class="danger" style="margin-top:10px;" type="submit">সংসার খরচ সেভ করুন</button>
+              </form>
+              <div class="cat-pills" id="houseCategoryBreakdown"></div>
+            </div>
+
+            <div class="exp-pane" id="panePersonal">
+              <div class="exp-pane-hdr">
+                <strong style="color:var(--info);">🧍 পার্সোনাল / হাত খরচ</strong>
+                <span class="badge badge-info" id="personalCountBadge">0 এন্ট্রি</span>
+              </div>
+              <form onsubmit="savePersonalExpense(event, 'hand')">
+                <label>কার পার্সোনাল খরচ</label>
+                <select id="phTag">
+                  <option value="রকি">রকি</option>
+                  <option value="সোনালী">সোনালী</option>
+                  <option value="আয়ুষ">আয়ুষ</option>
+                  <option value="রোকিয়া">রোকিয়া</option>
+                  <option value="সবাই">সবাই</option>
+                </select>
+                <label>পার্সোনাল খরচের ধরন</label>
+                <select id="phReason">
+                  <option value="চা-নাস্তা">চা-নাস্তা</option>
+                  <option value="ব্যক্তিগত ওষুধ">ব্যক্তিগত ওষুধ</option>
+                  <option value="কাপড় / পারফিউম">কাপড় / পারফিউম</option>
+                  <option value="চুল কাটা / সেলুন">চুল কাটা / সেলুন</option>
+                  <option value="যাতায়াত / ভাড়া">যাতায়াত / ভাড়া</option>
+                  <option value="রিচার্জ / ইন্টারনেট">রিচার্জ / ইন্টারনেট</option>
+                  <option value="শখ / উপহার">শখ / উপহার</option>
+                  <option value="অন্যান্য পার্সোনাল">অন্যান্য পার্সোনাল</option>
+                </select>
+                <label>কোন মাধ্যম থেকে কাটবে</label>
+                <select id="phSource" class="acc-select"></select>
+                <label>টাকা (₹)</label>
+                <input id="phAmt" type="number" min="1" step="any" placeholder="যেমন: 120" required />
+                <label>বিবরণ (ঐচ্ছিক)</label>
+                <input id="phNote" placeholder="চা, টোটো, ব্যক্তিগত নোট" />
+                <button class="amber" style="margin-top:10px;" type="submit">পার্সোনাল খরচে লিখুন</button>
+              </form>
+              <div class="cat-pills" id="personalCategoryBreakdown"></div>
+            </div>
           </div>
         </div>
+
         <div class="card" style="background:var(--surface-2);">
-          <strong style="color:var(--accent);">📊 কার কত খরচ</strong>
+          <strong style="color:var(--accent);">📊 কার কত খরচ (নির্বাচিত মাস)</strong>
           <div id="personSummaryGrid" class="grid4" style="margin-top:8px;"></div>
         </div>
-        <div class="card">
-          <h3 style="margin:0 0 8px;">পার্সোনাল ও ট্রান্সফার খাতা</h3>
-          <div id="personalLog"></div>
+
+        <div class="exp-split">
+          <div class="card" style="margin:0;">
+            <h3 style="margin:0 0 8px;color:var(--accent);">🏠 সংসার খরচের খাতা</h3>
+            <div id="householdLog"></div>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3 style="margin:0 0 8px;color:var(--info);">🧍 পার্সোনাল ও ট্রান্সফার খাতা</h3>
+            <div id="personalLog"></div>
+          </div>
         </div>
       </section>
 
@@ -1355,7 +1480,7 @@
       const s = db.settings;
       document.querySelectorAll('[data-shop-name]').forEach(el => { el.textContent = s.shopName || 'Rocky Sticker Ghar'; });
       document.querySelectorAll('[data-shop-addr]').forEach(el => { el.textContent = s.shopAddr || ''; });
-      document.getElementById('syncBadge').textContent = `v5.9.3 • ${activeShopId()}`;
+      document.getElementById('syncBadge').textContent = `v5.9.4 • ${activeShopId()}`;
       document.body.classList.toggle('has-dock', !!s.showDock);
       document.getElementById('topStockPill').hidden = !s.showTopStock;
       document.getElementById('setShopName').value = s.shopName;
@@ -1669,24 +1794,38 @@
     function printMemo() { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; document.getElementById('printStage').innerHTML = buildInvoiceHTML(b, false); setTimeout(() => window.print(), 120); }
 
     function saveTransfer(e) { e.preventDefault(); const fromId = document.getElementById('trFrom').value, toId = document.getElementById('trTo').value; const amt = Math.max(0.01, Number(document.getElementById('trAmt').value || 0)); const note = (document.getElementById('trNote').value || '').trim(); if (fromId === toId) return toast('উৎস ও গন্তব্য আলাদা হতে হবে'); const curFrom = readBalance(fromId); if (curFrom < amt) return toast('উৎস অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই'); writeBalance(fromId, curFrom - amt); writeBalance(toId, readBalance(toId) + amt); db.transfers.unshift({ id: 'TR' + Date.now().toString().slice(-5), fromId, toId, amt, note, date: todayISO() }); e.target.reset(); closeModal('transferModal'); saveDB(); renderAll(); toast('ট্রান্সফার হয়েছে'); }
+    let personalPaneMode = 'both';
+    function setPersonalPane(mode) {
+      personalPaneMode = mode;
+      document.getElementById('subtabBoth')?.classList.toggle('active', mode === 'both');
+      document.getElementById('subtabSplit')?.classList.toggle('active', mode === 'focus');
+      const wrap = document.getElementById('personalSplitWrap');
+      if (wrap) wrap.style.gridTemplateColumns = mode === 'focus' ? '1fr' : '';
+      renderPersonal();
+    }
+
     function savePersonalExpense(e, category) {
       e.preventDefault();
       const isHouse = category === 'household';
       const src = document.getElementById(isHouse ? 'pfSource' : 'phSource').value;
       const amt = Math.max(0.01, Number(document.getElementById(isHouse ? 'pfAmt' : 'phAmt').value || 0));
-      const tag = isHouse ? (document.getElementById('pfTag')?.value || 'সবাই') : 'রকি';
-      const note = isHouse
+      const tag = isHouse
+        ? (document.getElementById('pfTag')?.value || 'সবাই')
+        : (document.getElementById('phTag')?.value || 'রকি');
+      const reason = isHouse
         ? (document.getElementById('pfReason')?.value || 'সংসার খরচ')
-        : ((document.getElementById('phNote')?.value || '').trim() || 'হাত খরচ');
+        : (document.getElementById('phReason')?.value || 'হাত খরচ');
+      const extra = (document.getElementById(isHouse ? 'pfNote' : 'phNote')?.value || '').trim();
+      const note = extra ? `${reason} — ${extra}` : reason;
       const cur = readBalance(src);
       if (cur < amt) return toast('নির্বাচিত মাধ্যমে পর্যাপ্ত টাকা নেই');
       writeBalance(src, cur - amt);
       db.personal[category] = Number(db.personal[category] || 0) + amt;
-      db.personal.logs.unshift({ id: 'P' + Date.now().toString().slice(-5), category, tag, src, amt, note, date: todayISO() });
+      db.personal.logs.unshift({ id: 'P' + Date.now().toString().slice(-5), category, reason, tag, src, amt, note, date: todayISO() });
       e.target.reset();
       saveDB();
       renderAll();
-      toast(`${tag} — ${note} (${fmt(amt)}) সেভ হয়েছে`);
+      toast(`${isHouse ? 'সংসার' : 'পার্সোনাল'}: ${tag} • ${note} (${fmt(amt)}) সেভ হয়েছে`);
     }
 
     function saveShopExpense(e) {
@@ -1711,7 +1850,7 @@
       saveDB(); renderAll(); toast('মেশিন লগ সেভ হয়েছে');
     }
 
-    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v593-${todayISO()}.json`; a.click(); }
+    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v594-${todayISO()}.json`; a.click(); }
     async function restoreFile(e) { const f = e.target.files?.[0]; if (!f) return; const ok = await requestDeleteWithPin('রিস্টোর (বর্তমান ডেটা বদলাবে)'); if (!ok) { e.target.value = ''; return; } const r = new FileReader(); r.onload = () => { try { db = normalizeDB(JSON.parse(r.result)); saveDB(); applySettingsUI(); fillSelects(); renderAll(); toast('রিস্টোর হয়েছে'); } catch (err) { toast('ফাইল সঠিক নয়'); } }; r.readAsText(f); }
 
     function renderPOS() {
@@ -1787,12 +1926,53 @@
 
     function renderPersonal() {
       const mask = v => privacyHidden ? '••••' : fmt(v);
+      const mInput = document.getElementById('pMonthFilter');
+      const m = (mInput && mInput.value) || document.getElementById('boardMonth')?.value || todayISO().slice(0, 7);
+      if (mInput && !mInput.value) mInput.value = m;
+
       document.getElementById('pWallet').textContent = mask(db.accounts.WALLET_CASH);
       document.getElementById('pVault').textContent = mask(db.accounts.HOME_VAULT);
       document.getElementById('pHouse').textContent = mask(db.personal.household);
       document.getElementById('pHand').textContent = mask(db.personal.hand);
+      const cvMini = document.getElementById('pCashVaultMini');
+      if (cvMini) cvMini.textContent = privacyHidden ? '••••' : `${fmt(db.accounts.WALLET_CASH)} / ${fmt(db.accounts.HOME_VAULT)}`;
+
+      const allLogs = db.personal.logs || [];
+      const mLogs = allLogs.filter(l => String(l.date || '').startsWith(m));
+      const mHouse = mLogs.filter(l => l.category === 'household').reduce((s, l) => s + Number(l.amt || 0), 0);
+      const mPersonal = mLogs.filter(l => l.category !== 'household').reduce((s, l) => s + Number(l.amt || 0), 0);
+      const mShopExp = (db.shopExpenses || []).filter(x => String(x.date || '').startsWith(m)).reduce((s, x) => s + Number(x.amt || 0), 0);
+      const mMachExp = (db.machineLogs || []).filter(x => String(x.date || '').startsWith(m)).reduce((s, x) => s + Number(x.amt || 0), 0);
+      const mGrandTotal = mHouse + mPersonal + mShopExp + mMachExp;
+
+      const pMonthLbl = document.getElementById('pMonthLbl');
+      if (pMonthLbl) pMonthLbl.textContent = `${m} মাসের টোটাল খরচ (দোকানসহ)`;
+      const pMonthTotal = document.getElementById('pMonthTotal');
+      if (pMonthTotal) pMonthTotal.textContent = mask(mGrandTotal);
+      const pMonthHouse = document.getElementById('pMonthHouse');
+      if (pMonthHouse) pMonthHouse.textContent = mask(mHouse);
+      const pMonthPersonal = document.getElementById('pMonthPersonal');
+      if (pMonthPersonal) pMonthPersonal.textContent = mask(mPersonal);
+
+      const houseLogs = mLogs.filter(l => l.category === 'household');
+      const personalLogs = mLogs.filter(l => l.category !== 'household');
+      const hBadge = document.getElementById('houseCountBadge');
+      if (hBadge) hBadge.textContent = `${houseLogs.length} এন্ট্রি`;
+      const pBadge = document.getElementById('personalCountBadge');
+      if (pBadge) pBadge.textContent = `${personalLogs.length} এন্ট্রি`;
+
+      const groupCats = arr => {
+        const map = {};
+        arr.forEach(l => { const k = l.reason || String(l.note || 'অন্যান্য').split('—')[0].trim(); map[k] = (map[k] || 0) + Number(l.amt || 0); });
+        return Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      };
+      const hBreak = document.getElementById('houseCategoryBreakdown');
+      if (hBreak) hBreak.innerHTML = groupCats(houseLogs).map(([k, v]) => `<span class="cat-pill">${k}: <strong>${mask(v)}</strong></span>`).join('');
+      const pBreak = document.getElementById('personalCategoryBreakdown');
+      if (pBreak) pBreak.innerHTML = groupCats(personalLogs).map(([k, v]) => `<span class="cat-pill">${k}: <strong>${mask(v)}</strong></span>`).join('');
+
       const totals = { 'সবাই': 0, 'রকি': 0, 'সোনালী': 0, 'আয়ুষ': 0, 'রোকিয়া': 0 };
-      (db.personal.logs || []).forEach(l => {
+      mLogs.forEach(l => {
         const key = totals[l.tag] !== undefined ? l.tag : 'সবাই';
         totals[key] += Number(l.amt || 0);
       });
@@ -1802,11 +1982,16 @@
           `<div class="metric" style="padding:10px;"><small>${name}</small><strong>${mask(val)}</strong></div>`
         ).join('');
       }
-      const logs = [
-        ...(db.transfers || []).map(t => ({ date: t.date, txt: `⇄ ট্রান্সফার: ${accName(t.fromId)} → ${accName(t.toId)} (${t.note || '-'})`, amt: mask(t.amt) })),
-        ...(db.personal.logs || []).map(l => ({ date: l.date, txt: `${l.tag || 'সবাই'} • ${l.note} (${accName(l.src)})`, amt: '-' + mask(l.amt) }))
-      ];
-      document.getElementById('personalLog').innerHTML = logs.map(x => `<div class="row-item"><div><strong>${x.txt}</strong><div class="muted">${x.date}</div></div><strong>${x.amt}</strong></div>`).join('') || '<p class="muted">কোনো এন্ট্রি নেই</p>';
+
+      const hLogBox = document.getElementById('householdLog');
+      if (hLogBox) {
+        hLogBox.innerHTML = houseLogs.map(l => `<div class="row-item"><div><strong>${l.tag || 'সবাই'} • ${l.note}</strong><div class="muted">${l.date} • ${accName(l.src)}</div></div><strong class="rose-txt">-${mask(l.amt)}</strong></div>`).join('') || '<p class="muted">এই মাসে সংসার খরচ নেই</p>';
+      }
+
+      const pTransfers = (db.transfers || []).filter(t => String(t.date || '').startsWith(m)).map(t => ({ date: t.date, txt: `⇄ ট্রান্সফার: ${accName(t.fromId)} → ${accName(t.toId)} (${t.note || '-'})`, amt: mask(t.amt) }));
+      const pItems = personalLogs.map(l => ({ date: l.date, txt: `${l.tag || 'রকি'} • ${l.note} (${accName(l.src)})`, amt: '-' + mask(l.amt) }));
+      const logs = [...pItems, ...pTransfers];
+      document.getElementById('personalLog').innerHTML = logs.map(x => `<div class="row-item"><div><strong>${x.txt}</strong><div class="muted">${x.date}</div></div><strong>${x.amt}</strong></div>`).join('') || '<p class="muted">এই মাসে পার্সোনাল এন্ট্রি নেই</p>';
     }
 
     function renderShopExp() {
