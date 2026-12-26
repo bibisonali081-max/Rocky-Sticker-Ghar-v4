@@ -855,11 +855,7 @@
                 updatedAt: { stringValue: new Date().toISOString() }
               }
             };
-            await fetch(docUrl, {
-              method:'PATCH',
-              headers:{'Content-Type':'application/json'},
-              body: JSON.stringify(body)
-            });
+            await fetch(docUrl, { method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
           }
         }
       }catch(e){}
@@ -939,7 +935,7 @@
       try{
         const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Rocky Sticker Ghar'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'raki@v4',displayName:'Raki'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
         if(cred?.rawId){ localStorage.setItem(BIO_KEY,btoa(String.fromCharCode(...new Uint8Array(cred.rawId)))); toast('ফিঙ্গারপ্রিন্ট সেট হয়েছে'); initGate(); }
-      }catch(e){ document.getElementById('gErr').textContent='এই স্ক্রিনে ফিঙ্গারপ্রিন্ট সেট হয়নি; পাসওয়ার্ড দিয়ে ঢুকুন।'; }
+      }catch(e){ document.getElementById('gErr').textContent='এই স্ক্রিনে ফিঙ্গারপ্রিন্ট সেট হয়নি; ফোনের App Lock ব্যবহার করুন।'; }
     }
     async function unlockBio(){
       const b64=localStorage.getItem(BIO_KEY); if(!b64) return;
