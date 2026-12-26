@@ -1,0 +1,12 @@
+{
+  "appId": "com.rockystickerghar.v4",
+  "appName": "Rocky Sticker Ghar",
+  "webDir": "www",
+  "server": {
+    "url": "https://bibisonali081-max.github.io/Rocky-Sticker-Ghar-v4/",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
