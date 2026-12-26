@@ -773,7 +773,7 @@
     const seed = {
       boxes:{d1:0,d2:0,d3:0,d4:0,d5:0}, todaySale:0, todayExp:0,
       walletBalance:0, walletTx:[],
-      items:[{id:'1',code:'RSG-4001',cat:'Bike & Helmet',box:'d4',name:'ম্যাট হেলমেট',price:1250,cost:900,qty:6,photo:''}],
+      items:[],
       tx:[], damages:[], snap:null
     };
     let db = loadDB(), cart = [], tempPhoto = '', splashTimer = null, scanStream = null, scanTimer = null;
@@ -864,20 +864,21 @@
         }
       }catch(e){}
     }
-    async function pullFirestoreSync(){
+    async function pullFirestoreSync(silent = false){
       const cfg = getSyncCfg();
-      if(!cfg.config) return toast('আগে Firebase Config দিন');
+      if(!cfg.config) return silent ? null : toast('আগে Firebase Config দিন');
       try{
         const c = JSON.parse(cfg.config);
         const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents/shops/${encodeURIComponent(cfg.shopId)}`;
         const res = await fetch(url);
         const data = await res.json();
         const raw = data?.fields?.payload?.stringValue;
-        if(!raw) return toast('ক্লাউডে ডেটা পাওয়া যায়নি');
+        if(!raw) return silent ? null : toast('ক্লাউডে ডেটা পাওয়া যায়নি');
         db = normalizeDB(JSON.parse(raw));
         localStorage.setItem(DATA_KEY, JSON.stringify(db));
-        fillSelects(); renderAll(); closeModal('syncModal'); toast('ক্লাউড থেকে ডেটা এসেছে');
-      }catch(e){ toast('সিঙ্ক আনা যায়নি'); }
+        fillSelects(); renderAll();
+        if(!silent){ closeModal('syncModal'); toast('ক্লাউড থেকে ডেটা এসেছে'); }
+      }catch(e){ if(!silent) toast('সিঙ্ক আনা যায়নি'); }
     }
 
     function normalizeDB(obj){
@@ -970,7 +971,7 @@
       }, 15000);
       updateSyncBadge(); fillSelects(); renderAll();
       const cfg = getSyncCfg();
-      if(cfg.config && db.items.length <= 1 && !db.tx.length) pullFirestoreSync();
+      if(cfg.config) pullFirestoreSync(true);
     }
     ['click','touchstart','keydown'].forEach(ev => document.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
     function lockApp(){ document.getElementById('app').hidden=true; document.getElementById('gate').hidden=false; document.getElementById('gPass').value=''; initGate(); }
