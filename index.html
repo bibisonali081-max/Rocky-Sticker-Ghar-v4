@@ -7,18 +7,18 @@
   <link rel="manifest" href="./manifest-v4.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
-  <title>Rocky Sticker Ghar v5.9</title>
+  <title>Rocky Sticker Ghar v5.9.2</title>
   <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
-      --bg: #071b20; --surface: #0e2b33; --surface-2: #061418;
-      --ink: #f8fafc; --muted: #b6ced5; --line: #1f5664;
+      --bg: #06181d; --surface: #0d2931; --surface-2: #061317; --surface-3: #133742;
+      --ink: #f8fafc; --muted: #b7d0d8; --line: #215b6b;
       --brand: #14b8a6; --accent: #f59e0b; --ok: #22c55e;
       --danger: #ef4444; --info: #38bdf8; --fs: 15px;
     }
     * { box-sizing: border-box; font-family: system-ui, "Hind Siliguri", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 32px; font-size: var(--fs); }
-    body.has-dock { padding-bottom: 108px; }
+    body { margin: 0; background: radial-gradient(circle at top, #0b262e, var(--bg) 58%); color: var(--ink); padding-bottom: 36px; font-size: var(--fs); line-height: 1.45; }
+    body.has-dock { padding-bottom: 112px; }
     body:not(.has-dock) nav.dock { display: none !important; }
     [hidden] { display: none !important; }
 
@@ -41,7 +41,7 @@
     }
     .gate-box {
       width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--line);
-      border-radius: 20px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.5);
+      border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.55);
     }
     .head-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .head-brand img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; border: 2px solid var(--accent); }
@@ -50,30 +50,25 @@
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 8px 12px;
-      background: rgba(14,43,51,.97); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+      background: rgba(13,41,49,.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
     }
     .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .topbar-title { min-width: 0; }
-    .topbar-title strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .98rem; }
+    .topbar-title strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .98rem; letter-spacing: .2px; }
     .stock-pill {
-      display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--line); font-size: .74rem; font-weight: 800; color: #7dd3fc; flex: 0 0 auto;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--line); font-size: .75rem; font-weight: 800; color: #7dd3fc; flex: 0 0 auto;
     }
-    .gear-btn {
-      width: 38px; height: 38px; padding: 0; border-radius: 999px; display: inline-flex;
+    .gear-btn, .eye-corner-btn {
+      width: 38px; height: 38px; padding: 0; border-radius: 12px; display: inline-flex;
       align-items: center; justify-content: center; font-size: 1.05rem; flex: 0 0 auto;
-      background: #163b45; color: var(--ink); border: 1px solid var(--line);
+      background: var(--surface-3); color: var(--ink); border: 1px solid var(--line);
     }
-    .eye-corner-btn {
-      width: 34px; height: 34px; padding: 0; flex: 0 0 auto;
-      border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
-      font-size: .95rem; background: #163b45; color: var(--ink); border: 1px solid var(--line);
-    }
-    .container { width: 100%; max-width: 1340px; margin: 0 auto; padding: 14px 16px; }
+    .container { width: 100%; max-width: 1360px; margin: 0 auto; padding: 14px 16px; }
 
-    .drawer-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.62); }
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.64); }
     .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 300px; max-width: 88vw; z-index: 85;
+      position: fixed; top: 0; left: 0; bottom: 0; width: 304px; max-width: 88vw; z-index: 85;
       background: var(--surface); border-right: 1px solid var(--line); padding: 16px;
       display: flex; flex-direction: column; gap: 7px; overflow-y: auto;
       box-shadow: 18px 0 50px rgba(0,0,0,.55);
@@ -81,7 +76,7 @@
     .drawer button { text-align: left; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
     .drawer button.active { background: var(--brand); color: #041014; border-color: var(--brand); }
     .drawer-sub { padding-left: 12px; display: flex; flex-direction: column; gap: 5px; margin-bottom: 4px; }
-    .drawer-sub button { font-size: .88rem; padding: 8px 10px; background: #0a2026; }
+    .drawer-sub button { font-size: .88rem; padding: 8px 10px; background: #091e24; }
 
     .hero-strip {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
@@ -91,37 +86,44 @@
     .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
     @media (min-width: 860px) { .metrics { grid-template-columns: repeat(4, 1fr); } }
     .metric {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
-      border-top: 5px solid var(--brand);
+      background: linear-gradient(180deg, rgba(19,55,66,.55), var(--surface));
+      border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+      border-top: 4px solid var(--brand); box-shadow: 0 10px 24px rgba(0,0,0,.18);
     }
     .metric.amber { border-top-color: var(--accent); }
     .metric.sky { border-top-color: var(--info); }
     .metric.rose { border-top-color: var(--danger); }
-    .metric small { color: var(--muted); display: block; font-size: .88rem; font-weight: 600; }
-    .metric strong { font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; display: block; margin-top: 4px; }
+    .metric small { color: var(--muted); display: block; font-size: .86rem; font-weight: 600; }
+    .metric strong { font-size: 1.48rem; font-weight: 900; font-variant-numeric: tabular-nums; display: block; margin-top: 4px; }
 
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .card {
+      background: linear-gradient(180deg, rgba(19,55,66,.35), var(--surface));
+      border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.16);
+    }
     .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
     .flex { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .muted { color: var(--muted); font-size: .9rem; }
+    .muted { color: var(--muted); font-size: .89rem; }
     .ok { color: var(--ok); } .rose-txt { color: #fca5a5; }
 
-    label { display: block; font-size: .88rem; color: var(--muted); margin-top: 8px; font-weight: 600; }
+    label { display: block; font-size: .86rem; color: var(--muted); margin-top: 8px; font-weight: 600; }
     input, select, textarea, button {
-      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); font-size: .96rem;
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: .95rem;
     }
     input, select, textarea { background: var(--surface-2); color: var(--ink); margin-top: 4px; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 2px rgba(20,184,166,.2); }
     input[type="checkbox"] { width: auto; margin: 0; accent-color: var(--brand); transform: scale(1.15); }
-    button { background: var(--brand); color: #041014; border: none; font-weight: 800; cursor: pointer; }
+    button { background: var(--brand); color: #041014; border: none; font-weight: 800; cursor: pointer; transition: transform .08s ease, opacity .15s ease; }
+    button:active { transform: scale(.98); }
     button.amber { background: var(--accent); color: #041014; }
     button.ok { background: var(--ok); color: #041014; }
     button.danger { background: var(--danger); color: #fff; }
     button.info { background: var(--info); color: #041014; }
-    button.ghost { background: #163b45; color: var(--ink); }
-    button.sm { width: auto; padding: 8px 12px; font-size: .88rem; }
+    button.ghost { background: var(--surface-3); color: var(--ink); border: 1px solid var(--line); }
+    button.sm { width: auto; padding: 8px 12px; font-size: .87rem; border-radius: 10px; }
 
     .plate-wrap { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
     .plate-wrap input { margin-top: 0; }
@@ -130,20 +132,31 @@
 
     .toggle-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--line); margin-top: 8px;
+      padding: 11px 13px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); margin-top: 8px;
     }
-    .row-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .row-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(33,91,107,.55); flex-wrap: wrap; }
     .row-item:last-child { border-bottom: none; }
-    .badge { display: inline-block; font-size: .76rem; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+    .badge { display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
     .badge-ok { background: rgba(34,197,94,.2); color: #86efac; }
     .badge-due { background: rgba(239,68,68,.2); color: #fca5a5; }
     .badge-warn { background: rgba(245,158,11,.2); color: #fcd34d; }
     .badge-info { background: rgba(56,189,248,.2); color: #7dd3fc; }
+    .box-d1 { background: rgba(245,158,11,.18); color: #fcd34d; }
+    .box-d2 { background: rgba(56,189,248,.18); color: #7dd3fc; }
+    .box-d3 { background: rgba(168,85,247,.2); color: #d8b4fe; }
+    .box-d4 { background: rgba(20,184,166,.2); color: #5eead4; }
+    .box-d5 { background: rgba(34,197,94,.18); color: #86efac; }
 
     .cat-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    @media (min-width: 760px) { .cat-tabs { grid-template-columns: repeat(4, 1fr); } }
-    .cat-tab { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); padding: 11px; border-radius: 12px; }
+    @media (min-width: 760px) { .cat-tabs { grid-template-columns: repeat(5, 1fr); } }
+    .cat-tab { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); padding: 11px 8px; border-radius: 12px; font-size: .87rem; }
     .cat-tab.active { background: var(--accent); color: #041014; border-color: var(--accent); }
+
+    .calc-strip {
+      margin-top: 8px; padding: 9px 12px; border-radius: 11px;
+      background: rgba(20,184,166,.11); border: 1px dashed rgba(94,234,212,.45);
+      color: #ccfbf1; font-size: .86rem;
+    }
 
     .pos-split { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 980px) {
@@ -151,10 +164,10 @@
       .pos-live-sticky { position: sticky; top: 68px; }
     }
     .pos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
-    .pos-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 13px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-    .pos-ph { height: 68px; border-radius: 9px; background: rgba(20,184,166,.14); display: flex; align-items: center; justify-content: center; color: #5eead4; font-weight: 900; font-size: 1.4rem; overflow: hidden; }
+    .pos-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .pos-ph { height: 70px; border-radius: 10px; background: rgba(20,184,166,.14); display: flex; align-items: center; justify-content: center; color: #5eead4; font-weight: 900; font-size: 1.4rem; overflow: hidden; }
     .pos-ph img, .thumb-mini { width: 100%; height: 100%; object-fit: cover; }
-    .thumb-mini { width: 48px; height: 48px; border-radius: 8px; border: 1px solid var(--line); }
+    .thumb-mini { width: 50px; height: 50px; border-radius: 10px; border: 1px solid var(--line); }
     .qty-ctrl { display: flex; align-items: center; gap: 6px; }
     .qty-ctrl button { width: 32px; padding: 5px 0; }
     .qty-ctrl span { min-width: 24px; text-align: center; font-weight: 900; }
@@ -172,9 +185,9 @@
 
     .modal { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,.76); display: flex; align-items: center; justify-content: center; padding: 14px; }
     .modal-card { width: 100%; max-width: 740px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
-    .toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); z-index: 120; background: #041014; color: #fff; border: 1px solid var(--line); padding: 10px 18px; border-radius: 999px; font-size: .92rem; }
+    .toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); z-index: 120; background: #041014; color: #fff; border: 1px solid var(--line); padding: 10px 18px; border-radius: 999px; font-size: .92rem; box-shadow: 0 12px 28px rgba(0,0,0,.45); }
 
-    .rsk-inv { position: relative; background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; font-size: 13px; }
+    .rsk-inv { position: relative; background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; font-size: 13px; }
     .rsk-stamp {
       position: absolute; top: 58px; right: 16px; z-index: 5;
       padding: 4px 12px; border: 3px solid #dc2626; color: #dc2626;
@@ -255,12 +268,13 @@
       <button type="button" class="ghost sm" onclick="toggleDrawer(false)">✕</button>
     </div>
     <button type="button" data-v="pos" onclick="go('pos');toggleDrawer(false);">🧾 বিল বুক (ডাইরেক্ট)</button>
-    <button type="button" id="btnDrawerStockGroup" onclick="toggleStockSubmenu()">➕ স্টক এন্ট্রি (৪ ভাগ) ▾</button>
+    <button type="button" id="btnDrawerStockGroup" onclick="toggleStockSubmenu()">➕ স্টক এন্ট্রি (৫ কাউন্টার) ▾</button>
     <div class="drawer-sub" id="drawerStockSub">
-      <button type="button" onclick="openStockCategory('helmet');toggleDrawer(false);">🪖 হেলমেট ও বাইক পার্টস</button>
-      <button type="button" onclick="openStockCategory('key');toggleDrawer(false);">🔑 চাবি ও অ্যাক্সেসরিজ</button>
-      <button type="button" onclick="openStockCategory('sticker');toggleDrawer(false);">✂️ মোবাইল ও কাস্টম স্টিকার</button>
-      <button type="button" onclick="openStockCategory('xerox');toggleDrawer(false);">🖨️ জেরক্স, পাসপোর্ট ও প্রিন্ট</button>
+      <button type="button" onclick="openStockCategory('main');toggleDrawer(false);">🧾 ১. মেন ক্যাশ (sq.ft / পিস)</button>
+      <button type="button" onclick="openStockCategory('helmet');toggleDrawer(false);">🪖 ২. হেলমেট ও পার্টস</button>
+      <button type="button" onclick="openStockCategory('key');toggleDrawer(false);">🔑 ৩. চাবি ও অ্যাক্সেসরিজ</button>
+      <button type="button" onclick="openStockCategory('sticker');toggleDrawer(false);">✂️ ৪. মোবাইল ও কাস্টম স্টিকার</button>
+      <button type="button" onclick="openStockCategory('xerox');toggleDrawer(false);">🖨️ ৫. জেরক্স, পাসপোর্ট ও প্রিন্ট</button>
     </div>
     <button type="button" data-v="stockcheck" onclick="go('stockcheck');toggleDrawer(false);">📦 স্টক চেক</button>
     <button type="button" data-v="bills" onclick="go('bills');toggleDrawer(false);">📄 বিল খাতা</button>
@@ -281,7 +295,7 @@
         <img src="./logo.png" alt="RSG" style="width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid var(--accent);flex:0 0 auto;" />
         <div class="topbar-title">
           <strong data-shop-name>Rocky Sticker Ghar</strong>
-          <div class="muted" id="syncBadge" style="font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">v5.9 • rocky-sticker-ghar-v4</div>
+          <div class="muted" id="syncBadge" style="font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">v5.9.2 • rocky-sticker-ghar-v4</div>
         </div>
         <span class="stock-pill" id="topStockPill">📦 0</span>
       </div>
@@ -293,7 +307,7 @@
         <div class="hero-strip">
           <div>
             <strong style="font-size:1.1rem;" data-shop-addr>শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ</strong>
-            <div class="muted">৫টি ক্যাশ কাউন্টার • কমন অনলাইন (UPI) • ৪ ধরনের স্টক • আলাদা ডিলিট লক</div>
+            <div class="muted">৫টি ক্যাশ কাউন্টার • কমন অনলাইন (UPI) • রোল/বর্গফুট ও পিস • আলাদা ডিলিট লক</div>
           </div>
           <div class="flex">
             <button type="button" class="amber sm" onclick="go('personal')">👛 পার্সোনাল</button>
@@ -413,15 +427,26 @@
               </div>
               <div id="photoMatchBanner" class="muted" style="margin-top:6px;"></div>
 
-              <div class="card" style="margin-top:10px;margin-bottom:0;background:var(--surface-2);padding:10px;">
-                <strong style="color:var(--accent);">✂️ কাস্টম কাটিং স্টিকার / সাইজ</strong>
+              <div class="card" style="margin-top:10px;margin-bottom:0;background:var(--surface-2);padding:12px;">
+                <strong style="color:var(--accent);">✂️ কাস্টম কাটিং / ইঞ্চি থেকে বর্গফুট (sq.ft) মাইনাস</strong>
                 <div class="grid4" style="margin-top:4px;">
-                  <div><label>নাম / সাইজ</label><input id="csName" placeholder='4"x4" লাল' /></div>
+                  <div><label>নাম / বিবরণ</label><input id="csName" placeholder="Rediyam 🟥" /></div>
                   <div><label>কাউন্টার</label><select id="csBox"></select></div>
-                  <div><label>পিস</label><input id="csQty" type="number" min="1" value="1" /></div>
-                  <div><label>দর (₹)</label><input id="csPrice" type="number" min="1" step="any" placeholder="90" /></div>
+                  <div><label>পিস</label><input id="csQty" type="number" min="1" value="1" oninput="calcInchPreview()" /></div>
+                  <div><label>মোট/দর (₹)</label><input id="csPrice" type="number" min="0.01" step="any" placeholder="নিজের রেট" /></div>
                 </div>
-                <button type="button" class="amber sm" style="margin-top:8px;" onclick="addCustomStickerToCart()">+ কাস্টম স্টিকার বিলে দিন</button>
+                <div class="grid2" style="margin-top:6px;">
+                  <div>
+                    <label>রোল স্টক (কোনটা থেকে মাইনাস হবে)</label>
+                    <select id="csRollId" onchange="calcInchPreview()"></select>
+                  </div>
+                  <div>
+                    <label>কাটিং সাইজ (ইঞ্চি, ঐচ্ছিক)</label>
+                    <input id="csInch" placeholder="যেমন: 2x6 বা 3x3" oninput="calcInchPreview()" />
+                  </div>
+                </div>
+                <div class="calc-strip" id="csSqftHint">ইঞ্চি সাইজ না দিলে শুধু পিস হিসেবে বিলে যোগ হবে।</div>
+                <button type="button" class="amber sm" style="margin-top:9px;" onclick="addCustomStickerToCart()">+ কাস্টম কাটিং বিলে দিন</button>
               </div>
             </div>
 
@@ -439,26 +464,46 @@
       <section id="v-stock" hidden>
         <div class="card">
           <div class="between" style="margin-bottom:10px;">
-            <h3 style="margin:0;">➕ স্টক এন্ট্রি (৪টি কাজের ধরন)</h3>
+            <h3 style="margin:0;">➕ স্টক এন্ট্রি (৫টি ক্যাশ কাউন্টার)</h3>
             <button type="button" class="info sm" onclick="go('stockcheck')">📦 স্টক চেক</button>
           </div>
           <div class="cat-tabs">
-            <button type="button" class="cat-tab active" data-cat="helmet" onclick="openStockCategory('helmet')">🪖 হেলমেট ও পার্টস</button>
-            <button type="button" class="cat-tab" data-cat="key" onclick="openStockCategory('key')">🔑 চাবি ও অ্যাক্সেসরিজ</button>
-            <button type="button" class="cat-tab" data-cat="sticker" onclick="openStockCategory('sticker')">✂️ মোবাইল ও স্টিকার</button>
-            <button type="button" class="cat-tab" data-cat="xerox" onclick="openStockCategory('xerox')">🖨️ জেরক্স, পাসপোর্ট ও প্রিন্ট</button>
+            <button type="button" class="cat-tab active" data-cat="main" onclick="openStockCategory('main')">🧾 ১. মেন ক্যাশ</button>
+            <button type="button" class="cat-tab" data-cat="helmet" onclick="openStockCategory('helmet')">🪖 ২. হেলমেট</button>
+            <button type="button" class="cat-tab" data-cat="key" onclick="openStockCategory('key')">🔑 ৩. চাবি</button>
+            <button type="button" class="cat-tab" data-cat="sticker" onclick="openStockCategory('sticker')">✂️ ৪. স্টিকার</button>
+            <button type="button" class="cat-tab" data-cat="xerox" onclick="openStockCategory('xerox')">🖨️ ৫. জেরক্স/প্রিন্ট</button>
           </div>
 
           <form onsubmit="saveStock(event)">
-            <input type="hidden" id="sCat" value="helmet" />
+            <input type="hidden" id="sCat" value="main" />
             <div class="grid2">
-              <div><label id="lblSName">নাম</label><input id="sName" required /></div>
-              <div><label>ক্যাশ কাউন্টার</label><select id="sBox"></select></div>
+              <div><label id="lblSName">মেন ক্যাশ আইটেম (রোল বা পিস)</label><input id="sName" required /></div>
+              <div><label>ক্যাশ কাউন্টার</label><select id="sBox" onchange="syncCatWithBox()"></select></div>
               <div><label>কেনা দাম (₹)</label><input id="sCost" type="number" min="0" step="any" value="0" /></div>
               <div><label>বিক্রি দাম (₹)</label><input id="sPrice" type="number" min="0.01" step="any" required /></div>
-              <div><label id="lblSQty">পরিমাণ (PCS / শিট)</label><input id="sQty" type="number" min="0" step="any" required /></div>
+              <div><label id="lblSQty">পরিমাণ (PCS)</label><input id="sQty" type="number" min="0" step="any" required /></div>
               <div id="wrapSCode"><label>কোড / বারকোড</label><input id="sCode" placeholder="RSG-4003" /></div>
             </div>
+
+            <div id="mainUnitWrap" class="grid3" style="margin-top:8px;">
+              <div>
+                <label>মেন ক্যাশ বিক্রির ধরন</label>
+                <select id="sUnitMode" onchange="toggleMainUnitMode()">
+                  <option value="pcs">পিস (PCS)</option>
+                  <option value="sqft">বর্গফুট / রোল (sq.ft)</option>
+                </select>
+              </div>
+              <div id="rollWWrap" hidden>
+                <label>রোল চওড়া (ft)</label>
+                <input id="sRollW" type="number" min="0" step="any" value="2" oninput="calcRollQty()" />
+              </div>
+              <div id="rollLWrap" hidden>
+                <label>রোল লম্বা (ft)</label>
+                <input id="sRollL" type="number" min="0" step="any" placeholder="10 বা 30" oninput="calcRollQty()" />
+              </div>
+            </div>
+            <div class="calc-strip" id="rollCalcHint" hidden>রোল চওড়া × লম্বা দিলে মোট বর্গফুট নিজেই বের হবে।</div>
 
             <div class="card" style="margin-top:12px;background:var(--surface-2);padding:12px;">
               <div class="between">
@@ -799,7 +844,9 @@
 
     const todayISO = () => new Date().toISOString().slice(0, 10);
     const fmt = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    const fmtQty = (q, mode) => mode === 'sqft' ? `${Number(q || 0).toFixed(2).replace(/\.?0+$/, '')} sq.ft` : `${Number(q || 0)} PCS`;
     const boxName = id => (BOXES.find(b => b.id === id) || BOXES[0]).name;
+    const boxBadgeClass = id => `badge box-${BOXES.some(b => b.id === id) ? id : 'd1'}`;
     const accName = id => (ACCOUNTS.find(a => a.id === id) || { name: id }).name;
     const openModal = id => { document.getElementById(id).hidden = false; };
     const closeModal = id => { document.getElementById(id).hidden = true; };
@@ -829,8 +876,8 @@
       machineLogs: [],
       transfers: [],
       items: [
-        { id: '1', cat: 'helmet', code: 'RSG-4001', box: 'd2', name: 'ম্যাট হেলমেট', price: 1250, cost: 900, qty: 6, photo: '' },
-        { id: '2', cat: 'sticker', code: 'RSG-4002', box: 'd4', name: 'মোবাইল ব্যাক স্টিকার', price: 250, cost: 80, qty: 20, photo: '' }
+        { id: '1', cat: 'helmet', code: 'RSG-4001', box: 'd2', name: 'ম্যাট হেলমেট', price: 1250, cost: 900, qty: 6, unitMode: 'pcs', photo: '' },
+        { id: '2', cat: 'sticker', code: 'RSG-4002', box: 'd4', name: 'মোবাইল ব্যাক স্টিকার', price: 250, cost: 80, qty: 20, unitMode: 'pcs', photo: '' }
       ],
       bills: [],
       settings: defaultSettings()
@@ -850,7 +897,8 @@
       if (!Array.isArray(db.bills)) db.bills = [];
       db.items = (Array.isArray(db.items) && db.items.length ? db.items : seed.items).map(it => ({
         box: BOXES.some(b => b.id === it.box) ? it.box : 'd1',
-        cat: it.cat || 'helmet',
+        cat: it.cat || 'main',
+        unitMode: it.unitMode || 'pcs',
         photo: it.photo || '',
         ...it
       }));
@@ -870,21 +918,80 @@
 
     function toggleDrawer(force) { const open = typeof force === 'boolean' ? force : document.getElementById('mainDrawer').hidden; document.getElementById('mainDrawer').hidden = !open; document.getElementById('drawerBackdrop').hidden = !open; }
     function toggleStockSubmenu() { const sub = document.getElementById('drawerStockSub'); sub.hidden = !sub.hidden; }
+
+    function toggleMainUnitMode() {
+      const mode = document.getElementById('sUnitMode')?.value || 'pcs';
+      const isSqft = mode === 'sqft';
+      document.getElementById('rollWWrap').hidden = !isSqft;
+      document.getElementById('rollLWrap').hidden = !isSqft;
+      document.getElementById('rollCalcHint').hidden = !isSqft;
+      document.getElementById('lblSQty').textContent = isSqft ? 'মোট বর্গফুট (sq.ft)' : 'পরিমাণ (PCS)';
+      if (isSqft) calcRollQty();
+    }
+
+    function calcRollQty() {
+      const w = Number(document.getElementById('sRollW')?.value || 0);
+      const l = Number(document.getElementById('sRollL')?.value || 0);
+      const hint = document.getElementById('rollCalcHint');
+      if (w > 0 && l > 0) {
+        const sq = (w * l).toFixed(2).replace(/\.?0+$/, '');
+        document.getElementById('sQty').value = sq;
+        if (hint) hint.textContent = `রোল হিসাব: ${w} ft × ${l} ft = ${sq} sq.ft`;
+      } else if (hint) {
+        hint.textContent = 'রোল চওড়া × লম্বা দিলে মোট বর্গফুট নিজেই বের হবে।';
+      }
+    }
+
     function openStockCategory(cat) {
       go('stock');
       document.getElementById('sCat').value = cat;
       document.querySelectorAll('.cat-tab').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
       const map = {
-        helmet: { box: 'd2', nameLbl: 'হেলমেট / পার্টসের নাম', qtyLbl: 'পিস (PCS)', showCode: true },
-        key: { box: 'd3', nameLbl: 'চাবি / লকের নাম', qtyLbl: 'পিস (PCS)', showCode: false },
-        sticker: { box: 'd4', nameLbl: 'স্টিকার / স্কিনের নাম', qtyLbl: 'পিস / শিট', showCode: true },
-        xerox: { box: 'd5', nameLbl: 'জেরক্স / পাসপোর্ট / প্রিন্ট', qtyLbl: 'কপি / শিট', showCode: false }
+        main:    { box: 'd1', nameLbl: 'মেন ক্যাশ আইটেম (রোল বা পিস)', qtyLbl: 'পরিমাণ (PCS)', showCode: true, showMainUnit: true },
+        helmet:  { box: 'd2', nameLbl: 'হেলমেট / পার্টসের নাম', qtyLbl: 'পিস (PCS)', showCode: true, showMainUnit: false },
+        key:     { box: 'd3', nameLbl: 'চাবি / লকের নাম', qtyLbl: 'পিস (PCS)', showCode: false, showMainUnit: false },
+        sticker: { box: 'd4', nameLbl: 'স্টিকার / স্কিনের নাম', qtyLbl: 'পিস / শিট', showCode: true, showMainUnit: false },
+        xerox:   { box: 'd5', nameLbl: 'জেরক্স / পাসপোর্ট / প্রিন্ট', qtyLbl: 'কপি / শিট', showCode: false, showMainUnit: false }
       };
-      const cfg = map[cat] || map.helmet;
+      const cfg = map[cat] || map.main;
       document.getElementById('sBox').value = cfg.box;
       document.getElementById('lblSName').textContent = cfg.nameLbl;
       document.getElementById('lblSQty').textContent = cfg.qtyLbl;
       document.getElementById('wrapSCode').hidden = !cfg.showCode;
+      document.getElementById('mainUnitWrap').hidden = !cfg.showMainUnit;
+      if (!cfg.showMainUnit) document.getElementById('rollCalcHint').hidden = true;
+      if (cfg.showMainUnit) toggleMainUnitMode();
+    }
+
+    function syncCatWithBox() {
+      const box = document.getElementById('sBox')?.value;
+      const rev = { d1: 'main', d2: 'helmet', d3: 'key', d4: 'sticker', d5: 'xerox' };
+      if (rev[box]) openStockCategory(rev[box]);
+    }
+
+    function inchToSqft(txt) {
+      const m = String(txt || '').match(/(\d+(?:\.\d+)?)\s*(?:x|\*|×|by)\s*(\d+(?:\.\d+)?)/i);
+      if (!m) return 0;
+      return (Number(m[1]) * Number(m[2])) / 144;
+    }
+
+    function fillRollSelect() {
+      const sel = document.getElementById('csRollId');
+      if (!sel) return;
+      const rolls = db.items.filter(i => i.unitMode === 'sqft' || i.box === 'd1' || i.cat === 'sticker' || /roll|রোল|rediyam|রেডিয়াম|স্টিকার/i.test(i.name));
+      sel.innerHTML = `<option value="">-- রোল মাইনাস করব না --</option>` +
+        rolls.map(r => `<option value="${r.id}">${r.name} (${fmtQty(r.qty, r.unitMode)})</option>`).join('');
+      calcInchPreview();
+    }
+
+    function calcInchPreview() {
+      const pcs = Math.max(1, Number(document.getElementById('csQty')?.value || 1));
+      const sq = inchToSqft(document.getElementById('csInch')?.value || '');
+      const el = document.getElementById('csSqftHint');
+      if (!el) return;
+      el.textContent = sq > 0
+        ? `কাটবে: ${(sq * pcs).toFixed(4)} sq.ft (নাম ও রেট আপনার নিজের মতো বসবে)`
+        : 'ইঞ্চি সাইজ না দিলে শুধু পিস হিসেবে বিলে যোগ হবে।';
     }
 
     function getLocalUpdatedAt() { return Number(localStorage.getItem(SYNC_TS_KEY) || 0); }
@@ -1006,7 +1113,7 @@
     async function resetFingerprintFromSettings() { await resetFingerprint(); toast('সেটিংস থেকে ফিঙ্গারপ্রিন্ট রিসেট হয়েছে'); }
 
     async function forceEnterGate() { if (__gateOpened) return; __gateOpened = true; hideNativeSplashIfAny(); document.getElementById('splash').style.display = 'none'; document.getElementById('gate').hidden = false; const savedPass = await loadAuthSecret(PASS_KEY); const has = !!savedPass; document.getElementById('gConfirmWrap').hidden = has; document.getElementById('gateHint').textContent = has ? 'ফিঙ্গারপ্রিন্ট বা পাসওয়ার্ড দিন' : 'প্রথমবার পাসওয়ার্ড সেট করুন'; await refreshBioUI(); }
-    function openAppAfterAuth() { document.getElementById('gErr').textContent = ''; document.getElementById('gate').hidden = true; document.getElementById('app').hidden = false; privacyHidden = !!db.settings.defaultHidden; const t = todayISO(); document.getElementById('boardDate').value = t; document.getElementById('boardMonth').value = t.slice(0, 7); document.getElementById('billDateFilter').value = t; document.getElementById('billMonthFilter').value = t.slice(0, 7); lastActive = Date.now(); clearInterval(window._autoLockTimer); window._autoLockTimer = setInterval(() => { const mins = Number(db.settings.autoLockMin || 0); if (mins > 0 && !document.getElementById('app').hidden && (Date.now() - lastActive > mins * 60000)) lockApp(); }, 15000); applySettingsUI(); fillSelects(); go(db.settings.defaultView || 'pos'); pullAndSyncFirestore(false); }
+    function openAppAfterAuth() { document.getElementById('gErr').textContent = ''; document.getElementById('gate').hidden = true; document.getElementById('app').hidden = false; privacyHidden = !!db.settings.defaultHidden; const t = todayISO(); document.getElementById('boardDate').value = t; document.getElementById('boardMonth').value = t.slice(0, 7); document.getElementById('billDateFilter').value = t; document.getElementById('billMonthFilter').value = t.slice(0, 7); lastActive = Date.now(); clearInterval(window._autoLockTimer); window._autoLockTimer = setInterval(() => { const mins = Number(db.settings.autoLockMin || 0); if (mins > 0 && !document.getElementById('app').hidden && (Date.now() - lastActive > mins * 60000)) lockApp(); }, 15000); applySettingsUI(); fillSelects(); openStockCategory('main'); go(db.settings.defaultView || 'pos'); pullAndSyncFirestore(false); }
     ['click', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
 
     async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
@@ -1088,7 +1195,7 @@
       const s = db.settings;
       document.querySelectorAll('[data-shop-name]').forEach(el => { el.textContent = s.shopName || 'Rocky Sticker Ghar'; });
       document.querySelectorAll('[data-shop-addr]').forEach(el => { el.textContent = s.shopAddr || ''; });
-      document.getElementById('syncBadge').textContent = `v5.9 • ${activeShopId()}`;
+      document.getElementById('syncBadge').textContent = `v5.9.2 • ${activeShopId()}`;
       document.body.classList.toggle('has-dock', !!s.showDock);
       document.getElementById('topStockPill').hidden = !s.showTopStock;
       document.getElementById('setShopName').value = s.shopName;
@@ -1126,6 +1233,7 @@
       ['posBoxFilter', 'stockBoxFilter'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = `<option value="ALL">সব কাউন্টার</option>` + boxOpts; });
       document.querySelectorAll('.acc-select').forEach(sel => { sel.innerHTML = accOpts; });
       document.getElementById('lblSel').innerHTML = db.items.map(i => `<option value="${i.id}">${i.name} (${i.code || '-'})</option>`).join('');
+      fillRollSelect();
     }
 
     function go(v) { ['board', 'pos', 'stock', 'stockcheck', 'bills', 'barcode', 'personal', 'shopexp', 'settings'].forEach(x => { document.getElementById('v-' + x).hidden = x !== v; }); document.querySelectorAll('nav.dock button, .drawer button[data-v]').forEach(b => { b.classList.toggle('active', b.dataset.v === v); }); renderAll(); }
@@ -1170,10 +1278,23 @@
 
     function saveStock(e) {
       e.preventDefault();
-      const cat = document.getElementById('sCat').value || 'helmet';
+      const cat = document.getElementById('sCat').value || 'main';
+      const box = document.getElementById('sBox').value || 'd1';
+      const unitMode = cat === 'main' ? (document.getElementById('sUnitMode')?.value || 'pcs') : 'pcs';
       const prefix = db.settings.billPrefix || 'ROCKY-';
       const rawCode = (document.getElementById('sCode').value || '').trim().toUpperCase();
-      db.items.unshift({ id: String(Date.now()), cat, code: rawCode || (prefix + (4001 + db.items.length)), box: document.getElementById('sBox').value, name: document.getElementById('sName').value.trim(), price: Number(document.getElementById('sPrice').value), cost: Number(document.getElementById('sCost').value || 0), qty: Number(document.getElementById('sQty').value), photo: sPhotoData || '' });
+      db.items.unshift({
+        id: String(Date.now()),
+        cat,
+        unitMode,
+        code: rawCode || (prefix + (4001 + db.items.length)),
+        box,
+        name: document.getElementById('sName').value.trim(),
+        price: Number(document.getElementById('sPrice').value),
+        cost: Number(document.getElementById('sCost').value || 0),
+        qty: Number(document.getElementById('sQty').value),
+        photo: sPhotoData || ''
+      });
       sPhotoData = ''; document.getElementById('sPhotoPreview').src = './logo.png'; document.getElementById('sPhotoStatus').textContent = 'ঐচ্ছিক — ছবি দিলে চিনতে সহজ হবে';
       e.target.reset(); openStockCategory(cat); fillSelects(); saveDB(); renderAll(); toast('স্টক সেভ হয়েছে');
     }
@@ -1204,8 +1325,49 @@
     }
     function closeCameraScanner() { clearInterval(camTimer); if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } closeModal('camModal'); }
 
-    function addToCart(id) { const it = db.items.find(x => x.id === id); if (!it || it.qty <= 0) return toast('স্টক শেষ'); const ex = cart.find(c => c.id === id); if (ex) { if (ex.qty >= it.qty) return toast('স্টক সীমিত'); ex.qty++; } else cart.push({ id: it.id, name: it.name, code: it.code, box: it.box, price: it.price, cost: Number(it.cost || 0), qty: 1, isCustom: false }); renderCart(); renderPOS(); }
-    function addCustomStickerToCart() { const name = (document.getElementById('csName').value || '').trim(); const box = document.getElementById('csBox').value || 'd4'; const qty = Math.max(1, Number(document.getElementById('csQty').value || 1)); const price = Number(document.getElementById('csPrice').value || 0); if (!name || price <= 0) return toast('কাস্টম স্টিকারের নাম ও দাম দিন'); cart.push({ id: 'CUSTOM-' + Date.now(), name: `✂️ ${name}`, code: 'CUSTOM', box, price, cost: 0, qty, isCustom: true }); document.getElementById('csName').value = ''; document.getElementById('csPrice').value = ''; document.getElementById('csQty').value = '1'; renderCart(); toast('কাস্টম স্টিকার বিলে যুক্ত হয়েছে'); }
+    function addToCart(id) {
+      const it = db.items.find(x => x.id === id);
+      if (!it || it.qty <= 0) return toast('স্টক শেষ');
+      const ex = cart.find(c => c.id === id && !c.rollId);
+      if (ex) { if (ex.qty >= it.qty) return toast('স্টক সীমিত'); ex.qty++; ex.deductQty = ex.qty; }
+      else cart.push({ id: it.id, rollId: '', name: it.name, code: it.code, box: it.box, price: it.price, cost: Number(it.cost || 0), qty: 1, deductQty: 1, unitMode: it.unitMode || 'pcs', isCustom: false });
+      renderCart(); renderPOS();
+    }
+
+    function addCustomStickerToCart() {
+      const name = (document.getElementById('csName').value || '').trim();
+      const box = document.getElementById('csBox').value || 'd1';
+      const pcs = Math.max(1, Number(document.getElementById('csQty').value || 1));
+      const price = Number(document.getElementById('csPrice').value || 0);
+      const rollId = document.getElementById('csRollId')?.value || '';
+      const inchTxt = (document.getElementById('csInch')?.value || '').trim();
+      const sq = inchToSqft(inchTxt);
+      const deductQty = sq > 0 ? Number((sq * pcs).toFixed(4)) : pcs;
+      if (!name || price <= 0) return toast('নাম ও দাম দিন');
+      const rollItem = rollId ? db.items.find(x => x.id === rollId) : null;
+      if (rollItem && Number(rollItem.qty || 0) < deductQty) return toast('রোলে পর্যাপ্ত sq.ft নেই');
+      cart.push({
+        id: rollId || ('CUSTOM-' + Date.now()),
+        rollId,
+        name: inchTxt ? `✂️ ${name} (${inchTxt}")` : `✂️ ${name}`,
+        code: rollId ? (rollItem?.code || 'ROLL') : 'CUSTOM',
+        box,
+        price,
+        cost: 0,
+        qty: pcs,
+        deductQty,
+        unitMode: sq > 0 ? 'sqft' : 'pcs',
+        isCustom: !rollId
+      });
+      document.getElementById('csName').value = '';
+      document.getElementById('csInch').value = '';
+      document.getElementById('csPrice').value = '';
+      document.getElementById('csQty').value = '1';
+      calcInchPreview();
+      renderCart();
+      toast('বিলে যুক্ত হয়েছে');
+    }
+
     function clearCartSafe() { cart = []; renderCart(); renderPOS(); }
 
     function nextBillSerial() {
@@ -1234,7 +1396,7 @@
       const net = Math.max(0, itemsTotal + labor - disc);
       document.getElementById('billSum').textContent = fmt(net);
       document.getElementById('cartCountBadge').textContent = `${cart.reduce((s, c) => s + c.qty, 0)} পিস`;
-      document.getElementById('cartBox').innerHTML = cart.length ? cart.map((c, i) => `<div class="row-item"><div><strong>${c.name}</strong> <span class="badge badge-info">${boxName(c.box)}</span><div class="muted">${c.qty} × ${fmt(c.price)}</div></div><div class="flex"><strong>${fmt(c.qty * c.price)}</strong><button type="button" class="danger sm" onclick="cart.splice(${i},1);renderCart();renderPOS();">×</button></div></div>`).join('') : '<p class="muted">কোড স্ক্যান, ছবি ম্যাচ বা নিচের আইটেমে ক্লিক করে বিল ভরুন</p>';
+      document.getElementById('cartBox').innerHTML = cart.length ? cart.map((c, i) => `<div class="row-item"><div><strong>${c.name}</strong> <span class="${boxBadgeClass(c.box)}">${boxName(c.box)}</span><div class="muted">${c.qty} পিস × ${fmt(c.price)}${c.rollId ? ` • কাটবে ${fmtQty(c.deductQty, 'sqft')}` : ''}</div></div><div class="flex"><strong>${fmt(c.qty * c.price)}</strong><button type="button" class="danger sm" onclick="cart.splice(${i},1);renderCart();renderPOS();">×</button></div></div>`).join('') : '<p class="muted">কোড স্ক্যান, ছবি ম্যাচ বা নিচের আইটেমে ক্লিক করে বিল ভরুন</p>';
       renderLiveBillPreview();
     }
 
@@ -1275,7 +1437,12 @@
       const paidRaw = (document.getElementById('billPaid')?.value || '').trim();
       const paid = paidRaw === '' ? total : Math.min(total, Math.max(0, Number(paidRaw)));
       const payMode = document.getElementById('billPayMode').value;
-      const rows = cart.map(c => { const it = !c.isCustom ? db.items.find(x => x.id === c.id) : null; if (it) it.qty = Math.max(0, it.qty - c.qty); return { id: c.id, name: c.name, code: c.code || '-', box: c.box || 'd1', qty: c.qty, price: c.price, cost: Number(it ? it.cost : c.cost || 0), amt: c.price * c.qty, isCustom: !!c.isCustom }; });
+      const rows = cart.map(c => {
+        const it = c.rollId ? db.items.find(x => x.id === c.rollId) : (!c.isCustom ? db.items.find(x => x.id === c.id) : null);
+        const deduct = Number(c.deductQty ?? c.qty);
+        if (it) it.qty = Math.max(0, Number((Number(it.qty || 0) - deduct).toFixed(4)));
+        return { id: c.id, rollId: c.rollId || '', name: c.name, code: c.code || '-', box: c.box || 'd1', qty: c.qty, deductQty: deduct, price: c.price, cost: Number(it ? it.cost : c.cost || 0), amt: c.price * c.qty, isCustom: !!c.isCustom };
+      });
       const seq = nextBillSerial();
       const bill = { serialNo: seq.serialNo, memoNo: seq.memoNo, cust: (document.getElementById('billCust').value || '').trim() || 'নগদ কাস্টমার', platePhoto: billPlatePhoto || '', payMode, rows, itemsTotal, labor, disc, total, paid, edited: false, date: todayISO(), time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }) };
       applyBillSettlement(bill, +1);
@@ -1285,7 +1452,7 @@
       document.getElementById('plateScanStatus').textContent = '';
       ['billCust', 'billPaid'].forEach(id => { document.getElementById(id).value = ''; });
       document.getElementById('billDisc').value = '0'; document.getElementById('billLabor').value = '0';
-      saveDB(); renderAll(); openBillCopy(bill.memoNo); toast(`বিল ${bill.memoNo} সেভ হয়েছে`);
+      saveDB(); fillSelects(); renderAll(); openBillCopy(bill.memoNo); toast(`বিল ${bill.memoNo} সেভ হয়েছে`);
     }
 
     function buildInvoiceHTML(b, editable) {
@@ -1307,12 +1474,12 @@
     function recalcAndReverseBill(b, fn) { applyBillSettlement(b, -1); fn(b); b.itemsTotal = (b.rows || []).reduce((s, r) => s + Number(r.qty || 0) * Number(r.price || 0), 0); b.total = Math.max(0, b.itemsTotal + Number(b.labor || 0) - Number(b.disc || 0)); if (Number(b.paid || 0) > b.total) b.paid = b.total; b.edited = true; applyBillSettlement(b, +1); saveDB(); renderAll(); fillMissingSelect(); document.getElementById('memoBody').innerHTML = buildInvoiceHTML(b, true); }
     function openBillCopy(memoNo) { const b = db.bills.find(x => x.memoNo === memoNo); if (!b) return; activeMemoNo = memoNo; fillMissingSelect(); document.getElementById('memoBody').innerHTML = buildInvoiceHTML(b, true); openModal('memoModal'); }
     function saveAndCloseMemo() { saveDB(); renderAll(); closeModal('memoModal'); toast('বিল এডিট সেভ হয়েছে'); }
-    function adjustBillRow(idx, d) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || !b.rows[idx]) return; recalcAndReverseBill(b, bill => { const r = bill.rows[idx]; const next = r.qty + d; const it = !r.isCustom ? db.items.find(i => i.id === r.id) : null; if (next <= 0) { if (it) it.qty += r.qty; bill.rows.splice(idx, 1); } else { if (it) it.qty = Math.max(0, it.qty - d); r.qty = next; r.amt = r.qty * r.price; } }); }
-    function editBillRow(idx) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || !b.rows[idx]) return; const r = b.rows[idx]; const qRaw = prompt(`${r.name} — নতুন পিস:`, String(r.qty)); if (qRaw === null) return; const pRaw = prompt(`${r.name} — নতুন দর:`, String(r.price)); if (pRaw === null) return; const nq = Math.max(0, Number(qRaw)), np = Math.max(0, Number(pRaw)); recalcAndReverseBill(b, bill => { const it = !r.isCustom ? db.items.find(i => i.id === r.id) : null; const diff = nq - r.qty; if (nq === 0) { if (it) it.qty += r.qty; bill.rows.splice(idx, 1); } else { if (it) it.qty = Math.max(0, it.qty - diff); r.qty = nq; r.price = np; r.amt = nq * np; } }); }
-    async function removeBillRow(idx) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || !b.rows[idx]) return; const ok = await requestDeleteWithPin(b.rows[idx].name); if (!ok) return; recalcAndReverseBill(b, bill => { const [rem] = bill.rows.splice(idx, 1); const it = !rem.isCustom ? db.items.find(i => i.id === rem.id) : null; if (it) it.qty += rem.qty; }); }
-    function fillMissingSelect() { const sel = document.getElementById('addMissItem'); sel.innerHTML = db.items.map(i => `<option value="${i.id}" data-price="${i.price}">${i.name} (স্টক: ${i.qty})</option>`).join(''); syncMissingPrice(); }
+    function adjustBillRow(idx, d) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || !b.rows[idx]) return; recalcAndReverseBill(b, bill => { const r = bill.rows[idx]; const next = r.qty + d; const it = r.rollId ? db.items.find(i => i.id === r.rollId) : (!r.isCustom ? db.items.find(i => i.id === r.id) : null); const unitDeduct = Number(r.deductQty ?? r.qty) / Math.max(1, r.qty); if (next <= 0) { if (it) it.qty = Number((Number(it.qty || 0) + Number(r.deductQty ?? r.qty)).toFixed(4)); bill.rows.splice(idx, 1); } else { if (it) it.qty = Math.max(0, Number((Number(it.qty || 0) - d * unitDeduct).toFixed(4))); r.qty = next; r.deductQty = Number((next * unitDeduct).toFixed(4)); r.amt = r.qty * r.price; } }); }
+    function editBillRow(idx) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || !b.rows[idx]) return; const r = b.rows[idx]; const qRaw = prompt(`${r.name} — নতুন পিস:`, String(r.qty)); if (qRaw === null) return; const pRaw = prompt(`${r.name} — নতুন দর:`, String(r.price)); if (pRaw === null) return; const nq = Math.max(0, Number(qRaw)), np = Math.max(0, Number(pRaw)); recalcAndReverseBill(b, bill => { const it = r.rollId ? db.items.find(i => i.id === r.rollId) : (!r.isCustom ? db.items.find(i => i.id === r.id) : null); const oldDeduct = Number(r.deductQty ?? r.qty); const unitDeduct = oldDeduct / Math.max(1, r.qty); if (nq === 0) { if (it) it.qty = Number((Number(it.qty || 0) + oldDeduct).toFixed(4)); bill.rows.splice(idx, 1); } else { const newDeduct = Number((nq * unitDeduct).toFixed(4)); if (it) it.qty = Math.max(0, Number((Number(it.qty || 0) - (newDeduct - oldDeduct)).toFixed(4))); r.qty = nq; r.deductQty = newDeduct; r.price = np; r.amt = nq * np; } }); }
+    async function removeBillRow(idx) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || !b.rows[idx]) return; const ok = await requestDeleteWithPin(b.rows[idx].name); if (!ok) return; recalcAndReverseBill(b, bill => { const [rem] = bill.rows.splice(idx, 1); const it = rem.rollId ? db.items.find(i => i.id === rem.rollId) : (!rem.isCustom ? db.items.find(i => i.id === rem.id) : null); if (it) it.qty = Number((Number(it.qty || 0) + Number(rem.deductQty ?? rem.qty)).toFixed(4)); }); }
+    function fillMissingSelect() { const sel = document.getElementById('addMissItem'); sel.innerHTML = db.items.map(i => `<option value="${i.id}" data-price="${i.price}">${i.name} (স্টক: ${fmtQty(i.qty, i.unitMode)})</option>`).join(''); syncMissingPrice(); }
     function syncMissingPrice() { const opt = document.getElementById('addMissItem')?.selectedOptions?.[0]; if (opt) document.getElementById('addMissPrice').value = opt.dataset.price || 0; }
-    function addMissingItemToBill() { if (__addingMissing) return; __addingMissing = true; const btn = document.getElementById('btnAddMissing'); btn.disabled = true; try { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; const it = db.items.find(i => i.id === document.getElementById('addMissItem').value); if (!it) return; const qty = Math.max(1, Number(document.getElementById('addMissQty').value || 1)); const price = Math.max(0.01, Number(document.getElementById('addMissPrice').value || 0)); if (it.qty < qty) return toast('স্টক কম আছে'); recalcAndReverseBill(b, bill => { it.qty -= qty; bill.rows.push({ id: it.id, name: it.name, code: it.code || '-', box: it.box || 'd1', qty, price, cost: Number(it.cost || 0), amt: qty * price, addedLate: true }); }); } finally { setTimeout(() => { __addingMissing = false; btn.disabled = false; }, 350); } }
+    function addMissingItemToBill() { if (__addingMissing) return; __addingMissing = true; const btn = document.getElementById('btnAddMissing'); btn.disabled = true; try { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; const it = db.items.find(i => i.id === document.getElementById('addMissItem').value); if (!it) return; const qty = Math.max(1, Number(document.getElementById('addMissQty').value || 1)); const price = Math.max(0.01, Number(document.getElementById('addMissPrice').value || 0)); if (it.qty < qty) return toast('স্টক কম আছে'); recalcAndReverseBill(b, bill => { it.qty -= qty; bill.rows.push({ id: it.id, name: it.name, code: it.code || '-', box: it.box || 'd1', qty, deductQty: qty, price, cost: Number(it.cost || 0), amt: qty * price, addedLate: true }); }); } finally { setTimeout(() => { __addingMissing = false; btn.disabled = false; }, 350); } }
     function printMemo() { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; document.getElementById('printStage').innerHTML = buildInvoiceHTML(b, false); setTimeout(() => window.print(), 120); }
 
     function saveTransfer(e) { e.preventDefault(); const fromId = document.getElementById('trFrom').value, toId = document.getElementById('trTo').value; const amt = Math.max(0.01, Number(document.getElementById('trAmt').value || 0)); const note = (document.getElementById('trNote').value || '').trim(); if (fromId === toId) return toast('উৎস ও গন্তব্য আলাদা হতে হবে'); const curFrom = readBalance(fromId); if (curFrom < amt) return toast('উৎস অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই'); writeBalance(fromId, curFrom - amt); writeBalance(toId, readBalance(toId) + amt); db.transfers.unshift({ id: 'TR' + Date.now().toString().slice(-5), fromId, toId, amt, note, date: todayISO() }); e.target.reset(); closeModal('transferModal'); saveDB(); renderAll(); toast('ট্রান্সফার হয়েছে'); }
@@ -1340,7 +1507,7 @@
       saveDB(); renderAll(); toast('মেশিন লগ সেভ হয়েছে');
     }
 
-    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v59-${todayISO()}.json`; a.click(); }
+    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v592-${todayISO()}.json`; a.click(); }
     async function restoreFile(e) { const f = e.target.files?.[0]; if (!f) return; const ok = await requestDeleteWithPin('রিস্টোর (বর্তমান ডেটা বদলাবে)'); if (!ok) { e.target.value = ''; return; } const r = new FileReader(); r.onload = () => { try { db = normalizeDB(JSON.parse(r.result)); saveDB(); applySettingsUI(); fillSelects(); renderAll(); toast('রিস্টোর হয়েছে'); } catch (err) { toast('ফাইল সঠিক নয়'); } }; r.readAsText(f); }
 
     function renderPOS() {
@@ -1348,21 +1515,21 @@
       const bf = document.getElementById('posBoxFilter')?.value || 'ALL';
       const list = db.items.filter(i => (bf === 'ALL' || i.box === bf) && (!q || i.name.toLowerCase().includes(q) || (i.code || '').toLowerCase().includes(q)));
       document.getElementById('posList').innerHTML = list.map(i => {
-        const inCart = cart.find(c => c.id === i.id); const qty = inCart ? inCart.qty : 0;
+        const inCart = cart.find(c => c.id === i.id && !c.rollId); const qty = inCart ? inCart.qty : 0;
         const ph = i.photo ? `<img src="${i.photo}" alt="${i.name}" />` : i.name[0];
-        return `<div class="pos-card"><div><div class="pos-ph">${ph}</div><strong style="display:block;margin-top:6px;">${i.name}</strong><span class="badge badge-info">${i.code || boxName(i.box)}</span><div class="between" style="margin-top:4px;"><strong class="ok">${fmt(i.price)}</strong><span class="muted">স্টক: ${i.qty}</span></div></div>${qty === 0 ? `<button type="button" class="ok sm" style="width:100%;" onclick="addToCart('${i.id}')">ADD +</button>` : `<div class="qty-ctrl"><button type="button" class="ghost" onclick="changeCartQty('${i.id}',-1)">-</button><span>${qty}</span><button type="button" class="ok" onclick="changeCartQty('${i.id}',1)">+</button></div>`}</div>`;
+        return `<div class="pos-card"><div><div class="pos-ph">${ph}</div><strong style="display:block;margin-top:6px;">${i.name}</strong><span class="${boxBadgeClass(i.box)}">${i.code || boxName(i.box)}</span><div class="between" style="margin-top:4px;"><strong class="ok">${fmt(i.price)}</strong><span class="muted">স্টক: ${fmtQty(i.qty, i.unitMode)}</span></div></div>${qty === 0 ? `<button type="button" class="ok sm" style="width:100%;" onclick="addToCart('${i.id}')">ADD +</button>` : `<div class="qty-ctrl"><button type="button" class="ghost" onclick="changeCartQty('${i.id}',-1)">-</button><span>${qty}</span><button type="button" class="ok" onclick="changeCartQty('${i.id}',1)">+</button></div>`}</div>`;
       }).join('') || '<p class="muted">কোনো আইটেম নেই</p>';
     }
-    function changeCartQty(id, d) { const c = cart.find(x => x.id === id); if (!c) return; const it = db.items.find(x => x.id === id); const n = c.qty + d; if (n <= 0) cart = cart.filter(x => x.id !== id); else if (!it || n <= it.qty) c.qty = n; renderCart(); renderPOS(); }
+    function changeCartQty(id, d) { const c = cart.find(x => x.id === id && !x.rollId); if (!c) return; const it = db.items.find(x => x.id === id); const n = c.qty + d; if (n <= 0) cart = cart.filter(x => !(x.id === id && !x.rollId)); else if (!it || n <= it.qty) { c.qty = n; c.deductQty = n; } renderCart(); renderPOS(); }
 
     function renderStock() {
       const q = (document.getElementById('stockQ')?.value || '').toLowerCase().trim();
       const bf = document.getElementById('stockBoxFilter')?.value || 'ALL';
       const list = db.items.filter(i => (bf === 'ALL' || i.box === bf) && (!q || i.name.toLowerCase().includes(q) || (i.code || '').toLowerCase().includes(q)));
-      document.getElementById('stockList').innerHTML = list.map(i => `<div class="row-item"><div class="flex">${i.photo ? `<img class="thumb-mini" src="${i.photo}" alt="" />` : ''}<div><strong>${i.name}</strong> <span class="badge badge-info">${boxName(i.box)}</span><div class="muted">${i.code || '-'} • বিক্রি ${fmt(i.price)} • কেনা ${fmt(i.cost)} • স্টক ${i.qty}</div></div></div><div class="flex"><button type="button" class="ghost sm" onclick="adjStock('${i.id}',1)">+1</button><button type="button" class="ghost sm" onclick="adjStock('${i.id}',-1)">-1</button><button type="button" class="danger sm" onclick="delStock('${i.id}')">×</button></div></div>`).join('') || '<p class="muted">স্টক নেই</p>';
+      document.getElementById('stockList').innerHTML = list.map(i => `<div class="row-item"><div class="flex">${i.photo ? `<img class="thumb-mini" src="${i.photo}" alt="" />` : ''}<div><strong>${i.name}</strong> <span class="${boxBadgeClass(i.box)}">${boxName(i.box)}</span><div class="muted">${i.code || '-'} • বিক্রি ${fmt(i.price)} • কেনা ${fmt(i.cost)} • স্টক ${fmtQty(i.qty, i.unitMode)}</div></div></div><div class="flex"><button type="button" class="ghost sm" onclick="adjStock('${i.id}',1)">+1</button><button type="button" class="ghost sm" onclick="adjStock('${i.id}',-1)">-1</button><button type="button" class="danger sm" onclick="delStock('${i.id}')">×</button></div></div>`).join('') || '<p class="muted">স্টক নেই</p>';
     }
-    function adjStock(id, d) { const it = db.items.find(x => x.id === id); if (!it) return; it.qty = Math.max(0, Number(it.qty || 0) + d); saveDB(); renderAll(); }
-    async function delStock(id) { const it = db.items.find(x => x.id === id); if (!it) return; const ok = await requestDeleteWithPin(it.name); if (!ok) return; db.items = db.items.filter(x => x.id !== id); saveDB(); renderAll(); toast('স্টক ডিলিট হয়েছে'); }
+    function adjStock(id, d) { const it = db.items.find(x => x.id === id); if (!it) return; it.qty = Math.max(0, Number((Number(it.qty || 0) + d).toFixed(4))); saveDB(); renderAll(); }
+    async function delStock(id) { const it = db.items.find(x => x.id === id); if (!it) return; const ok = await requestDeleteWithPin(it.name); if (!ok) return; db.items = db.items.filter(x => x.id !== id); saveDB(); fillSelects(); renderAll(); toast('স্টক ডিলিট হয়েছে'); }
 
     function clearBillFilters() { document.getElementById('billDateFilter').value = ''; document.getElementById('billMonthFilter').value = ''; renderBills(); }
     function renderBills() {
@@ -1404,7 +1571,7 @@
       document.getElementById('mStockCost').textContent = mask(stockCost);
       document.getElementById('mStockProfit').textContent = mask(stockSell - stockCost);
       document.getElementById('mMonthProfit').textContent = mask(mNetProfit);
-      document.getElementById('boxCards').innerHTML = BOXES.map(b => `<div class="metric"><small>${b.name}</small><strong class="ok">${mask(db.boxes[b.id])}</strong><div class="muted">অনলাইনে গেছে: ${mask(db.onlineByCounter[b.id])}</div></div>`).join('');
+      document.getElementById('boxCards').innerHTML = BOXES.map(b => `<div class="metric"><small><span class="${boxBadgeClass(b.id)}">${b.name}</span></small><strong class="ok">${mask(db.boxes[b.id])}</strong><div class="muted">অনলাইনে গেছে: ${mask(db.onlineByCounter[b.id])}</div></div>`).join('');
       document.getElementById('accCards').innerHTML = ['BANK_MAIN', 'BANK_OTHER', 'HOME_VAULT', 'WALLET_CASH'].map(id => `<div class="metric amber"><small>${accName(id)}</small><strong>${mask(db.accounts[id])}</strong></div>`).join('');
       document.getElementById('topStockPill').textContent = `📦 ${db.items.length}`;
       const pBtnTop = document.getElementById('btnPrivacyTop');
