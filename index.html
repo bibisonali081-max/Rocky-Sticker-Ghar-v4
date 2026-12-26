@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest-v4.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
-  <title>Rocky Sticker Ghar v5.8</title>
+  <title>Rocky Sticker Ghar v5.9</title>
   <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
@@ -47,18 +47,27 @@
     .head-brand img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; border: 2px solid var(--accent); }
 
     header.topbar {
-      position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 10px; padding: 10px 16px;
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px;
       background: rgba(14,43,51,.97); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
     }
+    .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .topbar-title { min-width: 0; }
+    .topbar-title strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .98rem; }
     .stock-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--line); font-size: .82rem; font-weight: 800; color: #7dd3fc;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--line); font-size: .74rem; font-weight: 800; color: #7dd3fc; flex: 0 0 auto;
     }
     .gear-btn {
       width: 38px; height: 38px; padding: 0; border-radius: 999px; display: inline-flex;
-      align-items: center; justify-content: center; font-size: 1.05rem;
+      align-items: center; justify-content: center; font-size: 1.05rem; flex: 0 0 auto;
       background: #163b45; color: var(--ink); border: 1px solid var(--line);
+    }
+    .eye-corner-btn {
+      width: 34px; height: 34px; padding: 0; flex: 0 0 auto;
+      border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: .95rem; background: #163b45; color: var(--ink); border: 1px solid var(--line);
     }
     .container { width: 100%; max-width: 1340px; margin: 0 auto; padding: 14px 16px; }
 
@@ -139,7 +148,7 @@
     .pos-split { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 980px) {
       .pos-split { grid-template-columns: minmax(340px, .92fr) minmax(0, 1.25fr); align-items: start; }
-      .pos-live-sticky { position: sticky; top: 76px; }
+      .pos-live-sticky { position: sticky; top: 68px; }
     }
     .pos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
     .pos-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 13px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
@@ -259,44 +268,41 @@
     <button type="button" data-v="barcode" onclick="go('barcode');toggleDrawer(false);">🏷️ বারকোড প্রিন্ট</button>
     <button type="button" data-v="personal" onclick="go('personal');toggleDrawer(false);">👛 পার্সোনাল খাতা</button>
     <button type="button" data-v="shopexp" onclick="go('shopexp');toggleDrawer(false);">🛠️ দোকান খরচ ও মেশিন</button>
-    <button type="button" data-v="settings" onclick="go('settings');toggleDrawer(false);">⚙️ সেটিংস</button>
+    <button type="button" data-v="settings" onclick="go('settings');toggleDrawer(false);">⚙️ সেটিংস ও সিকিউরিটি</button>
     <button type="button" class="info" onclick="toggleDrawer(false);openModal('transferModal');">⇄ ট্রান্সফার / জমা</button>
     <button type="button" class="ok" onclick="toggleDrawer(false);pullAndSyncFirestore(true);">☁️ এখনই সিঙ্ক</button>
+    <button type="button" class="danger" onclick="toggleDrawer(false);lockApp();">🔒 অ্যাপ লক করুন</button>
   </aside>
 
   <div id="app" hidden>
     <header class="topbar">
-      <div class="flex">
+      <div class="topbar-left">
         <button type="button" class="gear-btn" title="স্লাইড মেনু" onclick="toggleDrawer()">☰</button>
-        <img src="./logo.png" alt="RSG" style="width:40px;height:40px;border-radius:11px;object-fit:cover;border:1px solid var(--accent);" />
-        <div>
+        <img src="./logo.png" alt="RSG" style="width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid var(--accent);flex:0 0 auto;" />
+        <div class="topbar-title">
           <strong data-shop-name>Rocky Sticker Ghar</strong>
-          <div class="muted" id="syncBadge" style="font-size:.78rem;">v5.8 • লাইভ ID: rocky-sticker-ghar-v4</div>
+          <div class="muted" id="syncBadge" style="font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">v5.9 • rocky-sticker-ghar-v4</div>
         </div>
-        <span class="stock-pill" id="topStockPill">📦 0 আইটেম • ••••</span>
+        <span class="stock-pill" id="topStockPill">📦 0</span>
       </div>
-      <div class="flex">
-        <button type="button" class="ghost sm" id="btnPrivacyTop" onclick="togglePrivacy()">👁️ ব্যালেন্স দেখুন</button>
-        <button type="button" class="amber sm" onclick="go('personal')">👛 পার্সোনাল</button>
-        <button type="button" class="ok sm" onclick="go('pos')">+ বিল বুক</button>
-        <button type="button" class="danger sm" onclick="lockApp()">লক</button>
-        <button type="button" class="gear-btn" title="সফটওয়্যার সেটিংস" onclick="go('settings')">⚙️</button>
-      </div>
+      <button type="button" class="eye-corner-btn" id="btnPrivacyTop" title="ব্যালেন্স হাইড/শো" onclick="togglePrivacy()">👁️</button>
     </header>
 
     <div class="container">
-      <div class="hero-strip">
-        <div>
-          <strong style="font-size:1.1rem;" data-shop-addr>শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ</strong>
-          <div class="muted">৫টি ক্যাশ কাউন্টার • কমন অনলাইন (UPI) • ৪ ধরনের স্টক • ক্যামেরা প্লেট ও বারকোড বিল</div>
-        </div>
-        <div class="flex">
-          <button type="button" class="info sm" onclick="openModal('transferModal')">⇄ ট্রান্সফার / জমা</button>
-          <button type="button" class="ghost sm" onclick="pullAndSyncFirestore(true)">☁️ সিঙ্ক</button>
-        </div>
-      </div>
-
       <section id="v-board" hidden>
+        <div class="hero-strip">
+          <div>
+            <strong style="font-size:1.1rem;" data-shop-addr>শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ</strong>
+            <div class="muted">৫টি ক্যাশ কাউন্টার • কমন অনলাইন (UPI) • ৪ ধরনের স্টক • আলাদা ডিলিট লক</div>
+          </div>
+          <div class="flex">
+            <button type="button" class="amber sm" onclick="go('personal')">👛 পার্সোনাল</button>
+            <button type="button" class="info sm" onclick="openModal('transferModal')">⇄ ট্রান্সফার</button>
+            <button type="button" class="ghost sm" onclick="pullAndSyncFirestore(true)">☁️ সিঙ্ক</button>
+            <button type="button" class="ghost sm" onclick="go('settings')">⚙️ সেটিংস</button>
+          </div>
+        </div>
+
         <div class="between" style="margin-bottom:10px;">
           <div class="flex">
             <label style="margin:0;">তারিখ: <input id="boardDate" type="date" onchange="renderBoard()" style="width:auto;display:inline-block;margin-left:4px;" /></label>
@@ -473,7 +479,7 @@
       <section id="v-stockcheck" hidden>
         <div class="card">
           <div class="between" style="margin-bottom:8px;">
-            <h3 style="margin:0;">স্টক চেক, +1/-1 ও ডিলিট</h3>
+            <h3 style="margin:0;">স্টক চেক, +1/-1 ও ডিলিট (আলাদা ডিলিট পিন)</h3>
             <div class="flex">
               <input id="stockQ" placeholder="খুঁজুন..." oninput="renderStock()" style="width:160px;margin:0;" />
               <select id="stockBoxFilter" onchange="renderStock()" style="width:auto;margin:0;"></select>
@@ -614,10 +620,12 @@
       <section id="v-settings" hidden>
         <div class="card">
           <div class="between">
-            <h3 style="margin:0;">⚙️ সফটওয়্যার সেটিংস</h3>
+            <h3 style="margin:0;">⚙️ সফটওয়্যার সেটিংস ও পূর্ণ কন্ট্রোল</h3>
             <button type="button" class="ghost sm" onclick="go('pos')">বিল বুকে ফিরুন</button>
           </div>
-          <div class="grid2" style="margin-top:8px;">
+
+          <h4 style="margin:14px 0 4px;color:var(--accent);">১. দোকান ও লেআউট</h4>
+          <div class="grid2">
             <div><label>দোকানের নাম</label><input id="setShopName" oninput="saveSettingsFromUI()" /></div>
             <div><label>ঠিকানা</label><input id="setShopAddr" oninput="saveSettingsFromUI()" /></div>
             <div>
@@ -642,8 +650,43 @@
             </div>
           </div>
           <div class="toggle-row"><span>🔒 সবসময় ব্যালেন্স হাইড রাখুন (প্রাইভেসি)</span><input type="checkbox" id="setDefaultHidden" onchange="saveSettingsFromUI()" /></div>
-          <div class="toggle-row"><span>📌 নিচের ডক বার দেখান (বন্ধ রাখলে নিচে ফাঁকা থাকবে)</span><input type="checkbox" id="setShowDock" onchange="saveSettingsFromUI()" /></div>
-          <div class="toggle-row"><span>📦 টপবারে স্টক ভ্যালু দেখান</span><input type="checkbox" id="setShowTopStock" onchange="saveSettingsFromUI()" /></div>
+          <div class="toggle-row"><span>📌 নিচের ডক বার দেখান</span><input type="checkbox" id="setShowDock" onchange="saveSettingsFromUI()" /></div>
+          <div class="toggle-row"><span>📦 টপবারে স্টক সংখ্যা দেখান</span><input type="checkbox" id="setShowTopStock" onchange="saveSettingsFromUI()" /></div>
+          <div class="toggle-row"><span>🏷️ বিলে PAID / DUE স্ট্যাম্প দেখান</span><input type="checkbox" id="setShowStamp" onchange="saveSettingsFromUI()" /></div>
+          <div class="toggle-row"><span>📷 প্লেট স্ক্যানে অটো-নম্বর বসান</span><input type="checkbox" id="setAutoPlateFill" onchange="saveSettingsFromUI()" /></div>
+
+          <h4 style="margin:18px 0 4px;color:var(--danger);">২. আলাদা ডিলিট পাসওয়ার্ড / PIN (অ্যাপ লক থেকে আলাদা)</h4>
+          <div class="muted" id="delPinStatus">যাচাই হচ্ছে...</div>
+          <div class="grid3" style="margin-top:6px;">
+            <div><label>বর্তমান ডিলিট PIN (আগে সেট থাকলে)</label><input id="delPinCurrent" type="password" placeholder="বর্তমান PIN" /></div>
+            <div><label>নতুন ডিলিট PIN (কমপক্ষে ৪ অক্ষর)</label><input id="delPinNew" type="password" placeholder="নতুন PIN" /></div>
+            <div><label>নতুন PIN নিশ্চিত করুন</label><input id="delPinConfirm" type="password" placeholder="আবার লিখুন" /></div>
+          </div>
+          <div class="flex" style="margin-top:10px;">
+            <button type="button" class="ok sm" onclick="saveDeletePin()">ডিলিট PIN সেভ / বদল করুন</button>
+            <button type="button" class="danger sm" onclick="clearDeletePin()">ডিলিট PIN মুছুন (বর্তমান PIN দিয়ে)</button>
+          </div>
+
+          <h4 style="margin:18px 0 4px;color:var(--info);">৩. অ্যাপ-খোলার পাসওয়ার্ড ও ফিঙ্গারপ্রিন্ট</h4>
+          <div class="grid2">
+            <div><label>নতুন অ্যাপ পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)</label><input id="appPassNew" type="password" placeholder="নতুন পাসওয়ার্ড" /></div>
+            <div><label>আবার লিখুন</label><input id="appPassConfirm" type="password" placeholder="নিশ্চিত করুন" /></div>
+          </div>
+          <div class="flex" style="margin-top:10px;">
+            <button type="button" class="info sm" onclick="changeAppPass()">অ্যাপ পাসওয়ার্ড বদলান</button>
+            <button type="button" class="amber sm" onclick="resetFingerprintFromSettings()">🫆 ফিঙ্গারপ্রিন্ট রিসেট</button>
+          </div>
+
+          <h4 style="margin:18px 0 4px;color:var(--accent);">৪. বিল সিরিয়াল ও সিঙ্ক</h4>
+          <div class="grid2">
+            <div><label>বিল প্রিফিক্স</label><input id="setBillPrefix" value="ROCKY-" oninput="saveSettingsFromUI()" /></div>
+            <div><label>Firebase Shop ID</label><input id="setShopId" oninput="saveShopIdFromUI()" /></div>
+          </div>
+          <div class="flex" style="margin-top:10px;">
+            <button type="button" class="ok sm" onclick="pullAndSyncFirestore(true)">☁️ এখনই সিঙ্ক</button>
+            <button type="button" class="ghost sm" onclick="dlBackup()">⬇️ JSON ব্যাকআপ</button>
+            <label class="info sm" style="margin:0;cursor:pointer;">⬆️ রিস্টোর <input type="file" accept=".json" hidden onchange="restoreFile(event)" /></label>
+          </div>
         </div>
       </section>
     </div>
@@ -707,18 +750,35 @@
     </div>
   </div>
 
+  <div class="modal" id="delPinModal" hidden>
+    <div class="modal-card" style="max-width:420px;">
+      <div class="between">
+        <h3 style="margin:0;color:var(--danger);">🔐 ডিলিট পাসওয়ার্ড দিন</h3>
+        <button type="button" class="ghost sm" onclick="cancelDeletePinModal()">বন্ধ</button>
+      </div>
+      <p class="muted" id="delPinModalDesc" style="margin-top:8px;">অ্যাপ-খোলার পাসওয়ার্ড দিয়ে ডিলিট হবে না—আলাদা ডিলিট PIN দিন।</p>
+      <label>ডিলিট PIN</label>
+      <input id="delPinModalInput" type="password" placeholder="PIN লিখুন" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmDeletePinModal();}" />
+      <p id="delPinModalErr" class="rose-txt" style="margin:6px 0 0;font-size:.88rem;"></p>
+      <div class="flex" style="margin-top:12px;">
+        <button type="button" class="danger" onclick="confirmDeletePinModal()">নিশ্চিত ও ডিলিট করুন</button>
+      </div>
+    </div>
+  </div>
+
   <div id="printStage"></div>
   <div class="toast" id="toast" hidden></div>
 
   <script>
     const PASS_KEY = 'rsg_v5_pass';
+    const DEL_PIN_KEY = 'rsg_v5_delete_pin';
     const BIO_CRED_KEY = 'rsg_v4_bio_cred';
     const DATA_KEY = 'rsg_pos_main_db';
     const SYNC_TS_KEY = 'rsg_v5_updated_at';
     const AUTH_DB_NAME = 'rsg_auth_idb';
     const AUTH_STORE = 'auth';
     const LEGACY_KEYS = ['rsg_fresh_grp_v4_store', 'rsg_v4_data_v48', 'rsg_v4_data_v4'];
-    const SHOP_ID = 'rocky-sticker-ghar-v4';
+    const DEFAULT_SHOP_ID = 'rocky-sticker-ghar-v4';
     const FIREBASE_PROJECT = 'rocky-sticker-ghar';
 
     const BOXES = [
@@ -752,7 +812,11 @@
       autoLockMin: 5,
       defaultHidden: true,
       showDock: false,
-      showTopStock: true
+      showTopStock: true,
+      showStamp: true,
+      autoPlateFill: true,
+      billPrefix: 'ROCKY-',
+      shopId: DEFAULT_SHOP_ID
     });
 
     const seed = {
@@ -802,7 +866,7 @@
       return merged;
     }
 
-    let db = loadDB(), cart = [], activeMemoNo = null, privacyHidden = !!db.settings.defaultHidden, __addingMissing = false, __gateOpened = false, lastActive = Date.now(), sPhotoData = '', billPlatePhoto = '', camStream = null, camTimer = null;
+    let db = loadDB(), cart = [], activeMemoNo = null, privacyHidden = !!db.settings.defaultHidden, __addingMissing = false, __gateOpened = false, lastActive = Date.now(), sPhotoData = '', billPlatePhoto = '', camStream = null, camTimer = null, pendingDeleteResolver = null;
 
     function toggleDrawer(force) { const open = typeof force === 'boolean' ? force : document.getElementById('mainDrawer').hidden; document.getElementById('mainDrawer').hidden = !open; document.getElementById('drawerBackdrop').hidden = !open; }
     function toggleStockSubmenu() { const sub = document.getElementById('drawerStockSub'); sub.hidden = !sub.hidden; }
@@ -851,10 +915,12 @@
       if (!skipPush) pushFirestoreSync(false, ts);
     }
 
+    function activeShopId() { return (db.settings?.shopId || DEFAULT_SHOP_ID).trim() || DEFAULT_SHOP_ID; }
+
     async function pushFirestoreSync(showToast = false, ts = getLocalUpdatedAt()) {
       if (!navigator.onLine) { if (showToast) toast('অফলাইন—লোকাল ডেটা সেভ আছে'); return; }
       try {
-        const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/shops/${encodeURIComponent(SHOP_ID)}`;
+        const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/shops/${encodeURIComponent(activeShopId())}`;
         const body = { fields: { payload: { stringValue: JSON.stringify(db) }, updatedAtMs: { integerValue: String(ts || Date.now()) }, updatedAt: { stringValue: new Date(ts || Date.now()).toISOString() } } };
         const res = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -864,7 +930,7 @@
 
     async function pullAndSyncFirestore(showToast = false) {
       if (!navigator.onLine) { if (showToast) toast('অফলাইন—লোকাল ডেটা দেখাচ্ছে'); return; }
-      const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/shops/${encodeURIComponent(SHOP_ID)}`;
+      const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/shops/${encodeURIComponent(activeShopId())}`;
       try {
         const res = await fetch(url, { cache: 'no-store' });
         if (res.status === 404) { if (hasMeaningfulData(db)) await pushFirestoreSync(showToast, getLocalUpdatedAt() || Date.now()); return; }
@@ -937,6 +1003,7 @@
       catch (e) { err.textContent = 'ফিঙ্গারপ্রিন্ট মেলেনি—চাইলে “রিসেট” করে আবার সেট করুন বা পাসওয়ার্ড দিন।'; }
     }
     async function resetFingerprint() { try { localStorage.removeItem(BIO_CRED_KEY); } catch (e) {} try { await authIdbPut(BIO_CRED_KEY, null); } catch (e) {} document.getElementById('gErr').textContent = ''; await refreshBioUI(); toast('ফিঙ্গারপ্রিন্ট রিসেট হয়েছে'); }
+    async function resetFingerprintFromSettings() { await resetFingerprint(); toast('সেটিংস থেকে ফিঙ্গারপ্রিন্ট রিসেট হয়েছে'); }
 
     async function forceEnterGate() { if (__gateOpened) return; __gateOpened = true; hideNativeSplashIfAny(); document.getElementById('splash').style.display = 'none'; document.getElementById('gate').hidden = false; const savedPass = await loadAuthSecret(PASS_KEY); const has = !!savedPass; document.getElementById('gConfirmWrap').hidden = has; document.getElementById('gateHint').textContent = has ? 'ফিঙ্গারপ্রিন্ট বা পাসওয়ার্ড দিন' : 'প্রথমবার পাসওয়ার্ড সেট করুন'; await refreshBioUI(); }
     function openAppAfterAuth() { document.getElementById('gErr').textContent = ''; document.getElementById('gate').hidden = true; document.getElementById('app').hidden = false; privacyHidden = !!db.settings.defaultHidden; const t = todayISO(); document.getElementById('boardDate').value = t; document.getElementById('boardMonth').value = t.slice(0, 7); document.getElementById('billDateFilter').value = t; document.getElementById('billMonthFilter').value = t.slice(0, 7); lastActive = Date.now(); clearInterval(window._autoLockTimer); window._autoLockTimer = setInterval(() => { const mins = Number(db.settings.autoLockMin || 0); if (mins > 0 && !document.getElementById('app').hidden && (Date.now() - lastActive > mins * 60000)) lockApp(); }, 15000); applySettingsUI(); fillSelects(); go(db.settings.defaultView || 'pos'); pullAndSyncFirestore(false); }
@@ -946,11 +1013,82 @@
     async function submitGate() { const p1 = document.getElementById('gPass').value.trim(), p2 = document.getElementById('gConfirm').value.trim(), err = document.getElementById('gErr'); const saved = await loadAuthSecret(PASS_KEY); if (!saved) { if (p1.length < 4) return err.textContent = 'কমপক্ষে ৪ অক্ষর দিন।'; if (p1 !== p2) return err.textContent = 'পাসওয়ার্ড মেলেনি।'; await saveAuthSecret(PASS_KEY, await sha(p1)); } else if (await sha(p1) !== saved) return err.textContent = 'ভুল পাসওয়ার্ড!'; openAppAfterAuth(); }
     async function lockApp() { toggleDrawer(false); closeCameraScanner(); document.getElementById('app').hidden = true; document.getElementById('gate').hidden = false; document.getElementById('gPass').value = ''; await refreshBioUI(); }
 
+    async function refreshDeletePinUI() {
+      const saved = await loadAuthSecret(DEL_PIN_KEY);
+      const el = document.getElementById('delPinStatus');
+      if (!el) return;
+      if (saved) { el.textContent = '✅ আলাদা ডিলিট PIN সেট করা আছে (অ্যাপ লক পাসওয়ার্ড দিয়ে ডিলিট হবে না)।'; el.className = 'ok'; }
+      else { el.textContent = '⚠️ ডিলিট PIN সেট করা নেই—নিরাপত্তার জন্য এখনই একটি আলাদা PIN সেট করুন।'; el.className = 'rose-txt'; }
+    }
+
+    async function saveDeletePin() {
+      const cur = (document.getElementById('delPinCurrent').value || '').trim();
+      const nw = (document.getElementById('delPinNew').value || '').trim();
+      const cf = (document.getElementById('delPinConfirm').value || '').trim();
+      const saved = await loadAuthSecret(DEL_PIN_KEY);
+      if (saved && (await sha(cur)) !== saved) return toast('বর্তমান ডিলিট PIN ভুল');
+      if (nw.length < 4) return toast('নতুন ডিলিট PIN কমপক্ষে ৪ অক্ষর হতে হবে');
+      if (nw !== cf) return toast('নতুন PIN মেলেনি');
+      await saveAuthSecret(DEL_PIN_KEY, await sha(nw));
+      ['delPinCurrent', 'delPinNew', 'delPinConfirm'].forEach(id => { document.getElementById(id).value = ''; });
+      await refreshDeletePinUI();
+      toast('আলাদা ডিলিট PIN সেভ হয়েছে');
+    }
+
+    async function clearDeletePin() {
+      const cur = (document.getElementById('delPinCurrent').value || '').trim();
+      const saved = await loadAuthSecret(DEL_PIN_KEY);
+      if (!saved) return toast('কোনো ডিলিট PIN সেট নেই');
+      if ((await sha(cur)) !== saved) return toast('আগে বর্তমান ডিলিট PIN দিন');
+      try { localStorage.removeItem(DEL_PIN_KEY); } catch (e) {}
+      try { await authIdbPut(DEL_PIN_KEY, null); } catch (e) {}
+      document.getElementById('delPinCurrent').value = '';
+      await refreshDeletePinUI();
+      toast('ডিলিট PIN মুছে ফেলা হয়েছে');
+    }
+
+    async function changeAppPass() {
+      const p1 = (document.getElementById('appPassNew').value || '').trim();
+      const p2 = (document.getElementById('appPassConfirm').value || '').trim();
+      if (p1.length < 4) return toast('কমপক্ষে ৪ অক্ষর দিন');
+      if (p1 !== p2) return toast('পাসওয়ার্ড মেলেনি');
+      await saveAuthSecret(PASS_KEY, await sha(p1));
+      document.getElementById('appPassNew').value = ''; document.getElementById('appPassConfirm').value = '';
+      toast('অ্যাপ-খোলার পাসওয়ার্ড বদলেছে');
+    }
+
+    function requestDeleteWithPin(label) {
+      return new Promise(async resolve => {
+        const saved = await loadAuthSecret(DEL_PIN_KEY);
+        if (!saved) { toast('আগে সেটিংস থেকে আলাদা ডিলিট PIN সেট করুন'); resolve(false); return; }
+        pendingDeleteResolver = resolve;
+        document.getElementById('delPinModalDesc').textContent = `"${label}" মুছতে আলাদা ডিলিট PIN দিন (অ্যাপ লক পাসওয়ার্ড কাজ করবে না)।`;
+        document.getElementById('delPinModalInput').value = '';
+        document.getElementById('delPinModalErr').textContent = '';
+        openModal('delPinModal');
+        setTimeout(() => document.getElementById('delPinModalInput').focus(), 60);
+      });
+    }
+
+    function cancelDeletePinModal() {
+      closeModal('delPinModal');
+      if (pendingDeleteResolver) { const r = pendingDeleteResolver; pendingDeleteResolver = null; r(false); }
+    }
+
+    async function confirmDeletePinModal() {
+      const inp = (document.getElementById('delPinModalInput').value || '').trim();
+      const saved = await loadAuthSecret(DEL_PIN_KEY);
+      if (!saved || (await sha(inp)) !== saved) { document.getElementById('delPinModalErr').textContent = 'ভুল ডিলিট PIN!'; return; }
+      closeModal('delPinModal');
+      if (pendingDeleteResolver) { const r = pendingDeleteResolver; pendingDeleteResolver = null; r(true); }
+    }
+
     function togglePrivacy() { privacyHidden = !privacyHidden; renderAll(); }
     function applySettingsUI() {
       const s = db.settings;
       document.querySelectorAll('[data-shop-name]').forEach(el => { el.textContent = s.shopName || 'Rocky Sticker Ghar'; });
       document.querySelectorAll('[data-shop-addr]').forEach(el => { el.textContent = s.shopAddr || ''; });
+      document.getElementById('syncBadge').textContent = `v5.9 • ${activeShopId()}`;
       document.body.classList.toggle('has-dock', !!s.showDock);
       document.getElementById('topStockPill').hidden = !s.showTopStock;
       document.getElementById('setShopName').value = s.shopName;
@@ -960,6 +1098,11 @@
       document.getElementById('setDefaultHidden').checked = !!s.defaultHidden;
       document.getElementById('setShowDock').checked = !!s.showDock;
       document.getElementById('setShowTopStock').checked = !!s.showTopStock;
+      document.getElementById('setShowStamp').checked = s.showStamp !== false;
+      document.getElementById('setAutoPlateFill').checked = s.autoPlateFill !== false;
+      document.getElementById('setBillPrefix').value = s.billPrefix || 'ROCKY-';
+      document.getElementById('setShopId').value = activeShopId();
+      refreshDeletePinUI();
     }
     function saveSettingsFromUI() {
       db.settings.shopName = (document.getElementById('setShopName').value || '').trim() || 'Rocky Sticker Ghar';
@@ -969,8 +1112,12 @@
       db.settings.defaultHidden = !!document.getElementById('setDefaultHidden').checked;
       db.settings.showDock = !!document.getElementById('setShowDock').checked;
       db.settings.showTopStock = !!document.getElementById('setShowTopStock').checked;
+      db.settings.showStamp = !!document.getElementById('setShowStamp').checked;
+      db.settings.autoPlateFill = !!document.getElementById('setAutoPlateFill').checked;
+      db.settings.billPrefix = (document.getElementById('setBillPrefix').value || 'ROCKY-').trim() || 'ROCKY-';
       saveDB(); applySettingsUI(); renderAll();
     }
+    function saveShopIdFromUI() { db.settings.shopId = (document.getElementById('setShopId').value || DEFAULT_SHOP_ID).trim() || DEFAULT_SHOP_ID; saveDB(); applySettingsUI(); }
 
     function fillSelects() {
       const boxOpts = BOXES.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
@@ -1006,7 +1153,7 @@
       const reader = new FileReader();
       reader.onload = () => compressDataUrl(reader.result, 320, 0.72, async smallData => {
         billPlatePhoto = smallData; prev.src = smallData; prev.hidden = false; renderLiveBillPreview();
-        if (window.Tesseract && navigator.onLine) {
+        if (db.settings.autoPlateFill !== false && window.Tesseract && navigator.onLine) {
           status.textContent = 'নম্বর প্লেট স্ক্যান হচ্ছে...';
           try {
             const res = await window.Tesseract.recognize(smallData, 'eng');
@@ -1024,8 +1171,9 @@
     function saveStock(e) {
       e.preventDefault();
       const cat = document.getElementById('sCat').value || 'helmet';
+      const prefix = db.settings.billPrefix || 'ROCKY-';
       const rawCode = (document.getElementById('sCode').value || '').trim().toUpperCase();
-      db.items.unshift({ id: String(Date.now()), cat, code: rawCode || ('RSG-' + (4001 + db.items.length)), box: document.getElementById('sBox').value, name: document.getElementById('sName').value.trim(), price: Number(document.getElementById('sPrice').value), cost: Number(document.getElementById('sCost').value || 0), qty: Number(document.getElementById('sQty').value), photo: sPhotoData || '' });
+      db.items.unshift({ id: String(Date.now()), cat, code: rawCode || (prefix + (4001 + db.items.length)), box: document.getElementById('sBox').value, name: document.getElementById('sName').value.trim(), price: Number(document.getElementById('sPrice').value), cost: Number(document.getElementById('sCost').value || 0), qty: Number(document.getElementById('sQty').value), photo: sPhotoData || '' });
       sPhotoData = ''; document.getElementById('sPhotoPreview').src = './logo.png'; document.getElementById('sPhotoStatus').textContent = 'ঐচ্ছিক — ছবি দিলে চিনতে সহজ হবে';
       e.target.reset(); openStockCategory(cat); fillSelects(); saveDB(); renderAll(); toast('স্টক সেভ হয়েছে');
     }
@@ -1061,18 +1209,20 @@
     function clearCartSafe() { cart = []; renderCart(); renderPOS(); }
 
     function nextBillSerial() {
+      const prefix = db.settings.billPrefix || 'ROCKY-';
       const maxExisting = (db.bills || []).reduce((max, b) => {
         const num = Number(b.serialNo || String(b.memoNo || '').replace(/\D+/g, '') || 0);
         return Number.isFinite(num) && num < 900000 ? Math.max(max, num) : max;
       }, 0);
       const next = maxExisting + 1;
-      return { serialNo: next, memoNo: 'ROCKY-' + String(next).padStart(4, '0') };
+      return { serialNo: next, memoNo: prefix + String(next).padStart(4, '0') };
     }
 
     function reindexBillsSerial() {
       if (!confirm('সব বিলের নম্বর পুরোনো থেকে নতুন পর্যন্ত 1, 2, 3... সিরিয়ালে সাজাবেন?')) return;
+      const prefix = db.settings.billPrefix || 'ROCKY-';
       const asc = [...db.bills].reverse();
-      asc.forEach((b, idx) => { const n = idx + 1; b.serialNo = n; b.memoNo = 'ROCKY-' + String(n).padStart(4, '0'); });
+      asc.forEach((b, idx) => { const n = idx + 1; b.serialNo = n; b.memoNo = prefix + String(n).padStart(4, '0'); });
       db.bills = asc.reverse();
       saveDB(); renderAll(); toast('বিল নম্বর সিরিয়ালে সাজানো হয়েছে');
     }
@@ -1142,6 +1292,7 @@
       const total = Number(b.total || 0), paid = Number(b.paid || 0), bal = Math.max(0, total - paid);
       const stampText = bal <= 0 ? 'PAID' : (paid > 0 ? 'PARTIAL DUE' : 'DUE');
       const stampCls = bal <= 0 ? 'rsk-stamp paid' : 'rsk-stamp';
+      const stampHTML = db.settings.showStamp !== false ? `<div class="${stampCls}">${stampText}</div>` : '';
       const plateImg = b.platePhoto ? `<img class="rsk-plate-img" src="${b.platePhoto}" alt="Plate" />` : '';
       const trs = (b.rows || []).map((r, i) => {
         const ctrl = editable ? `<div style="margin-top:4px;display:flex;gap:4px;"><button type="button" onclick="adjustBillRow(${i},-1)" style="width:auto;padding:2px 7px;font-size:11px;">-1</button><button type="button" onclick="editBillRow(${i})" style="width:auto;padding:2px 7px;font-size:11px;">এডিট</button><button type="button" onclick="removeBillRow(${i})" style="width:auto;padding:2px 7px;font-size:11px;background:#fee2e2;color:#991b1b;">×</button></div>` : '';
@@ -1150,7 +1301,7 @@
       const footRows = bal <= 0
         ? `<tr><td>NET TOTAL</td><td style="text-align:right;">${fmt(total)}</td></tr><tr><td>LESS / PAID</td><td style="text-align:right;">- ${fmt(paid)}</td></tr><tr><td>STATUS</td><td style="text-align:right;color:#15803d;">PAID (${fmt(total)})</td></tr>`
         : `<tr><td>NET TOTAL</td><td style="text-align:right;">${fmt(total)}</td></tr><tr><td>LESS / PAID</td><td style="text-align:right;">- ${fmt(paid)}</td></tr><tr><td>DUE (NET - PAID)</td><td style="text-align:right;color:#b91c1c;">${fmt(bal)}</td></tr>`;
-      return `<div class="rsk-inv"><div class="${stampCls}">${stampText}</div><div class="rsk-inv-top"><span>NON-GST CASH MEMO${b.edited ? ' • EDITED' : ''}</span><span>${b.payMode === 'ONLINE_UPI' ? 'UPI' : 'CASH'}</span></div><div class="rsk-inv-hdr"><img src="./logo.png" alt="Logo" /><div><div style="font-size:17px;font-weight:900;color:#9f1239;">${db.settings.shopName || 'Rocky Sticker Ghar'}</div><div style="font-size:12px;color:#334155;">${db.settings.shopAddr || ''}</div></div></div><div class="rsk-inv-meta"><div><strong>BILL TO</strong>${plateImg}<br/>${b.cust}</div><div><strong>Memo No.</strong><br/>${b.memoNo}</div><div><strong>Date</strong><br/>${b.date} ${b.time || ''}</div></div><table class="rsk-inv-tbl"><thead><tr><th>#</th><th>ITEMS</th><th>CODE</th><th>QTY</th><th>RATE</th><th>AMT</th></tr></thead><tbody>${trs}</tbody></table><table class="rsk-inv-foot">${footRows}</table></div>`;
+      return `<div class="rsk-inv">${stampHTML}<div class="rsk-inv-top"><span>NON-GST CASH MEMO${b.edited ? ' • EDITED' : ''}</span><span>${b.payMode === 'ONLINE_UPI' ? 'UPI' : 'CASH'}</span></div><div class="rsk-inv-hdr"><img src="./logo.png" alt="Logo" /><div><div style="font-size:17px;font-weight:900;color:#9f1239;">${db.settings.shopName || 'Rocky Sticker Ghar'}</div><div style="font-size:12px;color:#334155;">${db.settings.shopAddr || ''}</div></div></div><div class="rsk-inv-meta"><div><strong>BILL TO</strong>${plateImg}<br/>${b.cust}</div><div><strong>Memo No.</strong><br/>${b.memoNo}</div><div><strong>Date</strong><br/>${b.date} ${b.time || ''}</div></div><table class="rsk-inv-tbl"><thead><tr><th>#</th><th>ITEMS</th><th>CODE</th><th>QTY</th><th>RATE</th><th>AMT</th></tr></thead><tbody>${trs}</tbody></table><table class="rsk-inv-foot">${footRows}</table></div>`;
     }
 
     function recalcAndReverseBill(b, fn) { applyBillSettlement(b, -1); fn(b); b.itemsTotal = (b.rows || []).reduce((s, r) => s + Number(r.qty || 0) * Number(r.price || 0), 0); b.total = Math.max(0, b.itemsTotal + Number(b.labor || 0) - Number(b.disc || 0)); if (Number(b.paid || 0) > b.total) b.paid = b.total; b.edited = true; applyBillSettlement(b, +1); saveDB(); renderAll(); fillMissingSelect(); document.getElementById('memoBody').innerHTML = buildInvoiceHTML(b, true); }
@@ -1158,7 +1309,7 @@
     function saveAndCloseMemo() { saveDB(); renderAll(); closeModal('memoModal'); toast('বিল এডিট সেভ হয়েছে'); }
     function adjustBillRow(idx, d) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || !b.rows[idx]) return; recalcAndReverseBill(b, bill => { const r = bill.rows[idx]; const next = r.qty + d; const it = !r.isCustom ? db.items.find(i => i.id === r.id) : null; if (next <= 0) { if (it) it.qty += r.qty; bill.rows.splice(idx, 1); } else { if (it) it.qty = Math.max(0, it.qty - d); r.qty = next; r.amt = r.qty * r.price; } }); }
     function editBillRow(idx) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || !b.rows[idx]) return; const r = b.rows[idx]; const qRaw = prompt(`${r.name} — নতুন পিস:`, String(r.qty)); if (qRaw === null) return; const pRaw = prompt(`${r.name} — নতুন দর:`, String(r.price)); if (pRaw === null) return; const nq = Math.max(0, Number(qRaw)), np = Math.max(0, Number(pRaw)); recalcAndReverseBill(b, bill => { const it = !r.isCustom ? db.items.find(i => i.id === r.id) : null; const diff = nq - r.qty; if (nq === 0) { if (it) it.qty += r.qty; bill.rows.splice(idx, 1); } else { if (it) it.qty = Math.max(0, it.qty - diff); r.qty = nq; r.price = np; r.amt = nq * np; } }); }
-    function removeBillRow(idx) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || !b.rows[idx]) return; recalcAndReverseBill(b, bill => { const [rem] = bill.rows.splice(idx, 1); const it = !rem.isCustom ? db.items.find(i => i.id === rem.id) : null; if (it) it.qty += rem.qty; }); }
+    async function removeBillRow(idx) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || !b.rows[idx]) return; const ok = await requestDeleteWithPin(b.rows[idx].name); if (!ok) return; recalcAndReverseBill(b, bill => { const [rem] = bill.rows.splice(idx, 1); const it = !rem.isCustom ? db.items.find(i => i.id === rem.id) : null; if (it) it.qty += rem.qty; }); }
     function fillMissingSelect() { const sel = document.getElementById('addMissItem'); sel.innerHTML = db.items.map(i => `<option value="${i.id}" data-price="${i.price}">${i.name} (স্টক: ${i.qty})</option>`).join(''); syncMissingPrice(); }
     function syncMissingPrice() { const opt = document.getElementById('addMissItem')?.selectedOptions?.[0]; if (opt) document.getElementById('addMissPrice').value = opt.dataset.price || 0; }
     function addMissingItemToBill() { if (__addingMissing) return; __addingMissing = true; const btn = document.getElementById('btnAddMissing'); btn.disabled = true; try { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; const it = db.items.find(i => i.id === document.getElementById('addMissItem').value); if (!it) return; const qty = Math.max(1, Number(document.getElementById('addMissQty').value || 1)); const price = Math.max(0.01, Number(document.getElementById('addMissPrice').value || 0)); if (it.qty < qty) return toast('স্টক কম আছে'); recalcAndReverseBill(b, bill => { it.qty -= qty; bill.rows.push({ id: it.id, name: it.name, code: it.code || '-', box: it.box || 'd1', qty, price, cost: Number(it.cost || 0), amt: qty * price, addedLate: true }); }); } finally { setTimeout(() => { __addingMissing = false; btn.disabled = false; }, 350); } }
@@ -1189,8 +1340,8 @@
       saveDB(); renderAll(); toast('মেশিন লগ সেভ হয়েছে');
     }
 
-    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v58-${todayISO()}.json`; a.click(); }
-    function restoreFile(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { db = normalizeDB(JSON.parse(r.result)); saveDB(); applySettingsUI(); fillSelects(); renderAll(); toast('রিস্টোর হয়েছে'); } catch (err) { toast('ফাইল সঠিক নয়'); } }; r.readAsText(f); }
+    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v59-${todayISO()}.json`; a.click(); }
+    async function restoreFile(e) { const f = e.target.files?.[0]; if (!f) return; const ok = await requestDeleteWithPin('রিস্টোর (বর্তমান ডেটা বদলাবে)'); if (!ok) { e.target.value = ''; return; } const r = new FileReader(); r.onload = () => { try { db = normalizeDB(JSON.parse(r.result)); saveDB(); applySettingsUI(); fillSelects(); renderAll(); toast('রিস্টোর হয়েছে'); } catch (err) { toast('ফাইল সঠিক নয়'); } }; r.readAsText(f); }
 
     function renderPOS() {
       const q = (document.getElementById('posQ')?.value || '').toLowerCase().trim();
@@ -1211,7 +1362,7 @@
       document.getElementById('stockList').innerHTML = list.map(i => `<div class="row-item"><div class="flex">${i.photo ? `<img class="thumb-mini" src="${i.photo}" alt="" />` : ''}<div><strong>${i.name}</strong> <span class="badge badge-info">${boxName(i.box)}</span><div class="muted">${i.code || '-'} • বিক্রি ${fmt(i.price)} • কেনা ${fmt(i.cost)} • স্টক ${i.qty}</div></div></div><div class="flex"><button type="button" class="ghost sm" onclick="adjStock('${i.id}',1)">+1</button><button type="button" class="ghost sm" onclick="adjStock('${i.id}',-1)">-1</button><button type="button" class="danger sm" onclick="delStock('${i.id}')">×</button></div></div>`).join('') || '<p class="muted">স্টক নেই</p>';
     }
     function adjStock(id, d) { const it = db.items.find(x => x.id === id); if (!it) return; it.qty = Math.max(0, Number(it.qty || 0) + d); saveDB(); renderAll(); }
-    function delStock(id) { if (!confirm('এই স্টক মুছে ফেলবেন?')) return; db.items = db.items.filter(x => x.id !== id); saveDB(); renderAll(); }
+    async function delStock(id) { const it = db.items.find(x => x.id === id); if (!it) return; const ok = await requestDeleteWithPin(it.name); if (!ok) return; db.items = db.items.filter(x => x.id !== id); saveDB(); renderAll(); toast('স্টক ডিলিট হয়েছে'); }
 
     function clearBillFilters() { document.getElementById('billDateFilter').value = ''; document.getElementById('billMonthFilter').value = ''; renderBills(); }
     function renderBills() {
@@ -1255,9 +1406,11 @@
       document.getElementById('mMonthProfit').textContent = mask(mNetProfit);
       document.getElementById('boxCards').innerHTML = BOXES.map(b => `<div class="metric"><small>${b.name}</small><strong class="ok">${mask(db.boxes[b.id])}</strong><div class="muted">অনলাইনে গেছে: ${mask(db.onlineByCounter[b.id])}</div></div>`).join('');
       document.getElementById('accCards').innerHTML = ['BANK_MAIN', 'BANK_OTHER', 'HOME_VAULT', 'WALLET_CASH'].map(id => `<div class="metric amber"><small>${accName(id)}</small><strong>${mask(db.accounts[id])}</strong></div>`).join('');
-      document.getElementById('topStockPill').textContent = `📦 ${db.items.length} আইটেম • ${privacyHidden ? '••••' : fmt(stockSell)}`;
-      const pBtnLabel = privacyHidden ? '👁️ ব্যালেন্স দেখুন' : '🙈 হাইড করুন';
-      ['btnPrivacyTop', 'btnPrivacyBoard'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = pBtnLabel; });
+      document.getElementById('topStockPill').textContent = `📦 ${db.items.length}`;
+      const pBtnTop = document.getElementById('btnPrivacyTop');
+      if (pBtnTop) { pBtnTop.textContent = privacyHidden ? '👁️' : '🙈'; pBtnTop.title = privacyHidden ? 'ব্যালেন্স দেখুন' : 'ব্যালেন্স হাইড করুন'; }
+      const pBtnBoard = document.getElementById('btnPrivacyBoard');
+      if (pBtnBoard) pBtnBoard.textContent = privacyHidden ? '👁️ ব্যালেন্স দেখুন' : '🙈 হাইড করুন';
     }
 
     function renderPersonal() {
