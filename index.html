@@ -486,7 +486,7 @@
 
         <div class="metrics">
           <div class="metric"><small>মোট নগদ (৫ কাউন্টার)</small><strong class="ok" id="mCash">••••</strong></div>
-          <div class="metric sky"><small>কমন অনলাইন (UPI)</small><strong style="color:var(--info);" id="mOnline">••••</strong><button type="button" class="ghost acc-edit-btn" onclick="editSingleAccountBalance('ONLINE_UPI')">✏️</button></div>
+          <div class="metric sky"><small>কমন অনলাইন (UPI)</small><strong style="color:var(--info);" id="mOnline">••••</strong></div>
           <div class="metric amber"><small id="lblSaleDate">নির্বাচিত দিনের বিক্রি</small><strong id="mSale">••••</strong></div>
           <div class="metric rose"><small id="lblMonthSale">মাসের মোট বিক্রি / বাকি</small><strong class="rose-txt" id="mMonth">••••</strong></div>
         </div>
@@ -511,7 +511,7 @@
 
         <div class="card">
           <div class="between" style="margin-bottom:8px;">
-            <h3 style="margin:0;">ব্যাংক, ঘরের জমা ও মানিব্যাগ (সরাসরি এডিটযোগ্য)</h3>
+            <h3 style="margin:0;">ব্যাংক, ঘরের জমা ও মানিব্যাগ</h3>
             <button type="button" class="amber sm" onclick="go('personal')">পার্সোনাল খাতা খুলুন</button>
           </div>
           <div id="accCards" class="grid4"></div>
@@ -2257,9 +2257,9 @@
       document.getElementById('mSale').textContent = mask(daySale); document.getElementById('mMonth').textContent = privacyHidden ? '••••' : `${fmt(monthSale)} / ${fmt(monthDue)}`;
       document.getElementById('mStockSell').textContent = mask(stockSell); document.getElementById('mStockCost').textContent = mask(stockCost);
       document.getElementById('mStockProfit').textContent = mask(stockSell - stockCost); document.getElementById('mMonthProfit').textContent = mask(monthSale - stockCost);
-      document.getElementById('boxCards').innerHTML = BOXES.map(b => `<div class="metric" style="margin:0;"><small>${b.name}</small><strong class="ok">${mask(db.boxes[b.id] || 0)}</strong><button type="button" class="ghost acc-edit-btn" onclick="editSingleAccountBalance('${b.id}')">✏️</button></div>`).join('');
+      document.getElementById('boxCards').innerHTML = BOXES.map(b => `<div class="metric" style="margin:0;"><small>${b.name}</small><strong class="ok">${mask(db.boxes[b.id] || 0)}</strong></div>`).join('');
       const accs = [{ id: 'BANK_MAIN', name: 'মেইন ব্যাংক' }, { id: 'BANK_OTHER', name: 'অন্য ব্যাংক' }, { id: 'HOME_VAULT', name: 'ঘরের জমা (সেফ)' }, { id: 'WALLET_CASH', name: 'মানিব্যাগ (পকেট)' }];
-      document.getElementById('accCards').innerHTML = accs.map(a => `<div class="metric sky" style="margin:0;"><small>${a.name}</small><strong>${mask(db.accounts[a.id] || 0)}</strong><button type="button" class="ghost acc-edit-btn" onclick="editSingleAccountBalance('${a.id}')">✏️</button></div>`).join('');
+      document.getElementById('accCards').innerHTML = accs.map(a => `<div class="metric sky" style="margin:0;"><small>${a.name}</small><strong>${mask(db.accounts[a.id] || 0)}</strong></div>`).join('');
     }
 
     function renderAll() {
@@ -2272,13 +2272,9 @@
     window.addEventListener('DOMContentLoaded', () => { setTimeout(() => { if (!__gateOpened) forceEnterGate(); }, 350); });
   </script>
 
-  <!-- সংরক্ষিত OTP + Stock 50/50 Grid অ্যাড-অন -->
+  <!-- Stock 50/50 Grid অ্যাড-অন -->
   <script>
   (function () {
-    const PHONE = '8486690662';
-    const OTP_KEY = 'rsg_v5_otp_code';
-    const EXP_KEY = 'rsg_v5_otp_exp';
-
     const st = document.createElement('style');
     st.textContent = `
       #stockList.stock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -2289,52 +2285,6 @@
       .stock-card-body-50{padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0}
     `;
     document.head.appendChild(st);
-
-    async function hashStr(v) {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(v)));
-      return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
-    }
-
-    function ensureOtpUi(containerId, inputId, statusId, waId, smsId) {
-      const host = document.getElementById(containerId);
-      if (!host || document.getElementById(inputId)) return;
-      const box = document.createElement('div');
-      box.className = 'card';
-      box.style.cssText = 'margin-top:10px;padding:12px;background:var(--surface-2)';
-      box.innerHTML = `
-        <div class="between"><strong>📱 OTP ভেরিফিকেশন (${PHONE})</strong><span class="badge badge-info">৫ মিনিট</span></div>
-        <div class="flex" style="margin-top:8px">
-          <button type="button" class="amber sm" id="${waId}">WhatsApp OTP</button>
-          <button type="button" class="info sm" id="${smsId}">SMS OTP</button>
-        </div>
-        <label style="margin-top:8px">৬-সংখ্যার OTP কোড</label>
-        <input id="${inputId}" maxlength="6" inputmode="numeric" placeholder="OTP দিন" />
-        <div class="muted" id="${statusId}" style="margin-top:6px"></div>
-      `;
-      host.appendChild(box);
-
-      const send = async (channel) => {
-        const code = String(Math.floor(100000 + Math.random() * 900000));
-        localStorage.setItem(OTP_KEY, await hashStr(code));
-        localStorage.setItem(EXP_KEY, String(Date.now() + 5 * 60 * 1000));
-        const msg = encodeURIComponent(`Rocky Sticker Ghar OTP: ${code} (5 min)`);
-        window.open(channel === 'wa' ? `https://wa.me/91${PHONE}?text=${msg}` : `sms:+91${PHONE}?body=${msg}`, '_blank');
-        const el = document.getElementById(statusId);
-        if (el) el.textContent = `${channel === 'wa' ? 'WhatsApp' : 'SMS'} পাঠানো হয়েছে।`;
-      };
-      document.getElementById(waId).onclick = () => send('wa');
-      document.getElementById(smsId).onclick = () => send('sms');
-    }
-
-    async function verifyOtp(code, statusId) {
-      const saved = localStorage.getItem(OTP_KEY);
-      const exp = Number(localStorage.getItem(EXP_KEY) || 0);
-      const el = document.getElementById(statusId);
-      if (!saved || Date.now() > exp) { if (el) el.textContent = 'OTP মেয়াদোত্তীর্ণ বা পাঠানো হয়নি।'; return false; }
-      if (await hashStr(String(code || '').trim()) !== saved) { if (el) el.textContent = 'ভুল OTP!'; return false; }
-      localStorage.removeItem(OTP_KEY); localStorage.removeItem(EXP_KEY);
-      return true;
-    }
 
     function applyStock5050() {
       const root = document.getElementById('stockList');
@@ -2364,45 +2314,6 @@
     }
 
     function initAddon() {
-      const gateBox = document.querySelector('#gate .gate-box');
-      if (gateBox) ensureOtpUi('gateOtpHost', 'gateOtpInput', 'gateOtpStatus', 'btnGateWaOtp', 'btnGateSmsOtp');
-      if (gateBox && !document.getElementById('gateOtpHost')) {
-        const d = document.createElement('div'); d.id = 'gateOtpHost';
-        const err = document.getElementById('gErr');
-        gateBox.insertBefore(d, err || null);
-        ensureOtpUi('gateOtpHost', 'gateOtpInput', 'gateOtpStatus', 'btnGateWaOtp', 'btnGateSmsOtp');
-      }
-      const sec = document.getElementById('v-settings');
-      if (sec && !document.getElementById('setOtpHost')) {
-        const d = document.createElement('div'); d.id = 'setOtpHost';
-        sec.querySelector('.card')?.appendChild(d);
-        ensureOtpUi('setOtpHost', 'setOtpInput', 'setOtpStatus', 'btnSetWaOtp', 'btnSetSmsOtp');
-      }
-
-      if (typeof window.submitGate === 'function') {
-        const origGate = window.submitGate;
-        window.submitGate = async function () {
-          const code = document.getElementById('gateOtpInput')?.value.trim();
-          if (code) {
-            const ok = await verifyOtp(code, 'gateOtpStatus');
-            if (!ok) return;
-            if (typeof window.openAppAfterAuth === 'function') return window.openAppAfterAuth();
-          }
-          return origGate.apply(this, arguments);
-        };
-      }
-
-      if (typeof window.changeAppPass === 'function') {
-        const origPass = window.changeAppPass;
-        window.changeAppPass = async function () {
-          const code = document.getElementById('setOtpInput')?.value.trim();
-          if (!code) return (window.toast ? window.toast('আগে OTP দিন') : alert('আগে OTP দিন'));
-          const ok = await verifyOtp(code, 'setOtpStatus');
-          if (!ok) return;
-          return origPass.apply(this, arguments);
-        };
-      }
-
       if (typeof window.renderStock === 'function') {
         const origStock = window.renderStock;
         window.renderStock = function () {
