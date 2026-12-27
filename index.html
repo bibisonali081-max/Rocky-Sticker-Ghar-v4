@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest-v4.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
-  <title>Rocky Sticker Ghar v5.10 • Final Daylight Edition</title>
+  <title>Rocky Sticker Ghar v5.11 • Final Daylight Edition</title>
   <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
@@ -364,7 +364,7 @@
         <img src="./logo.png" alt="RSG" style="width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid var(--accent);flex:0 0 auto;" />
         <div class="topbar-title">
           <strong data-shop-name>Rocky Sticker Ghar</strong>
-          <div class="muted" id="syncBadge" style="font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">v5.10 • rocky-sticker-ghar-v4</div>
+          <div class="muted" id="syncBadge" style="font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">v5.11 • rocky-sticker-ghar-v4</div>
         </div>
         <span class="stock-pill" id="topStockPill">📦 0</span>
       </div>
@@ -1196,7 +1196,6 @@
     </div>
   </div>
 
-  
   <div class="modal" id="editStockModal" hidden>
     <div class="modal-card">
       <div class="between">
@@ -1255,12 +1254,13 @@
   <div class="toast" id="toast" hidden></div>
 
   <script>
-    const APP_VERSION = 'v5.10';
+    const APP_VERSION = 'v5.11';
     const PASS_KEY = 'rsg_v5_pass';
     const DEL_PIN_KEY = 'rsg_v5_delete_pin';
     const BIO_CRED_KEY = 'rsg_v4_bio_cred';
     const DATA_KEY = 'rsg_pos_main_db';
     const SYNC_TS_KEY = 'rsg_v5_updated_at';
+    const SYNC_QUEUE_KEY = 'rsg_v5_sync_queue';
     const AUTH_DB_NAME = 'rsg_auth_idb';
     const AUTH_STORE = 'auth';
     const LEGACY_KEYS = ['rsg_fresh_grp_v4_store', 'rsg_v4_data_v48', 'rsg_v4_data_v4'];
@@ -1580,18 +1580,22 @@
       const raw = JSON.stringify(db);
       try { localStorage.setItem(DATA_KEY, raw); } catch (e) {}
       try { if (window.indexedDB) { const req = indexedDB.open('rsg_v5_idb', 1); req.onupgradeneeded = () => req.result.createObjectStore('kv'); req.onsuccess = () => req.result.transaction('kv', 'readwrite').objectStore('kv').put(raw, DATA_KEY); } } catch (e) {}
-      if (!skipPush) pushFirestoreSync(false, ts);
+      if (!skipPush) {
+        try { localStorage.setItem(SYNC_QUEUE_KEY, String(ts)); } catch (e) {}
+        pushFirestoreSync(false, ts);
+      }
     }
 
     function activeShopId() { return (db.settings?.shopId || DEFAULT_SHOP_ID).trim() || DEFAULT_SHOP_ID; }
 
     async function pushFirestoreSync(showToast = false, ts = getLocalUpdatedAt()) {
-      if (!navigator.onLine) { if (showToast) toast('অফলাইন—লোকাল ডেটা সেভ আছে'); return; }
+      if (!navigator.onLine) { if (showToast) toast('অফলাইন—কিউতে সেভ আছে, নেট এলে সিঙ্ক হবে'); return; }
       try {
         const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/shops/${encodeURIComponent(activeShopId())}`;
         const body = { fields: { payload: { stringValue: JSON.stringify(db) }, appVersion: { stringValue: APP_VERSION }, updatedAtMs: { integerValue: String(ts || Date.now()) }, updatedAt: { stringValue: new Date(ts || Date.now()).toISOString() } } };
         const res = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         if (!res.ok) throw new Error('HTTP ' + res.status);
+        try { localStorage.removeItem(SYNC_QUEUE_KEY); } catch (e) {}
         if (showToast) toast('Firebase-এ সিঙ্ক হয়েছে');
       } catch (e) { if (showToast) toast('Firebase সিঙ্ক করা যায়নি'); }
     }
@@ -1632,6 +1636,7 @@
         let todayCnt = 0, pendingCnt = 0, confirmedCnt = 0, totalVal = 0;
         const rows = docs.map(doc => {
           const f = doc.fields || {};
+          const docPath = doc.name ? doc.name.split('/documents/')[1] : '';
           const cust = f.customerName?.stringValue || f.name?.stringValue || 'কাস্টমার';
           const phone = f.phone?.stringValue || '-';
           const status = String(f.status?.stringValue || 'pending').toLowerCase();
@@ -1640,7 +1645,11 @@
           if (created === today) todayCnt++;
           if (status.includes('confirm')) confirmedCnt++; else pendingCnt++;
           totalVal += amt;
-          return `<div class="row-item"><div><strong>${cust}</strong> <span class="badge badge-info">${status}</span><div class="muted">${phone} • ${created || '-'}</div></div><strong>${fmt(amt)}</strong></div>`;
+          const safeCust = cust.replace(/'/g, '');
+          const actBtn = docPath && !status.includes('confirm')
+            ? `<button type="button" class="ok sm" onclick="confirmShopOrder('${encodeURIComponent(docPath)}','${safeCust}',${amt})">কনফার্ম</button>`
+            : '';
+          return `<div class="row-item"><div><strong>${cust}</strong> <span class="badge badge-info">${status}</span><div class="muted">${phone} • ${created || '-'}</div></div><div class="flex"><strong>${fmt(amt)}</strong>${actBtn}</div></div>`;
         });
         document.getElementById('ordersCountBadge').textContent = `${docs.length} অর্ডার`;
         document.getElementById('ordTodayCount').textContent = String(todayCnt);
@@ -1650,6 +1659,18 @@
         document.getElementById('ordersFeedList').innerHTML = rows.join('') || 'এখনও কোনো কাস্টমার অর্ডার আসেনি।';
         if (showToast) toast(`${docs.length}টি অর্ডার আপডেট হয়েছে`);
       } catch (e) { if (showToast) toast('অর্ডার ড্যাশবোর্ড লোড হয়নি'); }
+    }
+
+    async function confirmShopOrder(encodedDocPath, custName, amt) {
+      if (!navigator.onLine) return toast('অফলাইন—কনফার্ম করা যায়নি');
+      try {
+        const docPath = decodeURIComponent(encodedDocPath);
+        const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/${docPath}?updateMask.fieldPaths=status`;
+        const res = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { status: { stringValue: 'confirmed' } } }) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        toast(`${custName} (${fmt(amt)}) অর্ডার কনফার্ম হয়েছে`);
+        loadShopOrdersPreview(false);
+      } catch (e) { toast('অর্ডার কনফার্ম করা যায়নি'); }
     }
 
     function readBalance(id) { if (id in db.boxes) return Number(db.boxes[id] || 0); if (id === 'ONLINE_UPI') return Number(db.onlineTotal || 0); return Number(db.accounts[id] || 0); }
@@ -1701,6 +1722,7 @@
     async function forceEnterGate() { if (__gateOpened) return; __gateOpened = true; hideNativeSplashIfAny(); document.getElementById('splash').style.display = 'none'; document.getElementById('gate').hidden = false; const savedPass = await loadAuthSecret(PASS_KEY); const has = !!savedPass; document.getElementById('gConfirmWrap').hidden = has; document.getElementById('gateHint').textContent = has ? 'ফিঙ্গারপ্রিন্ট বা পাসওয়ার্ড দিন' : 'প্রথমবার পাসওয়ার্ড সেট করুন'; await refreshBioUI(); }
     function openAppAfterAuth() { document.getElementById('gErr').textContent = ''; document.getElementById('gate').hidden = true; document.getElementById('app').hidden = false; privacyHidden = !!db.settings.defaultHidden; const t = todayISO(); document.getElementById('boardDate').value = t; document.getElementById('boardMonth').value = t.slice(0, 7); document.getElementById('billDateFilter').value = t; document.getElementById('billMonthFilter').value = t.slice(0, 7); lastActive = Date.now(); clearInterval(window._autoLockTimer); window._autoLockTimer = setInterval(() => { const mins = Number(db.settings.autoLockMin || 0); if (mins > 0 && !document.getElementById('app').hidden && (Date.now() - lastActive > mins * 60000)) lockApp(); }, 15000); applySettingsUI(); fillSelects(); openStockCategory('main'); go(db.settings.defaultView || 'pos'); pullAndSyncFirestore(false); loadShopOrdersPreview(false); }
     ['click', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
+    window.addEventListener('online', () => { if (localStorage.getItem(SYNC_QUEUE_KEY)) pushFirestoreSync(false, getLocalUpdatedAt()); });
 
     async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
     async function submitGate() { const p1 = document.getElementById('gPass').value.trim(), p2 = document.getElementById('gConfirm').value.trim(), err = document.getElementById('gErr'); const saved = await loadAuthSecret(PASS_KEY); if (!saved) { if (p1.length < 4) return err.textContent = 'কমপক্ষে ৪ অক্ষর দিন।'; if (p1 !== p2) return err.textContent = 'পাসওয়ার্ড মেলেনি।'; await saveAuthSecret(PASS_KEY, await sha(p1)); } else if (await sha(p1) !== saved) return err.textContent = 'ভুল পাসওয়ার্ড!'; openAppAfterAuth(); }
@@ -1969,7 +1991,7 @@
       if (!name || price <= 0) return toast('নাম ও দাম দিন');
       const rollItem = rollId ? db.items.find(x => x.id === rollId) : null;
       if (rollItem && Number(rollItem.qty || 0) < deductQty) return toast('রোলে পর্যাপ্ত sq.in নেই');
-      cart.push({ id: rollId || ('CUSTOM-' + Date.now()), rollId, name: isInchCut ? `✂️ ${name} (${sqIn} sq.in)` : `✂️ ${name}`, code: rollId ? (rollItem?.code || 'ROLL') : 'CUSTOM', box, price, cost: 0, qty: pcs, deductQty, unitMode: isInchCut ? 'sqft' : 'pcs', isCustom: !rollId, isInchCut });
+      cart.push({ id: rollId || ('CUSTOM-' + Date.now()), rollId, color: currentRediyamColor, name: isInchCut ? `✂️ ${name} (${sqIn} sq.in)` : `✂️ ${name}`, code: rollId ? (rollItem?.code || 'ROLL') : 'CUSTOM', box, price, cost: 0, qty: pcs, deductQty, unitMode: isInchCut ? 'sqft' : 'pcs', isCustom: !rollId, isInchCut });
       if (document.getElementById('csSqinDirect')) document.getElementById('csSqinDirect').value = '';
       document.getElementById('csInch').value = ''; document.getElementById('csPrice').value = ''; document.getElementById('csQty').value = '1';
       checkZeroRates(); calcInchPreview(); renderCart(); toast('বিলে যুক্ত হয়েছে');
@@ -2065,7 +2087,7 @@
         const deduct = Number(c.deductQty ?? c.qty);
         if (it) it.qty = Math.max(0, Number((Number(it.qty || 0) - deduct).toFixed(4)));
         const amt = cartLineAmt(c);
-        return { id: c.id, rollId: c.rollId || '', name: c.name, code: c.code || '-', box: c.box || 'd1', qty: c.qty, deductQty: deduct, price: c.isInchCut ? amt : c.price, cost: Number(it ? it.cost : c.cost || 0), amt, isCustom: !!c.isCustom, isInchCut: !!c.isInchCut };
+        return { id: c.id, rollId: c.rollId || '', color: c.color || '', name: c.name, code: c.code || '-', box: c.box || 'd1', qty: c.qty, deductQty: deduct, price: c.isInchCut ? amt : c.price, cost: Number(it ? it.cost : c.cost || 0), amt, isCustom: !!c.isCustom, isInchCut: !!c.isInchCut };
       });
       const seq = nextBillSerial();
       const cashPart = payMode === 'SPLIT' ? Math.max(0, Number(document.getElementById('billCashPart')?.value || 0)) : (payMode === 'COUNTER' ? paid : 0);
@@ -2096,7 +2118,7 @@
 
     function recalcAndReverseBill(b, fn) { applyBillSettlement(b, -1); fn(b); b.itemsTotal = (b.rows || []).reduce((s, r) => s + Number(r.amt ?? (Number(r.qty || 0) * Number(r.price || 0))), 0); b.total = Math.max(0, b.itemsTotal + Number(b.labor || 0) - Number(b.disc || 0)); if (Number(b.paid || 0) > b.total) b.paid = b.total; b.edited = true; applyBillSettlement(b, +1); saveDB(); renderAll(); fillMissingSelect(); document.getElementById('memoBody').innerHTML = buildInvoiceHTML(b, true); }
     function syncPayModePills() { const mode = document.getElementById('billPayMode')?.value || 'COUNTER'; document.getElementById('pillCash')?.classList.toggle('active-cash', mode === 'COUNTER'); document.getElementById('pillUpi')?.classList.toggle('active-upi', mode === 'ONLINE_UPI'); document.getElementById('pillSplit')?.classList.toggle('active-upi', mode === 'SPLIT'); const sp = document.getElementById('splitPayWrap'); if (sp) sp.hidden = mode !== 'SPLIT'; }
-    function setLivePayMode(mode) { const sel = document.getElementById('billPayMode'); if (sel) sel.value = mode; syncPayModePills(); renderLiveBillPreview(); toast(mode === 'SPLIT' ? 'ভাগাভাগি (নগদ + UPI) চালু' : (mode === 'ONLINE_UPI' ? 'বিল অনলাইন (UPI) করা হয়েছে' : 'বিল নগদ (কাউন্টার) করা হয়েছে')); }
+    function setLivePayMode(mode) { const sel = document.getElementById('billPayMode'); if (sel) sel.value = mode; syncPayModePills(); renderLiveBillPreview(); toast(mode === 'SPLIT' ? 'ভাগাভাগি (নগদ + UPI) চালু' : (mode === 'ONLINE_UPI' ? 'বিল অনলাইন (UPI)-তে করা হয়েছে' : 'বিল নগদ (কাউন্টার) করা হয়েছে')); }
     function switchMemoPayMode(mode) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || b.payMode === mode) return toast('ইতিমধ্যেই এই মোডে আছে'); recalcAndReverseBill(b, bill => { bill.payMode = mode; }); syncMemoPayButtons(b); toast(mode === 'ONLINE_UPI' ? 'বিল অনলাইন (UPI)-তে ট্রান্সফার হয়েছে' : 'বিল নগদে ট্রান্সফার হয়েছে'); }
     function editMemoPaid() { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; const raw = prompt(`মোট বিল: ₹${Number(b.total || 0)} — কত টাকা জমা/পেড হয়েছে?`, String(Number(b.paid || 0))); if (raw === null) return; const nextPaid = Math.min(Number(b.total || 0), Math.max(0, Number(raw))); recalcAndReverseBill(b, bill => { bill.paid = nextPaid; }); toast(`জমা আপডেট: ₹${nextPaid}`); }
     function syncMemoPayButtons(b) { const c = document.getElementById('memoBtnCash'), u = document.getElementById('memoBtnUpi'), h = document.getElementById('memoPayHint'); if (c) c.className = b.payMode === 'COUNTER' ? 'ok sm' : 'ghost sm'; if (u) u.className = b.payMode === 'ONLINE_UPI' ? 'ok sm' : 'info sm'; if (h) h.textContent = `বর্তমান মোড: ${b.payMode === 'ONLINE_UPI' ? 'অনলাইন (UPI)' : 'নগদ (কাউন্টার)'} • জমা ${fmt(b.paid || 0)} / ${fmt(b.total || 0)}`; }
@@ -2136,7 +2158,6 @@
       const cleanName = String(name || '').trim();
       let sup = db.suppliers.find(s => s.name.toLowerCase() === cleanName.toLowerCase() && s.city === city);
       if (!sup) { sup = { id: 'SUP-' + Date.now().toString().slice(-5), name: cleanName, city, balance: 0 }; db.suppliers.push(sup); }
-      // positive balance = supplier owes us (advance), negative = we owe supplier (due)
       sup.balance = Number((Number(sup.balance || 0) + Number(deltaAdvance || 0) - Number(deltaPayable || 0)).toFixed(2));
     }
 
@@ -2234,7 +2255,7 @@
     function saveShopExpense(e) { e.preventDefault(); const type = document.getElementById('seType').value, src = document.getElementById('seSrc').value; const amt = Math.max(0.01, Number(document.getElementById('seAmt').value || 0)); const note = (document.getElementById('seNote').value || '').trim(); const cur = readBalance(src); if (cur < amt) return toast('নির্বাচিত মাধ্যমে পর্যাপ্ত টাকা নেই'); writeBalance(src, cur - amt); db.shopExpenses.unshift({ id: 'SE' + Date.now().toString().slice(-5), type, src, amt, note, date: todayISO() }); e.target.reset(); saveDB(); renderAll(); toast('দোকান খরচ সেভ হয়েছে'); }
     function saveMachineLog(e) { e.preventDefault(); const machine = document.getElementById('mlMachine').value, action = document.getElementById('mlAction').value, src = document.getElementById('mlSrc').value; const amt = Math.max(0, Number(document.getElementById('mlAmt').value || 0)); const note = (document.getElementById('mlNote').value || '').trim(); if (amt > 0) { const cur = readBalance(src); if (cur < amt) return toast('নির্বাচিত মাধ্যমে পর্যাপ্ত টাকা নেই'); writeBalance(src, cur - amt); } db.machineLogs.unshift({ id: 'ML' + Date.now().toString().slice(-5), machine, action, src, amt, note, date: todayISO() }); e.target.reset(); document.getElementById('mlAmt').value = '0'; saveDB(); renderAll(); toast('মেশিন লগ সেভ হয়েছে'); }
 
-    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v510-${todayISO()}.json`; a.click(); }
+    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v511-${todayISO()}.json`; a.click(); }
     async function restoreFile(e) { const f = e.target.files?.[0]; if (!f) return; const ok = await requestDeleteWithPin('রিস্টোর (বর্তমান ডেটা বদলাবে)'); if (!ok) { e.target.value = ''; return; } const r = new FileReader(); r.onload = async () => { try { db = normalizeDB(JSON.parse(r.result)); const ts = Date.now(); saveDB({ updatedAt: ts }); applySettingsUI(); fillSelects(); renderAll(); await pushFirestoreSync(false, ts); toast('রিস্টোর ও সিঙ্ক হয়েছে'); } catch (err) { toast('ফাইল সঠিক নয়'); } }; r.readAsText(f); e.target.value = ''; }
 
     function renderPOS() {
@@ -2438,7 +2459,7 @@
 
     function renderAll() { renderBoard(); renderPOS(); renderCart(); renderStock(); renderPurchases(); renderBills(); renderLabels(); renderPersonal(); renderShopExp(); }
     window.addEventListener('DOMContentLoaded', () => { hideNativeSplashIfAny(); setTimeout(forceEnterGate, 900); });
-    window.addEventListener('error', forceEnterGate);
+    window.addEventListener('error', (ev) => { console.error('RSG Runtime Error:', ev?.message || ev); });
   </script>
 </body>
 </html>
