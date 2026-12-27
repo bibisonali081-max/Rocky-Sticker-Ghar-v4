@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest-v4.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
-  <title>Rocky Sticker Ghar v5.14 • Polished Daylight Edition</title>
+  <title>Rocky Sticker Ghar v5.15 • Polished Daylight Edition</title>
   <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
@@ -408,7 +408,7 @@
         <img src="./logo.png" alt="RSG" style="width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid var(--accent);flex:0 0 auto;" />
         <div class="topbar-title">
           <strong data-shop-name>Rocky Sticker Ghar</strong>
-          <div class="muted" id="syncBadge" style="font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">v5.14 • rocky-sticker-ghar-v4</div>
+          <div class="muted" id="syncBadge" style="font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">v5.15 • rocky-sticker-ghar-v4</div>
         </div>
         <span class="stock-pill" id="topStockPill">📦 0</span>
       </div>
@@ -1457,7 +1457,7 @@
   <div class="toast" id="toast" hidden></div>
 
   <script>
-    const APP_VERSION = 'v5.14';
+    const APP_VERSION = 'v5.15';
     const PASS_KEY = 'rsg_v5_pass';
     const DEL_PIN_KEY = 'rsg_v5_delete_pin';
     const BIO_CRED_KEY = 'rsg_v4_bio_cred';
@@ -1582,8 +1582,9 @@
       const rolls = getRadiyamRollItems();
       const activeId = highlightId || document.getElementById('csRollId')?.value || '';
       grid.innerHTML = rolls.length ? rolls.map(r => {
-        const img = r.photo ? `<img src="${r.photo}" alt="${r.name}" />` : `<div style="height:66px;display:flex;align-items:center;justify-content:center;background:var(--surface-3);border-radius:8px;color:var(--brand);font-weight:900;">ফটো নেই</div>`;
-        return `<div class="photo-roll-card ${r.id === activeId ? 'selected' : ''}" onclick="selectRadiyamRollById('${r.id}','ফটো তালিকা থেকে সিলেক্ট হয়েছে')">${img}<div style="font-size:.76rem;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.name}</div><div class="muted" style="font-size:.7rem;">${fmtQty(r.qty, r.unitMode)}</div></div>`;
+        const safeName = String(r.name || '').replace(/"/g, '&quot;');
+        const img = r.photo ? `<img src="${r.photo}" alt="${safeName}" />` : `<div style="height:66px;display:flex;align-items:center;justify-content:center;background:var(--surface-3);border-radius:8px;color:var(--brand);font-weight:900;">ফটো নেই</div>`;
+        return `<div class="photo-roll-card ${r.id === activeId ? 'selected' : ''}" data-roll-id="${r.id}" onclick="selectRadiyamRollById(this.dataset.rollId,'ফটো তালিকা থেকে সিলেক্ট হয়েছে')">${img}<div style="font-size:.76rem;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${safeName}</div><div class="muted" style="font-size:.7rem;">${fmtQty(r.qty, r.unitMode)}</div></div>`;
       }).join('') : '<div class="muted">রেডিয়াম ক্যাটাগরিতে কোনো রোল নেই — স্টক এন্ট্রিতে "রেডিয়াম রোল" বেছে যুক্ত করুন</div>';
     }
 
@@ -2126,7 +2127,7 @@
       document.querySelectorAll('.acc-select').forEach(sel => { sel.innerHTML = accOpts; });
       document.getElementById('lblSel').innerHTML = db.items.map(i => `<option value="${i.id}">${i.name} (${i.code || '-'})</option>`).join('');
       const dl = document.getElementById('supplierDatalist');
-      if (dl) dl.innerHTML = (db.suppliers || []).map(s => `<option value="${s.name}"></option>`).join('');
+      if (dl) dl.innerHTML = (db.suppliers || []).map(s => `<option value="${String(s.name || '').replace(/"/g, '&quot;')}"></option>`).join('');
       fillRollSelect();
     }
 
@@ -2215,22 +2216,22 @@
       if (!it) { const sInp = document.getElementById('camSearchInput'); if (sInp) { sInp.value = clean; renderCamSearchList(); } document.getElementById('camStatus').textContent = `স্ক্যান কোড: ${clean} (স্টকে নেই — নিচে সার্চ করুন)`; return false; }
       if (camTargetMode === 'memo' && activeMemoNo) {
         const b = db.bills.find(x => x.memoNo === activeMemoNo);
-        if (b && it.qty > 0) { recalcAndReverseBill(b, bill => { it.qty = Math.max(0, Number(it.qty || 0) - 1); const p = getEffectiveItemPrice(it); bill.rows.push({ id: it.id, name: it.name, code: it.code || '-', box: it.box || 'd1', qty: 1, deductQty: 1, price: p, cost: Number(it.cost || 0), amt: p, addedLate: true }); }); closeCameraScanner(); toast(`ফাইনাল বিলে যোগ হয়েছে: ${it.name}`); return true; }
+        if (b && Number(it.qty || 0) >= 1) { recalcAndReverseBill(b, bill => { it.qty = Math.max(0, Number(it.qty || 0) - 1); const p = getEffectiveItemPrice(it); bill.rows.push({ id: it.id, name: it.name, code: it.code || '-', box: it.box || 'd1', qty: 1, deductQty: 1, price: p, cost: Number(it.cost || 0), amt: p, addedLate: true }); }); closeCameraScanner(); toast(`ফাইনাল বিলে যোগ হয়েছে: ${it.name}`); return true; }
       }
       addToCart(it.id); closeCameraScanner(); toast(`স্ক্যান: ${it.name}`); return true;
     }
     function renderCamSearchList() { const q = (document.getElementById('camSearchInput')?.value || '').toLowerCase().trim(); const box = document.getElementById('camSearchList'); if (!box) return; const list = db.items.filter(i => !q || i.name.toLowerCase().includes(q) || (i.code || '').toLowerCase().includes(q)).slice(0, 12); box.innerHTML = list.map(i => `<div class="row-item" style="padding:6px 0;"><div><strong>${i.name}</strong> <span class="muted">${i.code || '-'} • ${fmt(getEffectiveItemPrice(i))}</span></div><button type="button" class="ok sm" onclick="addItemFromCamSearch('${i.id}')">+ যোগ</button></div>`).join('') || '<div class="muted">মেলেনি</div>'; }
-    function addItemFromCamSearch(id) { const it = db.items.find(x => x.id === id); if (!it) return; if (camTargetMode === 'memo' && activeMemoNo) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (b && it.qty > 0) { recalcAndReverseBill(b, bill => { it.qty = Math.max(0, Number(it.qty || 0) - 1); const p = getEffectiveItemPrice(it); bill.rows.push({ id: it.id, name: it.name, code: it.code || '-', box: it.box || 'd1', qty: 1, deductQty: 1, price: p, cost: Number(it.cost || 0), amt: p, addedLate: true }); }); closeCameraScanner(); toast(`ফাইনাল বিলে যোগ হয়েছে: ${it.name}`); return; } } addToCart(it.id); closeCameraScanner(); toast(`যোগ হয়েছে: ${it.name}`); }
+    function addItemFromCamSearch(id) { const it = db.items.find(x => x.id === id); if (!it) return; if (camTargetMode === 'memo' && activeMemoNo) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (b && Number(it.qty || 0) >= 1) { recalcAndReverseBill(b, bill => { it.qty = Math.max(0, Number(it.qty || 0) - 1); const p = getEffectiveItemPrice(it); bill.rows.push({ id: it.id, name: it.name, code: it.code || '-', box: it.box || 'd1', qty: 1, deductQty: 1, price: p, cost: Number(it.cost || 0), amt: p, addedLate: true }); }); closeCameraScanner(); toast(`ফাইনাল বিলে যোগ হয়েছে: ${it.name}`); return; } } addToCart(it.id); closeCameraScanner(); toast(`যোগ হয়েছে: ${it.name}`); }
     function addFirstCamSearchMatch() { const q = (document.getElementById('camSearchInput')?.value || '').toLowerCase().trim(); const it = db.items.find(i => !q || (i.code || '').toLowerCase() === q) || db.items.find(i => !q || i.name.toLowerCase().includes(q) || (i.code || '').toLowerCase().includes(q)); if (it) addItemFromCamSearch(it.id); else toast('কোড বা নাম মেলেনি'); }
     async function scanBarcodeFromPhoto(e) { const f = e.target.files?.[0]; if (!f) return; const status = document.getElementById('camStatus'); status.textContent = 'ছবি থেকে বারকোড পড়া হচ্ছে...'; try { if (window.BarcodeDetector && window.createImageBitmap) { const bmp = await createImageBitmap(f); const det = new window.BarcodeDetector({ formats: ['qr_code', 'code_128', 'ean_13', 'ean_8', 'code_39'] }); const codes = await det.detect(bmp); if (codes && codes.length && handleScannedCode(codes[0].rawValue)) { e.target.value = ''; return; } } } catch (err) {} status.textContent = 'ছবিতে বারকোড স্পষ্ট হয়নি—পাশের সার্চ বক্সে কোড লিখে যোগ করুন।'; e.target.value = ''; }
     async function openCameraScanner(mode = 'cart') { camTargetMode = mode; const modal = document.getElementById('camModal'), video = document.getElementById('camVideo'), status = document.getElementById('camStatus'); modal.hidden = false; const sInp = document.getElementById('camSearchInput'); if (sInp) { sInp.value = ''; renderCamSearchList(); } const isSecure = window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1'; if (!isSecure || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { status.textContent = 'HTTP/লোকাল ফাইলে লাইভ ক্যামেরা ব্লক—নিচে "বারকোড ছবি তুলে স্ক্যান" বা কোড সার্চ ব্যবহার করুন।'; return; } try { try { camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } }); } catch (e1) { camStream = await navigator.mediaDevices.getUserMedia({ video: true }); } video.srcObject = camStream; const Detector = window.BarcodeDetector ? new window.BarcodeDetector({ formats: ['qr_code', 'code_128', 'ean_13', 'ean_8', 'code_39'] }) : null; if (!Detector) { status.textContent = 'এই ব্রাউজারে অটো-ডিটেক্ট নেই—কোড সার্চ বা ছবি স্ক্যান ব্যবহার করুন।'; return; } camTimer = setInterval(async () => { try { const codes = await Detector.detect(video); if (codes && codes.length) handleScannedCode(codes[0].rawValue); } catch (err) {} }, 450); } catch (err) { status.textContent = 'ক্যামেরা চালু করা যায়নি—"বারকোড ছবি তুলে স্ক্যান" বা কোড সার্চ ব্যবহার করুন।'; } }
     function closeCameraScanner() { clearInterval(camTimer); if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } closeModal('camModal'); }
 
     function addToCart(id) {
-      const it = db.items.find(x => x.id === id); if (!it || it.qty <= 0) return toast('স্টক শেষ');
+      const it = db.items.find(x => x.id === id); if (!it || Number(it.qty || 0) < 1) return toast('স্টক শেষ');
       const price = getEffectiveItemPrice(it);
       const ex = cart.find(c => c.id === id && !c.rollId && !c.isInchCut);
-      if (ex) { if (ex.qty >= it.qty) return toast('স্টক সীমিত'); ex.qty++; ex.deductQty = ex.qty; }
+      if (ex) { if (ex.qty + 1 > Number(it.qty || 0)) return toast('স্টক সীমিত'); ex.qty++; ex.deductQty = ex.qty; }
       else cart.push({ id: it.id, rollId: '', name: it.name, code: it.code, box: it.box, price, cost: Number(it.cost || 0), qty: 1, deductQty: 1, unitMode: it.unitMode || 'pcs', isCustom: false, isInchCut: false });
       renderCart(); renderPOS();
     }
@@ -2283,7 +2284,9 @@
         const share = idx === entries.length - 1 ? Math.max(0, paid - allocated) : Math.round((amt / sum) * paid);
         allocated += share;
         if (b.payMode === 'SPLIT') {
-          const totalPaid = Math.max(1, Number(b.paid || paid)), cashRatio = Math.min(1, Math.max(0, Number(b.cashPart || 0) / totalPaid));
+          const totalPaid = Math.max(1, Number(b.paid || paid));
+          const rawCash = Number(b.cashPart ?? 0);
+          const cashRatio = Math.min(1, Math.max(0, rawCash / totalPaid));
           const cashShare = Math.round(share * cashRatio), upiShare = Math.max(0, share - cashShare);
           db.boxes[boxId] = Math.max(0, Number(db.boxes[boxId] || 0) + sign * cashShare);
           db.onlineTotal = Math.max(0, Number(db.onlineTotal || 0) + sign * upiShare);
@@ -2331,7 +2334,8 @@
       });
       const seq = nextBillSerial();
       const rawCashPart = Number(document.getElementById('billCashPart')?.value || 0);
-      const cashPart = payMode === 'SPLIT' ? Math.min(paid, Math.max(0, rawCashPart)) : (payMode === 'COUNTER' ? paid : 0);
+      const rawUpiPart = Number(document.getElementById('billUpiPart')?.value || 0);
+      const cashPart = payMode === 'SPLIT' ? Math.min(paid, Math.max(0, rawCashPart || Math.max(0, paid - rawUpiPart))) : (payMode === 'COUNTER' ? paid : 0);
       const upiPart = payMode === 'SPLIT' ? Math.max(0, paid - cashPart) : (payMode === 'ONLINE_UPI' ? paid : 0);
       const bill = { serialNo: seq.serialNo, memoNo: seq.memoNo, cust: (document.getElementById('billCust').value || '').trim() || 'নগদ কাস্টমার', platePhoto: billPlatePhoto || '', payMode, cashPart, upiPart, rows, itemsTotal, labor, disc, total, paid, edited: false, date: todayISO(), time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }) };
       applyBillSettlement(bill, +1); db.bills.unshift(bill);
@@ -2360,9 +2364,9 @@
     function recalcAndReverseBill(b, fn) { applyBillSettlement(b, -1); fn(b); b.itemsTotal = (b.rows || []).reduce((s, r) => s + Number(r.amt ?? (Number(r.qty || 0) * Number(r.price || 0))), 0); b.total = Math.max(0, b.itemsTotal + Number(b.labor || 0) - Number(b.disc || 0)); if (Number(b.paid || 0) > b.total) b.paid = b.total; b.edited = true; applyBillSettlement(b, +1); saveDB(); renderAll(); fillMissingSelect(); document.getElementById('memoBody').innerHTML = buildInvoiceHTML(b, true); }
     function syncPayModePills() { const mode = document.getElementById('billPayMode')?.value || 'COUNTER'; document.getElementById('pillCash')?.classList.toggle('active-cash', mode === 'COUNTER'); document.getElementById('pillUpi')?.classList.toggle('active-upi', mode === 'ONLINE_UPI'); document.getElementById('pillSplit')?.classList.toggle('active-upi', mode === 'SPLIT'); const sp = document.getElementById('splitPayWrap'); if (sp) sp.hidden = mode !== 'SPLIT'; }
     function setLivePayMode(mode) { const sel = document.getElementById('billPayMode'); if (sel) sel.value = mode; syncPayModePills(); renderLiveBillPreview(); toast(mode === 'SPLIT' ? 'ভাগাভাগি (নগদ + UPI) চালু' : (mode === 'ONLINE_UPI' ? 'বিল অনলাইন (UPI)-তে করা হয়েছে' : 'বিল নগদ (কাউন্টার) করা হয়েছে')); }
-    function switchMemoPayMode(mode) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || b.payMode === mode) return toast('ইতিমধ্যেই এই মোডে আছে'); recalcAndReverseBill(b, bill => { bill.payMode = mode; }); syncMemoPayButtons(b); toast(mode === 'ONLINE_UPI' ? 'বিল অনলাইন (UPI)-তে ট্রান্সফার হয়েছে' : 'বিল নগদে ট্রান্সফার হয়েছে'); }
-    function editMemoPaid() { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; const raw = prompt(`মোট বিল: ₹${Number(b.total || 0)} — কত টাকা জমা/পেড হয়েছে?`, String(Number(b.paid || 0))); if (raw === null) return; const nextPaid = Math.min(Number(b.total || 0), Math.max(0, Number(raw))); recalcAndReverseBill(b, bill => { bill.paid = nextPaid; }); toast(`জমা আপডেট: ₹${nextPaid}`); }
-    function syncMemoPayButtons(b) { const c = document.getElementById('memoBtnCash'), u = document.getElementById('memoBtnUpi'), h = document.getElementById('memoPayHint'); if (c) c.className = b.payMode === 'COUNTER' ? 'ok sm' : 'ghost sm'; if (u) u.className = b.payMode === 'ONLINE_UPI' ? 'ok sm' : 'info sm'; if (h) h.textContent = `বর্তমান মোড: ${b.payMode === 'ONLINE_UPI' ? 'অনলাইন (UPI)' : 'নগদ (কাউন্টার)'} • জমা ${fmt(b.paid || 0)} / ${fmt(b.total || 0)}`; }
+    function switchMemoPayMode(mode) { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b || b.payMode === mode) return toast('ইতিমধ্যেই এই মোডে আছে'); recalcAndReverseBill(b, bill => { bill.payMode = mode; if (mode === 'COUNTER') { bill.cashPart = Number(bill.paid || 0); bill.upiPart = 0; } else if (mode === 'ONLINE_UPI') { bill.upiPart = Number(bill.paid || 0); bill.cashPart = 0; } }); syncMemoPayButtons(b); toast(mode === 'ONLINE_UPI' ? 'বিল অনলাইন (UPI)-তে ট্রান্সফার হয়েছে' : 'বিল নগদে ট্রান্সফার হয়েছে'); }
+    function editMemoPaid() { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; const raw = prompt(`মোট বিল: ₹${Number(b.total || 0)} — কত টাকা জমা/পেড হয়েছে?`, String(Number(b.paid || 0))); if (raw === null) return; const nextPaid = Math.min(Number(b.total || 0), Math.max(0, Number(raw))); recalcAndReverseBill(b, bill => { bill.paid = nextPaid; if (bill.payMode === 'COUNTER') { bill.cashPart = nextPaid; bill.upiPart = 0; } else if (bill.payMode === 'ONLINE_UPI') { bill.upiPart = nextPaid; bill.cashPart = 0; } }); toast(`জমা আপডেট: ₹${nextPaid}`); }
+    function syncMemoPayButtons(b) { const c = document.getElementById('memoBtnCash'), u = document.getElementById('memoBtnUpi'), h = document.getElementById('memoPayHint'); if (c) c.className = b.payMode === 'COUNTER' ? 'ok sm' : 'ghost sm'; if (u) u.className = b.payMode === 'ONLINE_UPI' ? 'ok sm' : 'info sm'; if (h) h.textContent = `বর্তমান মোড: ${b.payMode === 'ONLINE_UPI' ? 'অনলাইন (UPI)' : (b.payMode === 'SPLIT' ? 'ভাগাভাগি (নগদ+UPI)' : 'নগদ (কাউন্টার)')} • জমা ${fmt(b.paid || 0)} / ${fmt(b.total || 0)}`; }
     function openBillCopy(memoNo) { const b = db.bills.find(x => x.memoNo === memoNo); if (!b) return; activeMemoNo = memoNo; const mSearch = document.getElementById('memoCodeSearch'); if (mSearch) mSearch.value = ''; fillMissingSelect(''); syncMemoPayButtons(b); document.getElementById('memoBody').innerHTML = buildInvoiceHTML(b, true); openModal('memoModal'); }
     function saveAndCloseMemo() { saveDB(); renderAll(); closeModal('memoModal'); toast('বিল এডিট সেভ হয়েছে'); }
     async function deleteActiveBill() { const idx = db.bills.findIndex(x => x.memoNo === activeMemoNo); if (idx === -1) return; const b = db.bills[idx]; const ok = await requestDeleteWithPin(`বিল #${b.memoNo}`); if (!ok) return; applyBillSettlement(b, -1); (b.rows || []).forEach(r => { const it = r.rollId ? db.items.find(i => i.id === r.rollId) : (!r.isCustom ? db.items.find(i => i.id === r.id) : null); if (it) it.qty = Number((Number(it.qty || 0) + Number(r.deductQty ?? r.qty)).toFixed(4)); }); db.bills.splice(idx, 1); activeMemoNo = null; saveDB(); renderAll(); closeModal('memoModal'); toast('বিল ডিলিট ও স্টক ফেরত এসেছে'); }
@@ -2373,7 +2377,7 @@
     function filterMemoItemsByQuery() { const q = document.getElementById('memoCodeSearch')?.value || ''; fillMissingSelect(q); }
     function addMissingItemByCode() { const q = (document.getElementById('memoCodeSearch')?.value || '').trim(); if (q) filterMemoItemsByQuery(); addMissingItemToBill(); const inp = document.getElementById('memoCodeSearch'); if (inp) { inp.value = ''; fillMissingSelect(''); } }
     function syncMissingPrice() { const opt = document.getElementById('addMissItem')?.selectedOptions?.[0]; if (opt) document.getElementById('addMissPrice').value = opt.dataset.price || 0; }
-    function addMissingItemToBill() { if (__addingMissing) return; __addingMissing = true; const btn = document.getElementById('btnAddMissing'); btn.disabled = true; try { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; const it = db.items.find(i => i.id === document.getElementById('addMissItem').value); if (!it) return; const qty = Math.max(1, Number(document.getElementById('addMissQty').value || 1)), price = Math.max(0.01, Number(document.getElementById('addMissPrice').value || 0)); if (it.qty < qty) return toast('স্টক কম আছে'); recalcAndReverseBill(b, bill => { it.qty -= qty; bill.rows.push({ id: it.id, name: it.name, code: it.code || '-', box: it.box || 'd1', qty, deductQty: qty, price, cost: Number(it.cost || 0), amt: qty * price, addedLate: true }); }); } finally { setTimeout(() => { __addingMissing = false; btn.disabled = false; }, 350); } }
+    function addMissingItemToBill() { if (__addingMissing) return; __addingMissing = true; const btn = document.getElementById('btnAddMissing'); btn.disabled = true; try { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; const it = db.items.find(i => i.id === document.getElementById('addMissItem').value); if (!it) return; const qty = Math.max(1, Number(document.getElementById('addMissQty').value || 1)), price = Math.max(0.01, Number(document.getElementById('addMissPrice').value || 0)); if (Number(it.qty || 0) < qty) return toast('স্টক কম আছে'); recalcAndReverseBill(b, bill => { it.qty = Number((Number(it.qty || 0) - qty).toFixed(4)); bill.rows.push({ id: it.id, name: it.name, code: it.code || '-', box: it.box || 'd1', qty, deductQty: qty, price, cost: Number(it.cost || 0), amt: qty * price, addedLate: true }); }); } finally { setTimeout(() => { __addingMissing = false; btn.disabled = false; }, 350); } }
     function printMemo() { const b = db.bills.find(x => x.memoNo === activeMemoNo); if (!b) return; document.getElementById('printStage').innerHTML = buildInvoiceHTML(b, false); setTimeout(() => window.print(), 120); }
 
     function togglePurchaseFields() {
@@ -2567,7 +2571,8 @@
       if (cardsEl) {
         cardsEl.innerHTML = (db.suppliers || []).length ? db.suppliers.map(s => {
           const active = selectedSupplierFilter && selectedSupplierFilter.toLowerCase() === s.name.toLowerCase();
-          return `<button type="button" class="sup-name-card ${active ? 'active' : ''}" onclick="selectSupplierCard('${s.name.replace(/'/g,'')}')"><span>${s.name}</span><span class="badge badge-info">${active ? '✓' : 'ট্যাপ'}</span></button>`;
+          const safeName = String(s.name || '').replace(/"/g, '&quot;');
+          return `<button type="button" class="sup-name-card ${active ? 'active' : ''}" data-sup-name="${safeName}" onclick="selectSupplierCard(this.dataset.supName)"><span>${safeName}</span><span class="badge badge-info">${active ? '✓' : 'ট্যাপ'}</span></button>`;
         }).join('') : '<p class="muted">উপরে "+ নতুন মহাজন" চেপে একবার সেভ করুন</p>';
       }
 
@@ -2594,9 +2599,10 @@
         : (supList.length ? supList.map(s => {
           const b = Number(s.balance || 0);
           const badge = b < 0 ? `<span class="badge badge-due">বাকি দেব ${mask(Math.abs(b))}</span>` : (b > 0 ? `<span class="badge badge-ok">অগ্রিম আছে ${mask(b)}</span>` : `<span class="badge badge-info">ক্লিয়ার</span>`);
-          const av = s.avatar ? `<img class="sup-avatar" src="${s.avatar}" alt="${s.name}" onclick="openPhotoPreview(this.src,'${s.name.replace(/'/g,'')}')" />` : `<div class="sup-avatar">${(s.name || '?')[0]}</div>`;
-          const bn = s.banner ? `<img class="sup-banner" src="${s.banner}" alt="Banner" onclick="openPhotoPreview(this.src,'${s.name.replace(/'/g,'')} দোকান')" />` : '';
-          return `<div class="stock-compact-row"><div class="between"><div class="flex">${av}<div><strong>${s.name}</strong> <span class="badge badge-warn">${s.city}</span><div class="muted">${s.address || 'ঠিকানা দেওয়া নেই'}</div></div></div><div class="flex">${badge}<button type="button" class="ghost sm" onclick="openEditSupplierModal('${s.id}')">✏️</button></div></div>${bn}</div>`;
+          const safeName = String(s.name || '').replace(/"/g, '&quot;');
+          const av = s.avatar ? `<img class="sup-avatar" src="${s.avatar}" alt="${safeName}" onclick="openPhotoPreview(this.src,'${safeName}')" />` : `<div class="sup-avatar">${(s.name || '?')[0]}</div>`;
+          const bn = s.banner ? `<img class="sup-banner" src="${s.banner}" alt="Banner" onclick="openPhotoPreview(this.src,'${safeName} দোকান')" />` : '';
+          return `<div class="stock-compact-row"><div class="between"><div class="flex">${av}<div><strong>${safeName}</strong> <span class="badge badge-warn">${s.city}</span><div class="muted">${s.address || 'ঠিকানা দেওয়া নেই'}</div></div></div><div class="flex">${badge}<button type="button" class="ghost sm" onclick="openEditSupplierModal('${s.id}')">✏️</button></div></div>${bn}</div>`;
         }).join('') : '<p class="muted">কোনো মহাজন যুক্ত হয়নি</p>');
 
       const typeLabel = { purchase: 'মাল কেনা', advance_given: 'অগ্রিম দেওয়া', settle_due: 'বাকি শোধ', advance_used: 'অগ্রিম সমন্বয়' };
@@ -2625,7 +2631,7 @@
     function saveShopExpense(e) { e.preventDefault(); const type = document.getElementById('seType').value, src = document.getElementById('seSrc').value; const amt = Math.max(0.01, Number(document.getElementById('seAmt').value || 0)); const note = (document.getElementById('seNote').value || '').trim(); const cur = readBalance(src); if (cur < amt) return toast('নির্বাচিত মাধ্যমে পর্যাপ্ত টাকা নেই'); writeBalance(src, cur - amt); db.shopExpenses.unshift({ id: 'SE' + Date.now().toString().slice(-5), type, src, amt, note, date: todayISO() }); e.target.reset(); saveDB(); renderAll(); toast('দোকান খরচ সেভ হয়েছে'); }
     function saveMachineLog(e) { e.preventDefault(); const machine = document.getElementById('mlMachine').value, action = document.getElementById('mlAction').value, src = document.getElementById('mlSrc').value; const amt = Math.max(0, Number(document.getElementById('mlAmt').value || 0)); const note = (document.getElementById('mlNote').value || '').trim(); if (amt > 0) { const cur = readBalance(src); if (cur < amt) return toast('নির্বাচিত মাধ্যমে পর্যাপ্ত টাকা নেই'); writeBalance(src, cur - amt); } db.machineLogs.unshift({ id: 'ML' + Date.now().toString().slice(-5), machine, action, src, amt, note, date: todayISO() }); e.target.reset(); document.getElementById('mlAmt').value = '0'; saveDB(); renderAll(); toast('মেশিন লগ সেভ হয়েছে'); }
 
-    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v514-${todayISO()}.json`; a.click(); }
+    function dlBackup() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rocky-v515-${todayISO()}.json`; a.click(); }
     async function restoreFile(e) { const f = e.target.files?.[0]; if (!f) return; const ok = await requestDeleteWithPin('রিস্টোর (বর্তমান ডেটা বদলাবে)'); if (!ok) { e.target.value = ''; return; } const r = new FileReader(); r.onload = async () => { try { db = normalizeDB(JSON.parse(r.result)); const ts = Date.now(); saveDB({ updatedAt: ts }); applySettingsUI(); fillSelects(); renderAll(); await pushFirestoreSync(false, ts); toast('রিস্টোর ও সিঙ্ক হয়েছে'); } catch (err) { toast('ফাইল সঠিক নয়'); } }; r.readAsText(f); e.target.value = ''; }
 
     function renderPOS() {
@@ -2634,11 +2640,12 @@
       document.getElementById('posList').innerHTML = list.map(i => {
         const inCart = cart.find(c => c.id === i.id && !c.rollId && !c.isInchCut), qty = inCart ? inCart.qty : 0;
         const price = getEffectiveItemPrice(i);
-        const ph = i.photo ? `<img src="${i.photo}" alt="${i.name}" onclick="event.stopPropagation();openPhotoPreview(this.src,'${i.name.replace(/'/g,'')}')" />` : i.name[0];
-        return `<div class="pos-card"><div><div class="pos-ph">${ph}</div><strong style="display:block;margin-top:6px;">${i.name}</strong><span class="${boxBadgeClass(i.box)}">${i.code || boxName(i.box)}</span><div class="between" style="margin-top:4px;"><strong class="ok">${fmt(price)}</strong>${db.settings?.showStockBars ? `<span class="muted">স্টক: ${fmtQty(i.qty, i.unitMode)}</span>` : ''}</div></div>${qty === 0 ? `<button type="button" class="ok sm" style="width:100%;" onclick="addToCart('${i.id}')">ADD +</button>` : `<div class="qty-ctrl"><button type="button" class="ghost" onclick="changeCartQty('${i.id}',-1)">-</button><span>${qty}</span><button type="button" class="ok" onclick="changeCartQty('${i.id}',1)">+</button></div>`}</div>`;
+        const safeName = String(i.name || '').replace(/"/g, '&quot;');
+        const ph = i.photo ? `<img src="${i.photo}" alt="${safeName}" onclick="event.stopPropagation();openPhotoPreview(this.src,'${safeName}')" />` : i.name[0];
+        return `<div class="pos-card"><div><div class="pos-ph">${ph}</div><strong style="display:block;margin-top:6px;">${safeName}</strong><span class="${boxBadgeClass(i.box)}">${i.code || boxName(i.box)}</span><div class="between" style="margin-top:4px;"><strong class="ok">${fmt(price)}</strong>${db.settings?.showStockBars ? `<span class="muted">স্টক: ${fmtQty(i.qty, i.unitMode)}</span>` : ''}</div></div>${qty === 0 ? `<button type="button" class="ok sm" style="width:100%;" onclick="addToCart('${i.id}')">ADD +</button>` : `<div class="qty-ctrl"><button type="button" class="ghost" onclick="changeCartQty('${i.id}',-1)">-</button><span>${qty}</span><button type="button" class="ok" onclick="changeCartQty('${i.id}',1)">+</button></div>`}</div>`;
       }).join('') || '<p class="muted">কোনো আইটেম নেই</p>';
     }
-    function changeCartQty(id, d) { const c = cart.find(x => x.id === id && !x.rollId && !x.isInchCut); if (!c) return; const it = db.items.find(x => x.id === id), n = c.qty + d; if (n <= 0) cart = cart.filter(x => !(x.id === id && !x.rollId && !x.isInchCut)); else if (!it || n <= it.qty) { c.qty = n; c.deductQty = n; } renderCart(); renderPOS(); }
+    function changeCartQty(id, d) { const c = cart.find(x => x.id === id && !x.rollId && !x.isInchCut); if (!c) return; const it = db.items.find(x => x.id === id), n = c.qty + d; if (n <= 0) cart = cart.filter(x => !(x.id === id && !x.rollId && !x.isInchCut)); else if (!it || n <= Number(it.qty || 0)) { c.qty = n; c.deductQty = n; } renderCart(); renderPOS(); }
 
     let editStockPhotoData = '';
     function prefillEntryThreeRates() {
@@ -2699,138 +2706,135 @@
       e.preventDefault(); const id = document.getElementById('editStockId').value; const it = db.items.find(x => x.id === id); if (!it) return;
       it.name = document.getElementById('esName').value.trim(); it.box = document.getElementById('esBox').value; it.cat = document.getElementById('esCat').value; it.unitMode = document.getElementById('esUnitMode').value;
       it.qty = Math.max(0, Number(document.getElementById('esQty').value || 0)); it.cost = Math.max(0, Number(document.getElementById('esCost').value || 0));
-      const rNorm = Math.max(0, Number(document.getElementById('esRateNormal')?.value || 0));
-      const rMid = Math.max(0, Number(document.getElementById('esRateMid')?.value || 0));
-      const rHard = Math.max(0, Number(document.getElementById('esRateHard')?.value || 0));
+      const rNorm = Math.max(0, Number(document.getElementById('esRateNormal').value || 0));
+      const rMid = Math.max(0, Number(document.getElementById('esRateMid').value || 0));
+      const rHard = Math.max(0, Number(document.getElementById('esRateHard').value || 0));
       it.rates = { normal: rNorm, mid: rMid, hard: rHard };
-      const pVal = Math.max(0, Number(document.getElementById('esPrice').value || 0));
-      it.price = pVal > 0 ? pVal : (rNorm || rMid || rHard || 0);
-      it.rollSqIn = Math.max(1, Number(document.getElementById('esRollSqIn')?.value || 28800));
-      const nextCode = (document.getElementById('esCode').value || '').trim().toUpperCase();
-      if (nextCode && isBarcodeTaken(nextCode, it.id)) { if (!confirm(`"${nextCode}" কোডটি অন্য আইটেমে আছে। তবুও সেভ করবেন?`)) return; it.code = nextCode; }
-      else it.code = nextCode || generateUniqueBarcode(it.cat, it.box, it.id);
+      const rawP = Math.max(0, Number(document.getElementById('esPrice').value || 0));
+      it.price = rawP > 0 ? rawP : (rNorm || rMid || rHard || 0);
+      it.rollSqIn = Math.max(1, Number(document.getElementById('esRollSqIn').value || 28800));
+      const rawCode = (document.getElementById('esCode').value || '').trim().toUpperCase();
+      if (rawCode && isBarcodeTaken(rawCode, it.id)) {
+        if (!confirm(`"${rawCode}" কোডটি অন্য আইটেমে আছে। তবুও কি রাখবেন?`)) { it.code = generateUniqueBarcode(it.cat, it.box, it.id); }
+        else it.code = rawCode;
+      } else it.code = rawCode || generateUniqueBarcode(it.cat, it.box, it.id);
       it.photo = editStockPhotoData || ''; saveDB(); fillSelects(); renderAll(); closeModal('editStockModal'); toast('স্টক আপডেট হয়েছে');
     }
 
     function setStockCheckCat(cat) {
-      const sel = document.getElementById('stockCatFilter'); if (sel) sel.value = cat;
+      const sel = document.getElementById('stockCatFilter');
+      if (sel) sel.value = cat;
       document.querySelectorAll('#stockCheckCatTabs .cat-tab').forEach(b => b.classList.toggle('active', b.dataset.scat === cat));
       renderStock();
     }
     function renderStock() {
-      const q = (document.getElementById('stockQ')?.value || '').toLowerCase().trim(), bf = document.getElementById('stockBoxFilter')?.value || 'ALL';
-      const cf = document.getElementById('stockCatFilter')?.value || 'ALL';
+      const q = (document.getElementById('stockQ')?.value || '').toLowerCase().trim(), bf = document.getElementById('stockBoxFilter')?.value || 'ALL', cf = document.getElementById('stockCatFilter')?.value || 'ALL';
       document.querySelectorAll('#stockCheckCatTabs .cat-tab').forEach(b => b.classList.toggle('active', b.dataset.scat === cf));
       const list = db.items.filter(i => (bf === 'ALL' || i.box === bf) && (cf === 'ALL' || i.cat === cf) && (!q || i.name.toLowerCase().includes(q) || (i.code || '').toLowerCase().includes(q)));
-      const viewMode = db.settings?.stockViewMode || 'grid';
-      const wrap = document.getElementById('stockList');
-      wrap.className = viewMode === 'grid' ? 'stock-grid' : '';
-      wrap.innerHTML = list.map(i => {
-        const thumb = i.photo ? `<img class="stock-thumb" src="${i.photo}" alt="${i.name}" onclick="openPhotoPreview(this.src,'${i.name.replace(/'/g,'')}')" />` : `<div class="stock-thumb" onclick="openEditStockModal('${i.id}')">${(i.name || '?')[0]}</div>`;
-        const p = getEffectiveItemPrice(i);
+      const isGrid = (db.settings?.stockViewMode || 'grid') === 'grid';
+      const stockEl = document.getElementById('stockList');
+      stockEl.className = isGrid ? 'stock-grid' : '';
+      const catNames = { radiyam: 'রেডিয়াম', main: 'মেন ক্যাশ', helmet: 'হেলমেট', key: 'চাবি', sticker: 'স্টিকার', xerox: 'জেরক্স' };
+      stockEl.innerHTML = list.map(i => {
+        const safeName = String(i.name || '').replace(/"/g, '&quot;');
+        const thumb = i.photo ? `<img class="stock-thumb" src="${i.photo}" alt="${safeName}" onclick="openPhotoPreview(this.src,'${safeName}')" />` : `<div class="stock-thumb">${i.name[0]}</div>`;
+        const price = getEffectiveItemPrice(i);
         const r = i.rates || {};
-        const rateSummary = (r.normal || r.mid || r.hard) ? `N:${r.normal||p} M:${r.mid||p} H:${r.hard||p}` : '';
-        if (viewMode === 'grid') {
-          return `<div class="stock-grid-card"><div><div class="stock-grid-top">${thumb}<div style="min-width:0;flex:1;"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${i.name}</strong><span class="${boxBadgeClass(i.box)}">${boxName(i.box)}</span><div class="muted" style="font-size:.76rem;">${i.code || '-'}</div></div></div><div class="between" style="margin-top:6px;"><span class="ok">বিক্রি ${fmt(p)}</span><span class="muted">কেনা ${fmt(i.cost || 0)}</span></div><div class="muted" style="font-size:.78rem;">স্টক: <strong>${fmtQty(i.qty, i.unitMode)}</strong>${rateSummary ? ` • ${rateSummary}` : ''}</div></div><div class="flex" style="gap:5px;"><button type="button" class="info sm" style="flex:1;" onclick="openEditStockModal('${i.id}')">✏️ এডিট</button><button type="button" class="danger sm" onclick="delStock('${i.id}')">×</button></div></div>`;
+        const rateChips = `<div class="muted" style="font-size:.74rem;">নর: ₹${r.normal ?? '-'} • মি: ₹${r.mid ?? '-'} • ক: ₹${r.hard ?? '-'}</div>`;
+        if (isGrid) {
+          return `<div class="stock-grid-card"><div><div class="stock-grid-top">${thumb}<div style="min-width:0;"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${safeName}</strong><span class="badge badge-warn">${catNames[i.cat] || i.cat}</span> <span class="${boxBadgeClass(i.box)}">${boxName(i.box)}</span></div></div><div class="muted" style="margin-top:6px;">${i.code || '-'} • স্টক: <strong>${fmtQty(i.qty, i.unitMode)}</strong></div><div class="ok" style="margin-top:2px;">বিক্রি: ${fmt(price)} • কেনা: ${fmt(i.cost)}</div>${rateChips}</div><div class="flex"><button type="button" class="ok sm" onclick="addToCart('${i.id}');go('pos');">বিলে</button><button type="button" class="info sm" onclick="openEditStockModal('${i.id}')">এডিট</button><button type="button" class="danger sm" onclick="delItem('${i.id}')">×</button></div></div>`;
         }
-        return `<div class="row-item stock-compact-row"><div class="flex">${thumb}<div><strong>${i.name}</strong> <span class="${boxBadgeClass(i.box)}">${boxName(i.box)}</span><div class="muted">${i.code || '-'} • বিক্রি ${fmt(p)} • কেনা ${fmt(i.cost || 0)}${rateSummary ? ` • ${rateSummary}` : ''}</div></div></div><div class="flex"><span class="badge badge-info">স্টক: ${fmtQty(i.qty, i.unitMode)}</span><button type="button" class="info sm" onclick="openEditStockModal('${i.id}')">✏️ এডিট</button><button type="button" class="danger sm" onclick="delStock('${i.id}')">×</button></div></div>`;
+        return `<div class="stock-compact-row"><div class="between"><div class="flex">${thumb}<div><strong>${safeName}</strong> <span class="badge badge-warn">${catNames[i.cat] || i.cat}</span> <span class="${boxBadgeClass(i.box)}">${boxName(i.box)}</span><div class="muted">${i.code || '-'} • স্টক: ${fmtQty(i.qty, i.unitMode)} • বিক্রি ${fmt(price)} • কেনা ${fmt(i.cost)}</div>${rateChips}</div></div><div class="flex"><button type="button" class="ok sm" onclick="addToCart('${i.id}');go('pos');">বিলে</button><button type="button" class="info sm" onclick="openEditStockModal('${i.id}')">এডিট</button><button type="button" class="danger sm" onclick="delItem('${i.id}')">ডিলিট</button></div></div></div>`;
       }).join('') || '<p class="muted">কোনো স্টক নেই</p>';
     }
-    async function delStock(id) { const it = db.items.find(x => x.id === id); if (!it) return; const ok = await requestDeleteWithPin(it.name); if (!ok) return; db.items = db.items.filter(x => x.id !== id); saveDB(); fillSelects(); renderAll(); }
+    async function delItem(id) { const it = db.items.find(x => x.id === id); if (!it) return; const ok = await requestDeleteWithPin(it.name); if (!ok) return; db.items = db.items.filter(x => x.id !== id); saveDB(); fillSelects(); renderAll(); }
 
     function clearBillFilters() { document.getElementById('billDateFilter').value = ''; document.getElementById('billMonthFilter').value = ''; renderBills(); }
     function renderBills() {
       const df = document.getElementById('billDateFilter')?.value || '', mf = document.getElementById('billMonthFilter')?.value || '';
       const list = db.bills.filter(b => (!df || b.date === df) && (!mf || String(b.date || '').startsWith(mf)));
+      const mask = v => privacyHidden ? '••••' : fmt(v);
       const sumTotal = list.reduce((s, b) => s + Number(b.total || 0), 0), sumPaid = list.reduce((s, b) => s + Number(b.paid || 0), 0), sumDue = Math.max(0, sumTotal - sumPaid);
-      document.getElementById('billSummaryBar').textContent = `বিল: ${list.length}টি • মোট: ${fmt(sumTotal)} • জমা: ${fmt(sumPaid)} • বাকি: ${fmt(sumDue)}`;
-      document.getElementById('billList').innerHTML = list.map(b => {
-        const bal = Math.max(0, Number(b.total || 0) - Number(b.paid || 0));
-        const plateMini = b.platePhoto ? `<img class="rsk-plate-img" src="${b.platePhoto}" alt="Plate" onclick="event.stopPropagation();openPhotoPreview(this.src,'গাড়ির নম্বর প্লেট')" />` : '';
-        return `<div class="row-item"><div><strong>#${b.memoNo}</strong> — ${b.cust}${plateMini} <span class="badge ${bal <= 0 ? 'badge-ok' : 'badge-due'}">${bal <= 0 ? 'PAID' : 'DUE ' + fmt(bal)}</span><div class="muted">${b.date} ${b.time || ''} • ${b.payMode === 'ONLINE_UPI' ? 'UPI' : (b.payMode === 'SPLIT' ? 'SPLIT' : 'CASH')}${b.edited ? ' • EDITED' : ''}</div></div><div class="flex"><strong>${fmt(b.total)}</strong><button type="button" class="info sm" onclick="openBillCopy('${b.memoNo}')">কপি / এডিট</button></div></div>`;
-      }).join('') || '<p class="muted">কোনো বিল নেই</p>';
+      document.getElementById('billSummaryBar').textContent = `বিল সংখ্যা: ${list.length} | মোট: ${mask(sumTotal)} | জমা: ${mask(sumPaid)} | বাকি: ${mask(sumDue)}`;
+      document.getElementById('billList').innerHTML = list.map(b => { const bal = Math.max(0, Number(b.total || 0) - Number(b.paid || 0)); const badge = bal <= 0 ? '<span class="badge badge-ok">PAID</span>' : `<span class="badge badge-due">DUE ${mask(bal)}</span>`; return `<div class="row-item"><div><strong>${b.memoNo}</strong> • ${b.cust} ${badge} <span class="badge badge-info">${b.payMode === 'ONLINE_UPI' ? 'UPI' : (b.payMode === 'SPLIT' ? 'SPLIT' : 'CASH')}</span><div class="muted">${b.date} ${b.time || ''} • মোট ${mask(b.total)} • জমা ${mask(b.paid || 0)}</div></div><div class="flex"><button type="button" class="info sm" onclick="openBillCopy('${b.memoNo}')">খুলুন / এডিট</button><button type="button" class="danger sm" onclick="deleteBillByNo('${b.memoNo}')">ডিলিট</button></div></div>`; }).join('') || '<p class="muted">কোনো বিল নেই</p>';
     }
+    async function deleteBillByNo(memoNo) { activeMemoNo = memoNo; await deleteActiveBill(); }
+
+    function printBarcodeSheet() { document.getElementById('printStage').innerHTML = `<div class="sheet">${document.getElementById('labelSheet').innerHTML}</div>`; setTimeout(() => window.print(), 120); }
+    function renderLabels() { const it = db.items.find(x => x.id === document.getElementById('lblSel').value) || db.items[0]; const qty = Math.min(60, Math.max(1, Number(document.getElementById('lblQty').value || 12))); if (!it) return; const price = getEffectiveItemPrice(it); document.getElementById('labelSheet').innerHTML = Array.from({ length: qty }, () => `<div class="sticker"><div style="font-weight:900;color:#9f1239;">${db.settings.shopName || 'Rocky Sticker Ghar'}</div><div>${it.name}</div><div class="bars"></div><div style="font-weight:900;">${it.code || '-'} • ${fmt(price)}</div></div>`).join(''); }
 
     function renderPersonal() {
       const mask = v => privacyHidden ? '••••' : fmt(v);
-      const selMonth = document.getElementById('pMonthFilter')?.value || todayISO().slice(0, 7);
-      const pMonthEl = document.getElementById('pMonthFilter'); if (pMonthEl && !pMonthEl.value) pMonthEl.value = selMonth;
-      const logs = db.personal.logs || [], mLogs = logs.filter(l => String(l.date || '').startsWith(selMonth));
-      const houseLogs = mLogs.filter(l => l.category === 'household'), handLogs = mLogs.filter(l => l.category !== 'household');
-      const mHouse = houseLogs.reduce((s, l) => s + Number(l.amt || 0), 0), mHand = handLogs.reduce((s, l) => s + Number(l.amt || 0), 0);
-      const mLbl = document.getElementById('pMonthLbl'); if (mLbl) mLbl.textContent = `${selMonth} মাসের টোটাল খরচ`;
-      document.getElementById('pMonthTotal').textContent = mask(mHouse + mHand); document.getElementById('pMonthHouse').textContent = mask(mHouse); document.getElementById('pMonthPersonal').textContent = mask(mHand);
-      document.getElementById('pCashVaultMini').textContent = privacyHidden ? '••••' : `${fmt(db.accounts.WALLET_CASH || 0)} / ${fmt(db.accounts.HOME_VAULT || 0)}`;
-      document.getElementById('houseCountBadge').textContent = `${houseLogs.length} এন্ট্রি`; document.getElementById('personalCountBadge').textContent = `${handLogs.length} এন্ট্রি`;
-      document.getElementById('pWallet').textContent = mask(db.accounts.WALLET_CASH || 0); document.getElementById('pVault').textContent = mask(db.accounts.HOME_VAULT || 0);
-      document.getElementById('pHouse').textContent = mask(db.personal.household || 0); document.getElementById('pHand').textContent = mask(db.personal.hand || 0);
-      const byCat = arr => { const map = {}; arr.forEach(l => { const k = l.reason || l.note || 'অন্যান্য'; map[k] = (map[k] || 0) + Number(l.amt || 0); }); return Object.entries(map).sort((a, b) => b[1] - a[1]); };
-      const hCats = byCat(houseLogs), pCats = byCat(handLogs);
-      document.getElementById('houseCategoryBreakdown').innerHTML = hCats.length ? hCats.map(([k, v]) => `<span class="cat-pill">${k}: <strong>${mask(v)}</strong></span>`).join('') : '<span class="muted">এই মাসে সংসার খরচের ভাগ নেই</span>';
-      document.getElementById('personalCategoryBreakdown').innerHTML = pCats.length ? pCats.map(([k, v]) => `<span class="cat-pill">${k}: <strong>${mask(v)}</strong></span>`).join('') : '<span class="muted">এই মাসে পার্সোনাল খরচের ভাগ নেই</span>';
-      const people = ['রকি', 'সোনালী', 'আয়ুষ', 'রোকিয়া', 'সবাই'], pMap = {};
-      people.forEach(p => { pMap[p] = { house: 0, hand: 0 }; });
-      mLogs.forEach(l => { const t = l.tag || (l.category === 'household' ? 'সবাই' : 'রকি'); if (!pMap[t]) pMap[t] = { house: 0, hand: 0 }; if (l.category === 'household') pMap[t].house += Number(l.amt || 0); else pMap[t].hand += Number(l.amt || 0); });
-      document.getElementById('personSummaryGrid').innerHTML = people.map(p => `<div class="metric" style="margin:0;padding:10px;"><small>${p}</small><strong style="font-size:1.15rem;">${mask(pMap[p].house + pMap[p].hand)}</strong><div class="muted" style="font-size:.76rem;">সংসার ${mask(pMap[p].house)} • পার্সোনাল ${mask(pMap[p].hand)}</div></div>`).join('');
-      const allHouse = logs.filter(l => l.category === 'household');
-      document.getElementById('householdLog').innerHTML = allHouse.length ? allHouse.map(l => `<div class="row-item"><div><strong>${l.tag || 'সবাই'} • ${l.note || l.reason || 'সংসার খরচ'}</strong><div class="muted">${l.date} • ${accName(l.src)}</div></div><strong class="rose-txt">${mask(l.amt)}</strong></div>`).join('') : '<p class="muted">কোনো সংসার খরচ নেই</p>';
-      const combined = [...logs.filter(l => l.category !== 'household').map(l => ({ date: l.date, title: `🧍 ${l.tag || 'রকি'} • ${l.note || l.reason || 'পার্সোনাল'}`, sub: accName(l.src), amt: l.amt, isTr: false })), ...(db.transfers || []).map(t => ({ date: t.date, title: `⇄ ${accName(t.fromId)} → ${accName(t.toId)}`, sub: t.note || 'ট্রান্সফার', amt: t.amt, isTr: true }))];
-      document.getElementById('personalLog').innerHTML = combined.length ? combined.map(x => `<div class="row-item"><div><strong>${x.title}</strong><div class="muted">${x.date} • ${x.sub}</div></div><strong class="${x.isTr ? 'ok' : ''}" style="${x.isTr ? '' : 'color:var(--info)'}">${mask(x.amt)}</strong></div>`).join('') : '<p class="muted">কোনো পার্সোনাল খরচ বা ট্রান্সফার নেই</p>';
+      const selMonth = document.getElementById('pMonthFilter')?.value || document.getElementById('boardMonth')?.value || todayISO().slice(0, 7);
+      const pMf = document.getElementById('pMonthFilter'); if (pMf && !pMf.value) pMf.value = selMonth;
+      const allLogs = db.personal.logs || [];
+      const monthLogs = allLogs.filter(l => String(l.date || '').startsWith(selMonth));
+      const mHouse = monthLogs.filter(l => l.category === 'household').reduce((s, l) => s + Number(l.amt || 0), 0);
+      const mHand = monthLogs.filter(l => l.category !== 'household').reduce((s, l) => s + Number(l.amt || 0), 0);
+      const mTotal = mHouse + mHand;
+      const wallet = Number(db.accounts.WALLET_CASH || 0), vault = Number(db.accounts.HOME_VAULT || 0);
+      const hCount = monthLogs.filter(l => l.category === 'household').length, pCount = monthLogs.filter(l => l.category !== 'household').length;
+      if (document.getElementById('pMonthLbl')) document.getElementById('pMonthLbl').textContent = `${selMonth} মাসের টোটাল খরচ`;
+      if (document.getElementById('pMonthTotal')) document.getElementById('pMonthTotal').textContent = mask(mTotal);
+      if (document.getElementById('pMonthHouse')) document.getElementById('pMonthHouse').textContent = mask(mHouse);
+      if (document.getElementById('pMonthPersonal')) document.getElementById('pMonthPersonal').textContent = mask(mHand);
+      if (document.getElementById('pCashVaultMini')) document.getElementById('pCashVaultMini').textContent = privacyHidden ? '••••' : `${fmt(wallet)} / ${fmt(vault)}`;
+      if (document.getElementById('houseCountBadge')) document.getElementById('houseCountBadge').textContent = `${hCount} এন্ট্রি`;
+      if (document.getElementById('personalCountBadge')) document.getElementById('personalCountBadge').textContent = `${pCount} এন্ট্রি`;
+      document.getElementById('pWallet').textContent = mask(wallet); document.getElementById('pVault').textContent = mask(vault);
+      document.getElementById('pHouse').textContent = mask(db.personal.household); document.getElementById('pHand').textContent = mask(db.personal.hand);
+      const buildCatPills = (logs, elId) => { const el = document.getElementById(elId); if (!el) return; const map = {}; logs.forEach(l => { const k = l.reason || 'অন্যান্য'; map[k] = (map[k] || 0) + Number(l.amt || 0); }); const entries = Object.entries(map).sort((a, b) => b[1] - a[1]); el.innerHTML = entries.length ? entries.map(([k, v]) => `<span class="cat-pill">${k}: <strong>${mask(v)}</strong></span>`).join('') : '<span class="muted">এই মাসে কোনো ভাগ নেই</span>'; };
+      buildCatPills(monthLogs.filter(l => l.category === 'household'), 'houseCategoryBreakdown');
+      buildCatPills(monthLogs.filter(l => l.category !== 'household'), 'personalCategoryBreakdown');
+      const pGrid = document.getElementById('personSummaryGrid');
+      if (pGrid) { const people = ['রকি', 'সোনালী', 'আয়ুষ', 'রোকিয়া', 'সবাই']; pGrid.innerHTML = people.map(who => { const sum = monthLogs.filter(l => (l.tag || 'সবাই') === who).reduce((s, l) => s + Number(l.amt || 0), 0); return `<div class="metric" style="margin:0;padding:10px;"><small>${who}</small><strong>${mask(sum)}</strong></div>`; }).join(''); }
+      const hLogs = allLogs.filter(l => l.category === 'household');
+      document.getElementById('householdLog').innerHTML = hLogs.length ? hLogs.map(l => `<div class="row-item"><div><strong>${l.note || 'সংসার খরচ'}</strong> <span class="badge badge-warn">${l.tag || 'সবাই'}</span><div class="muted">${l.date} • ${accName(l.src)}</div></div><strong>${mask(l.amt)}</strong></div>`).join('') : '<p class="muted">কোনো সংসার খরচ নেই</p>';
+      const pLogs = [...allLogs.filter(l => l.category !== 'household').map(l => ({ ...l, kind: 'hand' })), ...(db.transfers || []).map(t => ({ ...t, kind: 'tr' }))].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      document.getElementById('personalLog').innerHTML = pLogs.length ? pLogs.map(l => l.kind === 'tr' ? `<div class="row-item"><div><strong>⇄ ${accName(l.fromId)} → ${accName(l.toId)}</strong><div class="muted">${l.date} • ${l.note || ''}</div></div><strong style="color:var(--info);">${mask(l.amt)}</strong></div>` : `<div class="row-item"><div><strong>${l.note || 'হাত খরচ'}</strong> <span class="badge badge-info">${l.tag || 'রকি'}</span><div class="muted">${l.date} • ${accName(l.src)}</div></div><strong>${mask(l.amt)}</strong></div>`).join('') : '<p class="muted">কোনো পার্সোনাল খরচ নেই</p>';
     }
 
     function renderShopExp() {
-      const mask = v => privacyHidden ? '••••' : fmt(v);
-      const m = document.getElementById('boardMonth')?.value || todayISO().slice(0, 7);
-      const se = (db.shopExpenses || []).filter(x => String(x.date || '').startsWith(m)), ml = (db.machineLogs || []).filter(x => String(x.date || '').startsWith(m));
-      const sum = se.reduce((s, x) => s + Number(x.amt || 0), 0) + ml.reduce((s, x) => s + Number(x.amt || 0), 0);
-      document.getElementById('shopExpMonthSum').textContent = `মাসের খরচ: ${mask(sum)}`;
-      const rows = [...se.map(x => ({ date: x.date, title: `⚡ ${x.type}`, sub: `${accName(x.src)} • ${x.note || ''}`, amt: x.amt })), ...ml.map(x => ({ date: x.date, title: `🖨️ ${x.machine} — ${x.action}`, sub: `${x.amt > 0 ? accName(x.src) + ' • ' : ''}${x.note || ''}`, amt: x.amt }))];
-      document.getElementById('shopExpLog').innerHTML = rows.length ? rows.map(r => `<div class="row-item"><div><strong>${r.title}</strong><div class="muted">${r.date} • ${r.sub}</div></div><strong class="rose-txt">${mask(r.amt)}</strong></div>`).join('') : '<p class="muted">কোনো দোকান খরচ বা মেশিন লগ নেই</p>';
+      const mask = v => privacyHidden ? '••••' : fmt(v); const m = document.getElementById('boardMonth')?.value || todayISO().slice(0, 7);
+      const mSe = (db.shopExpenses || []).filter(x => String(x.date || '').startsWith(m)).reduce((s, x) => s + Number(x.amt || 0), 0);
+      const mMl = (db.machineLogs || []).filter(x => String(x.date || '').startsWith(m)).reduce((s, x) => s + Number(x.amt || 0), 0);
+      document.getElementById('shopExpMonthSum').textContent = `মাসের খরচ: ${mask(mSe + mMl)}`;
+      const rows = [...(db.shopExpenses || []).map(x => ({ ...x, t: 'se' })), ...(db.machineLogs || []).map(x => ({ ...x, t: 'ml' }))].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      document.getElementById('shopExpLog').innerHTML = rows.length ? rows.map(r => r.t === 'se' ? `<div class="row-item"><div><strong>⚡ ${r.type}</strong><div class="muted">${r.date} • ${accName(r.src)} • ${r.note || ''}</div></div><strong class="rose-txt">${mask(r.amt)}</strong></div>` : `<div class="row-item"><div><strong>🖨️ ${r.machine}</strong> <span class="badge badge-warn">${r.action}</span><div class="muted">${r.date} • ${r.note || ''}</div></div><strong>${mask(r.amt)}</strong></div>`).join('') : '<p class="muted">কোনো দোকান খরচ বা মেশিন লগ নেই</p>';
     }
-
-    function renderLabels() {
-      const it = db.items.find(x => x.id === document.getElementById('lblSel').value) || db.items[0], qty = Math.min(60, Math.max(1, Number(document.getElementById('lblQty').value || 12)));
-      if (!it) { document.getElementById('labelSheet').innerHTML = ''; return; }
-      const p = getEffectiveItemPrice(it);
-      document.getElementById('labelSheet').innerHTML = Array.from({ length: qty }, () => `<div class="sticker"><strong>${db.settings.shopName || 'Rocky Sticker Ghar'}</strong><div>${it.name}</div><div class="bars"></div><div>${it.code || 'ROCKY'} • ${fmt(p)}</div></div>`).join('');
-    }
-    function printBarcodeSheet() { renderLabels(); document.getElementById('printStage').innerHTML = `<div class="sheet">${document.getElementById('labelSheet').innerHTML}</div>`; setTimeout(() => window.print(), 120); }
 
     function renderBoard() {
-      const mask = v => privacyHidden ? '••••' : fmt(v);
-      const d = document.getElementById('boardDate')?.value || todayISO(), m = document.getElementById('boardMonth')?.value || d.slice(0, 7);
-      const cash = BOXES.reduce((s, b) => s + Number(db.boxes[b.id] || 0), 0), online = Number(db.onlineTotal || 0);
-      const dayBills = db.bills.filter(b => b.date === d), monthBills = db.bills.filter(b => String(b.date || '').startsWith(m));
-      const daySale = dayBills.reduce((s, b) => s + Number(b.total || 0), 0), monthSale = monthBills.reduce((s, b) => s + Number(b.total || 0), 0), monthDue = monthBills.reduce((s, b) => s + Math.max(0, Number(b.total || 0) - Number(b.paid || 0)), 0);
-      document.getElementById('lblSaleDate').textContent = `বিক্রি (${d})`; document.getElementById('lblMonthSale').textContent = `${m} বিক্রি / বাকি`;
-      document.getElementById('mCash').textContent = mask(cash); document.getElementById('mOnline').textContent = mask(online); document.getElementById('mSale').textContent = mask(daySale);
-      document.getElementById('mMonth').textContent = privacyHidden ? '••••' : `${fmt(monthSale)} / ${fmt(monthDue)}`;
-      let stockSell = 0, stockCost = 0;
-      db.items.forEach(i => { const q = Number(i.qty || 0); stockSell += q * getEffectiveItemPrice(i); stockCost += getItemStockCostTotal(i); });
-      document.getElementById('mStockSell').textContent = mask(stockSell); document.getElementById('mStockCost').textContent = mask(stockCost); document.getElementById('mStockProfit').textContent = mask(stockSell - stockCost);
-      let mCog = 0;
-      monthBills.forEach(b => (b.rows || []).forEach(r => {
-        const it = db.items.find(x => x.id === (r.rollId || r.id));
-        const unitCost = (it && it.unitMode === 'sqft') ? (Number(it.cost || 0) / Math.max(1, Number(it.rollSqIn || 28800))) : Number(r.cost ?? it?.cost ?? 0);
-        mCog += Number(r.deductQty ?? r.qty) * unitCost;
-      }));
-      const mShopExp = (db.shopExpenses || []).filter(x => String(x.date || '').startsWith(m)).reduce((s, x) => s + Number(x.amt || 0), 0) + (db.machineLogs || []).filter(x => String(x.date || '').startsWith(m)).reduce((s, x) => s + Number(x.amt || 0), 0);
-      document.getElementById('mMonthProfit').textContent = mask(monthSale - mCog - mShopExp);
-      document.getElementById('boxCards').innerHTML = BOXES.map(b => { const c = Number(db.boxes[b.id] || 0), u = Number(db.onlineByCounter[b.id] || 0); return `<div class="metric"><small>${b.name}</small><strong class="ok">${mask(c)}</strong><div class="muted" style="margin-top:4px;">অনলাইন (UPI): ${mask(u)}</div></div>`; }).join('');
+      const mask = v => privacyHidden ? '••••' : fmt(v), d = document.getElementById('boardDate')?.value || todayISO(), m = document.getElementById('boardMonth')?.value || d.slice(0, 7);
+      const totalCash = BOXES.reduce((s, b) => s + Number(db.boxes[b.id] || 0), 0), totalOnline = Number(db.onlineTotal || 0);
+      const dayBills = db.bills.filter(b => b.date === d), daySale = dayBills.reduce((s, b) => s + Number(b.total || 0), 0);
+      const monthBills = db.bills.filter(b => String(b.date || '').startsWith(m)), monthSale = monthBills.reduce((s, b) => s + Number(b.total || 0), 0), monthDue = monthBills.reduce((s, b) => s + Math.max(0, Number(b.total || 0) - Number(b.paid || 0)), 0);
+      const stockSell = db.items.reduce((s, i) => s + Number(i.qty || 0) * getEffectiveItemPrice(i), 0), stockCost = db.items.reduce((s, i) => s + getItemStockCostTotal(i), 0);
+      const monthCogs = monthBills.reduce((s, b) => s + (b.rows || []).reduce((rs, r) => rs + Number(r.qty || 0) * Number(r.cost || 0), 0), 0);
+      const monthShopExp = (db.shopExpenses || []).filter(x => String(x.date || '').startsWith(m)).reduce((s, x) => s + Number(x.amt || 0), 0) + (db.machineLogs || []).filter(x => String(x.date || '').startsWith(m)).reduce((s, x) => s + Number(x.amt || 0), 0);
+      const monthPersExp = (db.personal.logs || []).filter(x => String(x.date || '').startsWith(m)).reduce((s, x) => s + Number(x.amt || 0), 0);
+      const monthProfit = monthSale - monthCogs - monthShopExp - monthPersExp;
+      document.getElementById('mCash').textContent = mask(totalCash); document.getElementById('mOnline').textContent = mask(totalOnline);
+      document.getElementById('lblSaleDate').textContent = `${d} দিনের বিক্রি`; document.getElementById('mSale').textContent = mask(daySale);
+      document.getElementById('lblMonthSale').textContent = `${m} বিক্রি / বাকি`; document.getElementById('mMonth').textContent = privacyHidden ? '••••' : `${fmt(monthSale)} / ${fmt(monthDue)}`;
+      document.getElementById('mStockSell').textContent = mask(stockSell); document.getElementById('mStockCost').textContent = mask(stockCost);
+      document.getElementById('mStockProfit').textContent = mask(stockSell - stockCost); document.getElementById('mMonthProfit').textContent = mask(monthProfit);
+      document.getElementById('boxCards').innerHTML = BOXES.map(b => { const c = Number(db.boxes[b.id] || 0), u = Number(db.onlineByCounter?.[b.id] || 0); return `<div class="metric" style="margin:0;"><small>${b.name}</small><strong class="ok">${mask(c)}</strong><div class="muted" style="margin-top:4px;">এই কাউন্টারের UPI: ${mask(u)}</div></div>`; }).join('');
       const accs = [{ id: 'BANK_MAIN', name: 'মেইন ব্যাংক' }, { id: 'BANK_OTHER', name: 'অন্য ব্যাংক' }, { id: 'HOME_VAULT', name: 'ঘরের জমা (সেফ)' }, { id: 'WALLET_CASH', name: 'মানিব্যাগ (পকেট)' }];
-      document.getElementById('accCards').innerHTML = accs.map(a => `<div class="metric"><small>${a.name}</small><strong>${mask(db.accounts[a.id] || 0)}</strong></div>`).join('');
+      document.getElementById('accCards').innerHTML = accs.map(a => `<div class="metric sky" style="margin:0;"><small>${a.name}</small><strong>${mask(db.accounts[a.id] || 0)}</strong></div>`).join('');
       const pBtn = document.getElementById('btnPrivacyBoard'); if (pBtn) pBtn.textContent = privacyHidden ? '👁️ ব্যালেন্স দেখুন' : '🙈 ব্যালেন্স লুকান';
     }
 
     function renderAll() {
-      const topPill = document.getElementById('topStockPill');
-      if (topPill) topPill.textContent = `📦 ${db.items.reduce((s, i) => s + Number(i.qty || 0), 0)}`;
-      const eyeTop = document.getElementById('btnPrivacyTop'); if (eyeTop) eyeTop.textContent = privacyHidden ? '🙈' : '👁️';
-      const barsTop = document.getElementById('btnStockBarsTop'); if (barsTop) barsTop.style.borderColor = db.settings.showStockBars ? 'var(--ok)' : 'var(--line)';
-      renderBoard(); renderPOS(); renderCart(); renderStock(); renderPurchases(); renderBills(); renderPersonal(); renderShopExp(); renderLabels();
+      const pTop = document.getElementById('btnPrivacyTop'); if (pTop) pTop.textContent = privacyHidden ? '🙈' : '👁️';
+      const sTop = document.getElementById('btnStockBarsTop'); if (sTop) sTop.style.opacity = db.settings.showStockBars ? '1' : '.55';
+      const totalQty = db.items.reduce((s, i) => s + Number(i.qty || 0), 0);
+      document.getElementById('topStockPill').textContent = `📦 ${totalQty}`;
+      renderBoard(); renderPOS(); renderCart(); renderStock(); renderPurchases(); renderBills(); renderLabels(); renderPersonal(); renderShopExp();
+      checkZeroRates();
     }
 
-    window.addEventListener('DOMContentLoaded', () => { setTimeout(() => { if (!__gateOpened) forceEnterGate(); }, 180); });
+    setTimeout(() => { if (!__gateOpened) forceEnterGate(); }, 1800);
+    window.addEventListener('DOMContentLoaded', () => { setTimeout(() => { if (!__gateOpened) forceEnterGate(); }, 350); });
   </script>
 </body>
 </html>
