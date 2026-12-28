@@ -1965,5 +1965,628 @@
     setTimeout(() => { if (!__gateOpened) forceEnterGate(); }, 1800);
     window.addEventListener('DOMContentLoaded', () => setTimeout(() => { if (!__gateOpened) forceEnterGate(); }, 350));
   </script>
+<style>
+  #rsgSlimDock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 46px;
+    z-index: 9997;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px 4px;
+    background: rgba(15, 23, 42, 0.96);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  #rsgSlimDock button {
+    height: 32px;
+    padding: 0 2px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #fff;
+    background: #1e293b;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #rsgSlimDock button.d-red    { background: #b91c1c; }
+  #rsgSlimDock button.d-teal   { background: #0f766e; }
+  #rsgSlimDock button.d-amber  { background: #b45309; }
+  #rsgSlimDock button.d-indigo { background: #4338ca; }
+  #rsgSlimDock button.d-blue   { background: #1d4ed8; }
+  #rsgSlimDock button.d-slate  { background: #334155; }
+
+  #rsgSuiteModal .rsg-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  #rsgSuiteModal .rsg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  #rsgSuiteModal input,
+  #rsgSuiteModal select,
+  #rsgSuiteModal textarea {
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #fff;
+    font-family: inherit;
+  }
+  #rsgSuiteModal .rsg-btn {
+    border: 0;
+    border-radius: 6px;
+    padding: 7px 11px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  #rsgSuiteModal .rsg-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+</style>
+
+<div id="rsgSlimDock" aria-label="RSG Control Dock">
+  <button type="button" class="d-red" data-rsg-tab="feed">ফিড</button>
+  <button type="button" class="d-teal" data-rsg-tab="mahajan">মহাজন</button>
+  <button type="button" class="d-amber" data-rsg-tab="family">সংসার</button>
+  <button type="button" class="d-indigo" data-rsg-tab="customer-due">কাস্টমার বাকি</button>
+  <button type="button" data-rsg-tab="orders">অর্ডার</button>
+  <button type="button" data-rsg-tab="shop-exp">দোকান/মেশিন</button>
+  <button type="button" class="d-blue" data-rsg-tab="social-ctrl">সোশ্যাল কন্ট্রোল</button>
+  <button type="button" class="d-slate" id="rsgHideDockBtn">হাইড</button>
+</div>
+
+<div id="rsgSuiteModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.68);">
+  <div style="position:relative;width:100%;height:100%;max-width:1040px;margin:0 auto;background:#f1f5f9;display:flex;flex-direction:column;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:#0f172a;color:#fff;">
+      <strong id="rsgSuiteTitle">RSG মাস্টার কন্ট্রোল সুইট</strong>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" id="rsgExportBtn" class="rsg-btn" style="background:#0f766e;">JSON ব্যাকআপ</button>
+        <button type="button" id="rsgCloseModalBtn" class="rsg-btn" style="background:#dc2626;">বন্ধ</button>
+      </div>
+    </div>
+
+    <iframe id="rsgSuiteFrame" src="" style="display:none;flex:1;width:100%;border:0;background:#fff;"></iframe>
+
+    <div id="rsgSuiteBody" style="display:none;flex:1;overflow:auto;padding:12px;">
+      <div class="rsg-card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button type="button" id="rsgLiveCamBtn" class="rsg-btn" style="background:#0f766e;">📷 ক্যামেরা খুলুন</button>
+        <button type="button" id="rsgGalleryBtn" class="rsg-btn" style="background:#0369a1;">🖼️ গ্যালারি থেকে নিন</button>
+        <input type="file" id="rsgGalleryInput" accept="image/*" style="display:none;" />
+        <input type="file" id="rsgCamFallbackInput" accept="image/*" capture="environment" style="display:none;" />
+        <span id="rsgSuiteMsg" style="font-size:12px;font-weight:700;color:#0f172a;"></span>
+      </div>
+
+      <div id="rsgLiveCamBox" class="rsg-card" style="display:none;">
+        <video id="rsgSuiteVideo" autoplay playsinline style="width:100%;max-height:280px;border-radius:8px;background:#000;object-fit:cover;"></video>
+        <canvas id="rsgSuiteCanvas" style="display:none;"></canvas>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+          <button type="button" id="rsgCapturePhotoBtn" class="rsg-btn" style="background:#15803d;">ছবি তুলে আপলোড</button>
+          <button type="button" id="rsgSwitchCamBtn" class="rsg-btn" style="background:#4338ca;">ফ্রন্ট/ব্যাক</button>
+          <button type="button" id="rsgStopCamBtn" class="rsg-btn" style="background:#dc2626;">ক্যামেরা বন্ধ</button>
+        </div>
+      </div>
+
+      <div id="rsgTabContent"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  if (window.top !== window.self) return;
+
+  const CLOUD_NAME = "cbmns31n";
+  const PRESET = "rsg_unsigned";
+  const FOLDER = "rocky_sticker_ghar";
+  const SUITE_KEY = "rsg_control_suite_v1";
+
+  const ACCOUNTS = [
+    { id: "main_bank", label: "মেইন ব্যাংক অ্যাকাউন্ট" },
+    { id: "other_bank", label: "অন্য ব্যাংক অ্যাকাউন্ট" },
+    { id: "safe_cash", label: "ঘরের জমা (সেফ)" },
+    { id: "wallet_cash", label: "মানিব্যাগ (পকেট)" },
+    { id: "counter_1", label: "১. মেন ক্যাশ" },
+    { id: "counter_2", label: "২. হেলমেট ক্যাশ" },
+    { id: "counter_3", label: "৩. চাবি ক্যাশ" },
+    { id: "counter_4", label: "৪. মোবাইলের স্টিকার ক্যাশ" },
+    { id: "counter_5", label: "৫. জেরক্স প্রিন্ট আউট ক্যাশ" }
+  ];
+  const MEMBERS = ["রকি", "সোনালী", "আয়ুষ", "রোকিয়া", "সংসার (সাধারণ)"];
+  const POST_CATS = ["অফার", "বাইক স্টিকার", "রেডিয়াম", "সাবলিমেশন", "নাম্বার প্লেট", "চাবি/অ্যাক্সেসরিজ"];
+
+  const dock = document.getElementById("rsgSlimDock");
+  const modal = document.getElementById("rsgSuiteModal");
+  const titleEl = document.getElementById("rsgSuiteTitle");
+  const frame = document.getElementById("rsgSuiteFrame");
+  const body = document.getElementById("rsgSuiteBody");
+  const content = document.getElementById("rsgTabContent");
+  const msgEl = document.getElementById("rsgSuiteMsg");
+
+  const liveCamBox = document.getElementById("rsgLiveCamBox");
+  const videoEl = document.getElementById("rsgSuiteVideo");
+  const canvasEl = document.getElementById("rsgSuiteCanvas");
+  const galleryInput = document.getElementById("rsgGalleryInput");
+  const camFallbackInput = document.getElementById("rsgCamFallbackInput");
+
+  let activeTab = "mahajan";
+  let lastUploadedUrl = "";
+  let targetPhotoInputId = "";
+  let mediaStream = null;
+  let facingMode = "environment";
+
+  const today = () => new Date().toISOString().slice(0, 10);
+  const accLabel = (id) => (ACCOUNTS.find(a => a.id === id) || { label: id }).label;
+  const accOptions = (sel) => ACCOUNTS.map(a => `<option value="${a.id}" ${a.id === sel ? "selected" : ""}>${a.label}</option>`).join("");
+
+  function loadDb() {
+    try {
+      const d = JSON.parse(localStorage.getItem(SUITE_KEY)) || {};
+      return {
+        vendors: d.vendors || [],
+        vendorBills: d.vendorBills || [],
+        vendorPayments: d.vendorPayments || [],
+        familyExpenses: d.familyExpenses || [],
+        customerDues: d.customerDues || [],
+        orders: d.orders || [],
+        shopExpenses: d.shopExpenses || [],
+        socialPosts: d.socialPosts || [],
+        appConfig: d.appConfig || {
+          brandName: "রকি স্টিকার ঘর",
+          tagline: "ঘরে ঘরে রকি স্টিকার ঘর — বাইক স্টিকার, রেডিয়াম, চাবি ও প্রিন্টিং",
+          theme: "fb-feed",
+          ctaPhone: "",
+          maintenance: false
+        },
+        accountDeductionLogs: d.accountDeductionLogs || []
+      };
+    } catch {
+      return {
+        vendors: [], vendorBills: [], vendorPayments: [],
+        familyExpenses: [], customerDues: [], orders: [], shopExpenses: [],
+        socialPosts: [],
+        appConfig: { brandName: "রকি স্টিকার ঘর", tagline: "ঘরে ঘরে রকি স্টিকার ঘর", theme: "fb-feed", ctaPhone: "", maintenance: false },
+        accountDeductionLogs: []
+      };
+    }
+  }
+
+  function saveDb(db) {
+    localStorage.setItem(SUITE_KEY, JSON.stringify(db));
+    try {
+      if (window.BroadcastChannel) {
+        const bc = new BroadcastChannel("rsg_second_app_channel");
+        bc.postMessage({ source: "RSG_MASTER_BILLING", type: "RSG_SYNC_ALL", payload: db, at: Date.now() });
+        bc.close();
+      }
+    } catch {}
+  }
+
+  function recordAccountOutflow(db, account, amount, reason) {
+    if (!amount || amount <= 0) return;
+    db.accountDeductionLogs.push({ id: "acc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), account, amount, reason, at: new Date().toISOString() });
+    if (typeof window.RSG_DEDUCT_ACCOUNT === "function") {
+      try { window.RSG_DEDUCT_ACCOUNT(account, amount, reason); } catch {}
+    }
+  }
+
+  async function uploadBlobOrFile(fileOrBlob, filename = "rsg_photo.jpg") {
+    msgEl.textContent = "Cloudinary-তে আপলোড হচ্ছে...";
+    const fd = new FormData();
+    fd.append("file", fileOrBlob, filename);
+    fd.append("upload_preset", PRESET);
+    fd.append("folder", FOLDER);
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, { method: "POST", body: fd });
+    const data = await res.json();
+    if (!res.ok || !data.secure_url) {
+      msgEl.textContent = "আপলোড ব্যর্থ: " + (data.error?.message || "ত্রুটি");
+      return "";
+    }
+    lastUploadedUrl = data.secure_url;
+    if (targetPhotoInputId) {
+      const inp = document.getElementById(targetPhotoInputId);
+      if (inp) inp.value = data.secure_url;
+    }
+    msgEl.textContent = "ছবি আপলোড ও লিংক সেট হয়েছে।";
+    return data.secure_url;
+  }
+
+  function stopCamera() {
+    if (mediaStream) {
+      mediaStream.getTracks().forEach(t => t.stop());
+      mediaStream = null;
+    }
+    liveCamBox.style.display = "none";
+  }
+
+  async function startCamera() {
+    stopCamera();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      camFallbackInput.click();
+      return;
+    }
+    try {
+      mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode }, audio: false });
+      videoEl.srcObject = mediaStream;
+      liveCamBox.style.display = "block";
+      msgEl.textContent = "লাইভ ক্যামেরা চালু হয়েছে।";
+    } catch {
+      camFallbackInput.click();
+    }
+  }
+
+  window.__rsgPickFor = (inputId, mode) => {
+    targetPhotoInputId = inputId;
+    if (mode === "camera") startCamera();
+    else galleryInput.click();
+  };
+
+  function photoButtons(inputId) {
+    return `
+      <div style="display:flex;gap:6px;margin-top:6px;">
+        <button type="button" class="rsg-btn" style="background:#0f766e;" onclick="window.__rsgPickFor('${inputId}','camera')">📷 ক্যামেরা</button>
+        <button type="button" class="rsg-btn" style="background:#0369a1;" onclick="window.__rsgPickFor('${inputId}','gallery')">🖼️ গ্যালারি</button>
+      </div>
+    `;
+  }
+
+  function renderTab() {
+    const db = loadDb();
+
+    if (activeTab === "mahajan") {
+      titleEl.textContent = "মহাজন / হোলসেল খাতা (সীমাহীন)";
+      const vOpts = db.vendors.length
+        ? db.vendors.map(v => `<option value="${v.id}">${v.name} (${v.area || ""})</option>`).join("")
+        : `<option value="">আগে মহাজন যোগ করুন</option>`;
+      content.innerHTML = `
+        <div class="rsg-card">
+          <h3 style="margin:0 0 8px;">নতুন মহাজন যোগ করুন (লিমিট নেই)</h3>
+          <div class="rsg-grid">
+            <input id="vName" placeholder="দোকান / মহাজনের নাম" />
+            <input id="vArea" placeholder="এলাকা (কলকাতা / বহরমপুর)" />
+            <input id="vPhone" placeholder="মোবাইল নম্বর" />
+            <div><input id="vOwner" style="width:100%;box-sizing:border-box;" placeholder="মালিকের ছবি URL" value="${lastUploadedUrl}" />${photoButtons("vOwner")}</div>
+            <div><input id="vBanner" style="width:100%;box-sizing:border-box;" placeholder="ব্যানার ছবি URL" />${photoButtons("vBanner")}</div>
+          </div>
+          <button type="button" id="vSaveBtn" class="rsg-btn" style="background:#0f766e;margin-top:8px;">+ মহাজন সেভ</button>
+        </div>
+        <div class="rsg-card">
+          <h3 style="margin:0 0 8px;">কেনা বিল ও পেমেন্ট (বিক্রি/স্টকে ডাবল যোগ হবে না)</h3>
+          <div class="rsg-grid">
+            <select id="vbVendor">${vOpts}</select>
+            <input id="vbNo" placeholder="বিল নম্বর / তারিখ" />
+            <input id="vbAmt" type="number" placeholder="বিলের মোট টাকা (₹)" />
+            <input id="vbPay" type="number" placeholder="এখন পেমেন্ট (₹)" />
+            <select id="vbAcc">${accOptions("main_bank")}</select>
+          </div>
+          <button type="button" id="vbSaveBtn" class="rsg-btn" style="background:#b91c1c;margin-top:8px;">বিল ও পেমেন্ট রেকর্ড</button>
+        </div>
+        ${db.vendors.map(v => {
+          const billSum = db.vendorBills.filter(x => x.vendorId === v.id).reduce((s, x) => s + x.amount, 0);
+          const paidSum = db.vendorPayments.filter(x => x.vendorId === v.id).reduce((s, x) => s + x.amount, 0);
+          return `<div class="rsg-card" style="display:flex;gap:10px;align-items:center;">
+            <img src="${v.owner || ""}" style="width:46px;height:46px;border-radius:50%;object-fit:cover;background:#e2e8f0;" />
+            <img src="${v.banner || ""}" style="width:82px;height:46px;border-radius:6px;object-fit:cover;background:#e2e8f0;" />
+            <div style="flex:1;font-size:13px;">
+              <strong>${v.name}</strong> — ${v.area || ""} (${v.phone || ""})<br/>
+              বিল: ₹${billSum} • পরিশোধ: ₹${paidSum} • <strong style="color:#b91c1c;">বাকি: ₹${billSum - paidSum}</strong>
+            </div>
+          </div>`;
+        }).join("") || `<div class="rsg-card">কোনো মহাজন নেই।</div>`}
+      `;
+      document.getElementById("vSaveBtn").onclick = () => {
+        const name = document.getElementById("vName").value.trim();
+        if (!name) return;
+        db.vendors.push({
+          id: "v_" + Date.now(), name,
+          area: document.getElementById("vArea").value.trim(),
+          phone: document.getElementById("vPhone").value.trim(),
+          owner: document.getElementById("vOwner").value.trim(),
+          banner: document.getElementById("vBanner").value.trim()
+        });
+        saveDb(db); renderTab();
+      };
+      document.getElementById("vbSaveBtn").onclick = () => {
+        const vendorId = document.getElementById("vbVendor").value;
+        const amount = Number(document.getElementById("vbAmt").value || 0);
+        const pay = Number(document.getElementById("vbPay").value || 0);
+        const account = document.getElementById("vbAcc").value;
+        if (!vendorId || amount <= 0) return;
+        db.vendorBills.push({ id: "vb_" + Date.now(), vendorId, billNo: document.getElementById("vbNo").value.trim(), amount, date: today() });
+        if (pay > 0) {
+          db.vendorPayments.push({ id: "vp_" + Date.now(), vendorId, amount: pay, account, date: today() });
+          recordAccountOutflow(db, account, pay, "মহাজন পেমেন্ট");
+        }
+        saveDb(db); renderTab();
+      };
+    }
+
+    if (activeTab === "family") {
+      titleEl.textContent = "সংসার খাতা (রকি, সোনালী, আয়ুষ, রোকিয়া)";
+      const totalFam = db.familyExpenses.reduce((s, x) => s + x.amount, 0);
+      const byMember = MEMBERS.map(m => `${m}: ₹${db.familyExpenses.filter(x => x.member === m).reduce((s, x) => s + x.amount, 0)}`).join(" • ");
+      content.innerHTML = `
+        <div class="rsg-card">
+          <h3 style="margin:0 0 8px;">দৈনিক / হাতখরচ এন্ট্রি (মোট: ₹${totalFam})</h3>
+          <div style="font-size:12px;margin-bottom:8px;color:#334155;">${byMember}</div>
+          <div class="rsg-grid">
+            <input id="fDate" type="date" value="${today()}" />
+            <select id="fMember">${MEMBERS.map(m => `<option>${m}</option>`).join("")}</select>
+            <input id="fReason" placeholder="খরচের কারণ (বাজার, স্কুল, হাতখরচ)" />
+            <input id="fAmt" type="number" placeholder="টাকা (₹)" />
+            <select id="fAcc">${accOptions("safe_cash")}</select>
+          </div>
+          <button type="button" id="fSaveBtn" class="rsg-btn" style="background:#b45309;margin-top:8px;">সংসার খরচ সেভ</button>
+        </div>
+        ${db.familyExpenses.slice().reverse().map(x => `
+          <div class="rsg-card" style="font-size:13px;">
+            <strong>${x.member}</strong> — ₹${x.amount} (${accLabel(x.account)}) • ${x.date}<br/>
+            <span style="color:#475569;">${x.reason || ""}</span>
+          </div>
+        `).join("") || `<div class="rsg-card">কোনো সংসার খরচ নেই।</div>`}
+      `;
+      document.getElementById("fSaveBtn").onclick = () => {
+        const amount = Number(document.getElementById("fAmt").value || 0);
+        const member = document.getElementById("fMember").value;
+        const account = document.getElementById("fAcc").value;
+        if (amount <= 0) return;
+        db.familyExpenses.push({ id: "f_" + Date.now(), date: document.getElementById("fDate").value || today(), member, reason: document.getElementById("fReason").value.trim(), amount, account });
+        recordAccountOutflow(db, account, amount, "সংসার খরচ: " + member);
+        saveDb(db); renderTab();
+      };
+    }
+
+    if (activeTab === "customer-due") {
+      titleEl.textContent = "কাস্টমার বাকি খাতা (তারিখ, ফোন, গাড়ির নম্বর ও ছবি)";
+      content.innerHTML = `
+        <div class="rsg-card">
+          <h3 style="margin:0 0 8px;">নতুন বাকি এন্ট্রি</h3>
+          <div class="rsg-grid">
+            <input id="cDate" type="date" value="${today()}" />
+            <input id="cName" placeholder="কাস্টমারের নাম ও ঠিকানা" />
+            <input id="cPhone" placeholder="ফোন নম্বর" />
+            <input id="cVehicle" placeholder="গাড়ির নম্বর (যেমন WB-57...)" />
+            <input id="cDue" type="number" placeholder="বাকি টাকা (₹)" />
+            <div><input id="cPhoto" style="width:100%;box-sizing:border-box;" placeholder="কাস্টমারের ছবি URL" value="${lastUploadedUrl}" />${photoButtons("cPhoto")}</div>
+          </div>
+          <button type="button" id="cSaveBtn" class="rsg-btn" style="background:#4338ca;margin-top:8px;">বাকি খাতায় সেভ</button>
+        </div>
+        ${db.customerDues.slice().reverse().map(c => `
+          <div class="rsg-card" style="display:flex;gap:10px;align-items:center;">
+            <img src="${c.photo || ""}" style="width:52px;height:52px;border-radius:8px;object-fit:cover;background:#e2e8f0;" />
+            <div style="flex:1;font-size:13px;">
+              <strong>${c.name}</strong> • গাড়ি: <strong>${c.vehicle || "-"}</strong> • ফোন: ${c.phone || "-"}<br/>
+              তারিখ: ${c.date} • <strong style="color:#b91c1c;">বাকি: ₹${c.due}</strong>
+            </div>
+          </div>
+        `).join("") || `<div class="rsg-card">কোনো বাকি এন্ট্রি নেই।</div>`}
+      `;
+      document.getElementById("cSaveBtn").onclick = () => {
+        const name = document.getElementById("cName").value.trim();
+        const due = Number(document.getElementById("cDue").value || 0);
+        if (!name || due <= 0) return;
+        db.customerDues.push({
+          id: "c_" + Date.now(),
+          date: document.getElementById("cDate").value || today(),
+          name,
+          phone: document.getElementById("cPhone").value.trim(),
+          vehicle: document.getElementById("cVehicle").value.trim(),
+          due,
+          photo: document.getElementById("cPhoto").value.trim()
+        });
+        saveDb(db); renderTab();
+      };
+    }
+
+    if (activeTab === "orders") {
+      titleEl.textContent = "অর্ডার / সাবলিমেশন ও প্রিন্ট ট্র্যাকার";
+      content.innerHTML = `
+        <div class="rsg-card">
+          <div class="rsg-grid">
+            <input id="oTitle" placeholder="কাজ (মগ, গেঞ্জি, কভার, পাসপোর্ট)" />
+            <input id="oCust" placeholder="কাস্টমার / ফোন" />
+            <input id="oAdv" type="number" placeholder="অ্যাডভান্স (₹)" />
+            <select id="oStatus"><option>পেন্ডিং</option><option>রেডি</option><option>ডেলিভার্ড</option></select>
+          </div>
+          <button type="button" id="oSaveBtn" class="rsg-btn" style="background:#0f766e;margin-top:8px;">অর্ডার সেভ</button>
+        </div>
+        ${db.orders.slice().reverse().map(o => `<div class="rsg-card" style="font-size:13px;"><strong>${o.title}</strong> — ${o.cust} • অ্যাডভান্স: ₹${o.adv} • <strong>${o.status}</strong></div>`).join("") || `<div class="rsg-card">কোনো অর্ডার নেই।</div>`}
+      `;
+      document.getElementById("oSaveBtn").onclick = () => {
+        const title = document.getElementById("oTitle").value.trim();
+        if (!title) return;
+        db.orders.push({ id: "o_" + Date.now(), title, cust: document.getElementById("oCust").value.trim(), adv: Number(document.getElementById("oAdv").value || 0), status: document.getElementById("oStatus").value });
+        saveDb(db); renderTab();
+      };
+    }
+
+    if (activeTab === "shop-exp") {
+      titleEl.textContent = "দোকান ও মেশিন খরচ খাতা";
+      content.innerHTML = `
+        <div class="rsg-card">
+          <div class="rsg-grid">
+            <input id="sTitle" placeholder="খরচ (বিদ্যুৎ, ভাড়া, G2Mark, কালি)" />
+            <input id="sAmt" type="number" placeholder="টাকা (₹)" />
+            <select id="sAcc">${accOptions("counter_1")}</select>
+          </div>
+          <button type="button" id="sSaveBtn" class="rsg-btn" style="background:#1e293b;margin-top:8px;">খরচ সেভ</button>
+        </div>
+        ${db.shopExpenses.slice().reverse().map(s => `<div class="rsg-card" style="font-size:13px;"><strong>${s.title}</strong> — ₹${s.amount} (${accLabel(s.account)})</div>`).join("") || `<div class="rsg-card">কোনো দোকান খরচ নেই।</div>`}
+      `;
+      document.getElementById("sSaveBtn").onclick = () => {
+        const title = document.getElementById("sTitle").value.trim();
+        const amount = Number(document.getElementById("sAmt").value || 0);
+        const account = document.getElementById("sAcc").value;
+        if (!title || amount <= 0) return;
+        db.shopExpenses.push({ id: "s_" + Date.now(), title, amount, account, date: today() });
+        recordAccountOutflow(db, account, amount, "দোকান খরচ: " + title);
+        saveDb(db); renderTab();
+      };
+    }
+
+    if (activeTab === "social-ctrl") {
+      titleEl.textContent = "মাস্টার সোশ্যাল কন্ট্রোল (ফেসবুক-মডেল ফিড প্রস্তুতি)";
+      content.innerHTML = `
+        <div class="rsg-card">
+          <h3 style="margin:0 0 8px;">ব্র্যান্ড ও থিম সেটিংস</h3>
+          <div class="rsg-grid">
+            <input id="cfgBrand" value="${db.appConfig.brandName}" placeholder="ব্র্যান্ডের নাম" />
+            <input id="cfgTag" value="${db.appConfig.tagline}" placeholder="স্লোগান" />
+            <input id="cfgPhone" value="${db.appConfig.ctaPhone || ""}" placeholder="WhatsApp / কল নম্বর" />
+          </div>
+          <button type="button" id="cfgSaveBtn" class="rsg-btn" style="background:#1d4ed8;margin-top:8px;">কনফিগ সেভ</button>
+        </div>
+        <div class="rsg-card">
+          <h3 style="margin:0 0 8px;">নতুন পোস্ট তৈরি করুন</h3>
+          <div class="rsg-grid">
+            <select id="pCat">${POST_CATS.map(c => `<option>${c}</option>`).join("")}</select>
+            <input id="pPrice" placeholder="অফার / দাম ট্যাগ (যেমন ₹199)" />
+            <div><input id="pImg" style="width:100%;box-sizing:border-box;" placeholder="ছবির URL" value="${lastUploadedUrl}" />${photoButtons("pImg")}</div>
+          </div>
+          <textarea id="pCap" rows="2" placeholder="ক্যাপশন লিখুন..." style="width:100%;margin-top:8px;box-sizing:border-box;"></textarea>
+          <label style="display:inline-flex;gap:6px;align-items:center;margin-top:6px;font-size:13px;">
+            <input type="checkbox" id="pPin" /> উপরে পিন করে রাখুন
+          </label><br/>
+          <button type="button" id="pPubBtn" class="rsg-btn" style="background:#15803d;margin-top:8px;">পোস্ট পাবলিশ করুন</button>
+        </div>
+        ${db.socialPosts.map(p => `
+          <div class="rsg-card" style="display:flex;gap:10px;align-items:center;">
+            <img src="${p.imageUrl || ""}" style="width:64px;height:64px;border-radius:8px;object-fit:cover;background:#e2e8f0;" />
+            <div style="flex:1;font-size:13px;">
+              <strong>${p.category}</strong> <span class="rsg-badge">${p.status}</span> ${p.pinned ? `<span class="rsg-badge">PINNED</span>` : ``}<br/>
+              ${p.caption || ""} ${p.priceTag ? `• <strong>${p.priceTag}</strong>` : ``}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <button type="button" class="rsg-btn" style="background:#b45309;" onclick="window.__rsgPin('${p.id}')">Pin</button>
+              <button type="button" class="rsg-btn" style="background:#334155;" onclick="window.__rsgHide('${p.id}')">Hide/Show</button>
+              <button type="button" class="rsg-btn" style="background:#dc2626;" onclick="window.__rsgDel('${p.id}')">Delete</button>
+            </div>
+          </div>
+        `).join("") || `<div class="rsg-card">কোনো পোস্ট নেই।</div>`}
+      `;
+      document.getElementById("cfgSaveBtn").onclick = () => {
+        db.appConfig.brandName = document.getElementById("cfgBrand").value.trim() || "রকি স্টিকার ঘর";
+        db.appConfig.tagline = document.getElementById("cfgTag").value.trim();
+        db.appConfig.ctaPhone = document.getElementById("cfgPhone").value.trim();
+        saveDb(db); msgEl.textContent = "ব্র্যান্ড কনফিগ সেভ হয়েছে।";
+      };
+      document.getElementById("pPubBtn").onclick = () => {
+        const caption = document.getElementById("pCap").value.trim();
+        const imageUrl = document.getElementById("pImg").value.trim();
+        if (!caption && !imageUrl) return;
+        db.socialPosts.unshift({
+          id: "post_" + Date.now(),
+          category: document.getElementById("pCat").value,
+          priceTag: document.getElementById("pPrice").value.trim(),
+          imageUrl,
+          caption,
+          pinned: document.getElementById("pPin").checked,
+          status: "live",
+          likes: 0,
+          createdAt: new Date().toISOString()
+        });
+        saveDb(db); renderTab();
+      };
+    }
+  }
+
+  window.__rsgPin = (id) => {
+    const db = loadDb();
+    db.socialPosts = db.socialPosts.map(p => p.id === id ? { ...p, pinned: !p.pinned } : p);
+    saveDb(db); renderTab();
+  };
+  window.__rsgHide = (id) => {
+    const db = loadDb();
+    db.socialPosts = db.socialPosts.map(p => p.id === id ? { ...p, status: p.status === "hidden" ? "live" : "hidden" } : p);
+    saveDb(db); renderTab();
+  };
+  window.__rsgDel = (id) => {
+    const db = loadDb();
+    db.socialPosts = db.socialPosts.filter(p => p.id !== id);
+    saveDb(db); renderTab();
+  };
+
+  function openTab(tab) {
+    stopCamera();
+    activeTab = tab;
+    modal.style.display = "block";
+    if (tab === "feed") {
+      titleEl.textContent = "ডিজাইন ফিড ও আপলোড";
+      body.style.display = "none";
+      frame.style.display = "block";
+      frame.src = "./billing-admin.html";
+      return;
+    }
+    frame.style.display = "none";
+    body.style.display = "block";
+    renderTab();
+  }
+
+  dock.querySelectorAll("button[data-rsg-tab]").forEach(b => b.addEventListener("click", () => openTab(b.dataset.rsgTab)));
+  document.getElementById("rsgLiveCamBtn").addEventListener("click", () => { targetPhotoInputId = targetPhotoInputId || (activeTab === "customer-due" ? "cPhoto" : activeTab === "social-ctrl" ? "pImg" : "vOwner"); startCamera(); });
+  document.getElementById("rsgGalleryBtn").addEventListener("click", () => { targetPhotoInputId = targetPhotoInputId || (activeTab === "customer-due" ? "cPhoto" : activeTab === "social-ctrl" ? "pImg" : "vOwner"); galleryInput.click(); });
+
+  galleryInput.addEventListener("change", async () => {
+    const f = galleryInput.files && galleryInput.files[0];
+    if (!f) return;
+    await uploadBlobOrFile(f, f.name);
+    galleryInput.value = "";
+  });
+
+  camFallbackInput.addEventListener("change", async () => {
+    const f = camFallbackInput.files && camFallbackInput.files[0];
+    if (!f) return;
+    await uploadBlobOrFile(f, f.name);
+    camFallbackInput.value = "";
+  });
+
+  document.getElementById("rsgCapturePhotoBtn").addEventListener("click", () => {
+    if (!videoEl.videoWidth) return;
+    canvasEl.width = videoEl.videoWidth;
+    canvasEl.height = videoEl.videoHeight;
+    canvasEl.getContext("2d").drawImage(videoEl, 0, 0);
+    canvasEl.toBlob(async (blob) => {
+      if (!blob) return;
+      stopCamera();
+      await uploadBlobOrFile(blob, "rsg_cam_" + Date.now() + ".jpg");
+    }, "image/jpeg", 0.88);
+  });
+
+  document.getElementById("rsgSwitchCamBtn").addEventListener("click", () => {
+    facingMode = facingMode === "environment" ? "user" : "environment";
+    startCamera();
+  });
+  document.getElementById("rsgStopCamBtn").addEventListener("click", stopCamera);
+
+  document.getElementById("rsgExportBtn").addEventListener("click", () => {
+    const blob = new Blob([localStorage.getItem(SUITE_KEY) || "{}"], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "rsg_control_suite_backup.json";
+    a.click();
+  });
+  document.getElementById("rsgCloseModalBtn").addEventListener("click", () => { stopCamera(); modal.style.display = "none"; });
+  document.getElementById("rsgHideDockBtn").addEventListener("click", () => { stopCamera(); dock.style.display = "none"; });
+})();
+</script>
+
 </body>
 </html>
