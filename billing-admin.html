@@ -46,6 +46,8 @@
         </select>
 
         <label>ছবির লিংক (HTTPS URL)</label>
+        <input type="file" id="cloudinaryFileInput" accept="image/*" style="margin-top:4px; margin-bottom:6px;" />
+        <button type="button" id="uploadCloudinaryBtn" style="background:#0f766e; margin-bottom:8px;">Cloudinary-তে আপলোড করুন</button>
         <input id="imageUrl" required placeholder="https://..." />
 
         <label>নোট / বিবরণ</label>
@@ -90,6 +92,49 @@
 
     const statusEl = document.getElementById("status");
     const feedList = document.getElementById("feedList");
+
+    const CLOUDINARY_CLOUD_NAME = "cbmns31n";
+    const CLOUDINARY_UPLOAD_PRESET = "rsg_unsigned";
+    const CLOUDINARY_FOLDER = "rocky_sticker_ghar";
+
+    const fileInputEl = document.getElementById("cloudinaryFileInput");
+    const uploadBtnEl = document.getElementById("uploadCloudinaryBtn");
+    const imageUrlEl = document.getElementById("imageUrl");
+
+    uploadBtnEl.addEventListener("click", async () => {
+      const file = fileInputEl.files?.[0];
+      if (!file) {
+        statusEl.textContent = "আগে একটি ছবি সিলেক্ট করুন।";
+        return;
+      }
+
+      uploadBtnEl.disabled = true;
+      statusEl.textContent = "Cloudinary-তে ছবি আপলোড হচ্ছে...";
+
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+        formData.append("folder", CLOUDINARY_FOLDER);
+
+        const res = await fetch(
+          `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+          { method: "POST", body: formData }
+        );
+        const data = await res.json();
+
+        if (!res.ok || !data.secure_url) {
+          throw new Error(data.error?.message || "আপলোড ব্যর্থ হয়েছে");
+        }
+
+        imageUrlEl.value = data.secure_url;
+        statusEl.textContent = "ছবি আপলোড হয়েছে! এবার 'ফিডে প্রকাশ করুন' চাপুন।";
+      } catch (err) {
+        statusEl.textContent = "ত্রুটি: " + err.message;
+      } finally {
+        uploadBtnEl.disabled = false;
+      }
+    });
 
     document.getElementById("postForm").addEventListener("submit", async (e) => {
       e.preventDefault();
