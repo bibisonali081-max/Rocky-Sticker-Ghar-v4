@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSG Admin — Design Feed & Analytics</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f8; color: #111; }
+    header { background: #b91c1c; color: #fff; padding: 14px 16px; font-weight: 700; }
+    .wrap { max-width: 900px; margin: 16px auto; padding: 0 12px; display: grid; gap: 16px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 12px; text-align: center; }
+    .stat b { font-size: 22px; display: block; color: #991b1b; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+    button { background: #15803d; color: #fff; border: 0; padding: 11px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .item { display: flex; gap: 12px; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 12px; }
+    .item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; background: #e2e8f0; }
+    .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #dcfce7; color: #166534; }
+    #status { margin-top: 10px; font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>রকি স্টিকার ঘর — ডিজাইন ফিড ও লাইভ কন্ট্রোল</header>
+  <div class="wrap">
+    <div class="card stats">
+      <div class="stat"><span id="totalDevices">0</span><b>মোট ডিভাইস</b></div>
+      <div class="stat"><span id="liveDevices">0</span><b>এখন লাইভ</b></div>
+      <div class="stat"><span id="totalDesigns">0</span><b>ডিজাইন পোস্ট</b></div>
+    </div>
+
+    <div class="card">
+      <h3>নতুন ডিজাইন পোস্ট করুন</h3>
+      <form id="postForm">
+        <label>ডিজাইনের নাম</label>
+        <input id="title" required placeholder="যেমন: R01 লাল রেডিয়াম বাইক কিট" />
+
+        <label>ক্যাটাগরি</label>
+        <select id="category">
+          <option value="sticker">স্টিকার</option>
+          <option value="radium">রেডিয়াম</option>
+          <option value="key">চাবি</option>
+          <option value="helmet">হেলমেট</option>
+        </select>
+
+        <label>ছবির লিংক (HTTPS URL)</label>
+        <input id="imageUrl" required placeholder="https://..." />
+
+        <label>নোট / বিবরণ</label>
+        <textarea id="note" rows="2" placeholder="কাস্টম সাইজ ও কালারে বানিয়ে দেওয়া হবে"></textarea>
+
+        <div class="row">
+          <input id="madeToOrder" type="checkbox" checked style="width:auto;margin:0;" />
+          <label for="madeToOrder" style="margin:0;">Made to Order (স্টক ০ থাকলেও "অর্ডার দিলে বানিয়ে দেওয়া হবে")</label>
+        </div>
+
+        <div class="row">
+          <button type="submit">ফিডে প্রকাশ করুন</button>
+        </div>
+        <div id="status"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>প্রকাশিত ডিজাইন ও রেটিং</h3>
+      <div id="feedList"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // আপনার Firebase কনফিগ এখানে বসান
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const statusEl = document.getElementById("status");
+    const feedList = document.getElementById("feedList");
+
+    document.getElementById("postForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.textContent = "প্রকাশ হচ্ছে...";
+      try {
+        await addDoc(collection(db, "designs"), {
+          title: document.getElementById("title").value.trim(),
+          category: document.getElementById("category").value,
+          imageUrl: document.getElementById("imageUrl").value.trim(),
+          note: document.getElementById("note").value.trim(),
+          madeToOrder: document.getElementById("madeToOrder").checked,
+          published: true,
+          likeCount: 0,
+          ratingSum: 0,
+          ratingCount: 0,
+          createdAt: serverTimestamp(),
+        });
+        e.target.reset();
+        document.getElementById("madeToOrder").checked = true;
+        statusEl.textContent = "ফিডে প্রকাশিত হয়েছে!";
+      } catch (err) {
+        statusEl.textContent = "ত্রুটি: " + err.message;
+      }
+    });
+
+    onSnapshot(query(collection(db, "designs"), orderBy("createdAt", "desc")), (snap) => {
+      document.getElementById("totalDesigns").textContent = snap.size;
+      feedList.innerHTML = snap.docs.map((doc) => {
+        const d = doc.data();
+        const avg = d.ratingCount ? (d.ratingSum / d.ratingCount).toFixed(1) : "0.0";
+        return `
+          <div class="item">
+            <img src="${d.imageUrl || ""}" alt="" />
+            <div>
+              <div><strong>${d.title || ""}</strong> <span class="badge">${d.madeToOrder ? "বানিয়ে দেওয়া হবে" : "স্টক"}</span></div>
+              <div style="font-size:13px;color:#475569;">ক্যাটাগরি: ${d.category || "-"} • 👍 ${d.likeCount || 0} • ⭐ ${avg} (${d.ratingCount || 0})</div>
+            </div>
+          </div>
+        `;
+      }).join("") || "এখনও কোনো ডিজাইন নেই।";
+    });
+
+    onSnapshot(collection(db, "app_installs"), (snap) => {
+      const now = Date.now();
+      let live = 0;
+      snap.forEach((doc) => {
+        const t = doc.data().lastActiveAt?.toMillis?.() || 0;
+        if (now - t < 3 * 60 * 1000) live++;
+      });
+      document.getElementById("totalDevices").textContent = snap.size;
+      document.getElementById("liveDevices").textContent = live;
+    });
+  </script>
+</body>
+</html>
