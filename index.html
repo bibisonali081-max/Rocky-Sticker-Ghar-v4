@@ -14,6 +14,40 @@
   <div class="wrap" id="appRoot"></div>
   <script>
     const $ = id => document.getElementById(id);
+   // ৪. ৫টি কাউন্টারের স্প্লিট বিল (যেমন ₹১,০০০-এর বিলে ₹৩০০ ক্যাশ + ₹৭০০ অনলাইন)
+    const LEDGER_KEY = 'rsg_core_ledger_v1';
+  const loadLedger = () => {
+    try { return JSON.parse(localStorage.getItem(LEDGER_KEY) || '{}'); }
+    catch { return {}; }
+  };
+  const saveLedger = s => localStorage.setItem(LEDGER_KEY, JSON.stringify(s));
+    function recordSplitBill({ billNo, lines, cashPaid, onlinePaid, counterShares }) {
+    const s = loadLedger();
+    const total = (lines || []).reduce((sum, x) => sum + (Number(x.amount) || 0), 0);
+    const cash = Number(cashPaid) || 0;
+    const online = Number(onlinePaid) || 0;
+    const ratio = total > 0 ? (cash + online) / total : 0;
+
+    Object.entries(counterShares || {}).forEach(([cKey, shareAmt]) => {
+      const amt = Number(shareAmt) || 0;
+      const cashPart = amt * (total > 0 ? cash / total : 0);
+      s.counters[cKey] = (s.counters[cKey] || 0) + cashPart;
+    });
+
+    s.accounts.shop = (s.accounts.shop || 0) + cash + online;
+    s.transfers.push({
+      id: billNo || ('BILL-' + Date.now()),
+      type: 'split_bill',
+      total,
+      cash,
+      online,
+      ratio,
+      at: Date.now()
+    });
+    saveLedger(s);
+    return s;
+  }
+
   </script>
 </body>
 </html>
