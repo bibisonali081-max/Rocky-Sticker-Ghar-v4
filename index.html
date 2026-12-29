@@ -1,393 +1,182 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>রকি স্টিকার ঘর / RSG — প্রথম সেকশন ও বোর্ড সেটআপ</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      padding-bottom: 84px;
-    }
-    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
-
-    /* ২. উপরের টপ বার */
-    .top-bar {
-      position: sticky; top: 0; z-index: 30;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 8px 12px; border-bottom: 1px solid currentColor;
-    }
-    .top-left, .top-right, .top-slots { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand-title { font-weight: 700; font-size: 15px; }
-    .status-pill { font-size: 12px; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; }
-    .extra-slot { width: 28px; height: 28px; border: 1px dashed currentColor; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
-
-    /* ১. বাম দিকের সাইড মেনুবার (ডিফল্টভাবে বন্ধ/লুকানো) */
-    .drawer-backdrop {
-      display: none; position: fixed; inset: 0; z-index: 40;
-    }
-    .drawer-backdrop.open { display: block; }
-    .side-drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 270px; z-index: 50;
-      transform: translateX(-100%); transition: transform 0.2s ease;
-      overflow-y: auto; padding: 12px; border-right: 1px solid currentColor;
-    }
-    .side-drawer.open { transform: translateX(0); }
-    .drawer-item, .btn {
-      width: 100%; text-align: left; padding: 8px 10px; margin-bottom: 6px;
-      border: 1px solid currentColor; border-radius: 6px; cursor: pointer; font-size: 13px;
-    }
-    .btn.inline { width: auto; margin-bottom: 0; }
-    .drawer-home { font-weight: 700; border-width: 2px; }
-
-    /* মূল কন্টেন্ট */
-    .main-content { flex: 1; padding: 12px; max-width: 1280px; width: 100%; margin: 0 auto; }
-    .section-box { border: 1px solid currentColor; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
-    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .banner-box { border: 1px dashed currentColor; border-radius: 8px; padding: 18px; text-align: center; margin-bottom: 14px; }
-
-    /* গ্রিডসমূহ */
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .grid-counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .card { border: 1px solid currentColor; border-radius: 6px; padding: 10px; }
-    .card-label { font-size: 12px; opacity: 0.85; margin-bottom: 4px; }
-    .card-value { font-size: 18px; font-weight: 700; }
-    .card-sub { font-size: 12px; margin-top: 4px; }
-
-    /* কাস্টমাইজেবল শর্টকাট গ্রিড (অটো-রিসাইজ) */
-    .shortcut-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
-      gap: 10px;
-      width: 100%;
-    }
-    .shortcut-tile {
-      border: 1px solid currentColor; border-radius: 6px; padding: 10px 8px;
-      text-align: center; font-size: 12px; position: relative;
-    }
-
-    /* ফিল্টার ও প্রাইভেসি বার */
-    .filter-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-    /* ৬. নিচের ডক বোর্ড (১২টি অপশন, সর্বোচ্চ ২ লাইন, কমপ্যাক্ট হাইট) */
-    .bottom-dock {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around;
-      gap: 4px; padding: 4px 6px; max-height: 76px; overflow-y: auto;
-      border-top: 1px solid currentColor;
-    }
-    .dock-btn {
-      flex: 1 1 78px; max-width: 120px; padding: 5px 4px; font-size: 11px;
-      border: 1px solid currentColor; border-radius: 4px; cursor: pointer;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .dock-btn.active { font-weight: 700; border-width: 2px; }
-
-    .hidden { display: none; }
-    .meta-note { font-size: 12px; opacity: 0.85; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3f7fc">
+<title>RSG | Rocky Sticker Ghar – Business Dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+:root{
+ --bg:#f2f6fb;--surface:#fff;--surface2:#f7faff;--ink:#17263b;--muted:#718096;
+ --line:#e2eaf3;--brand:#c62828;--brand2:#ef4444;--blue:#2878d0;--green:#159b68;
+ --shadow:0 8px 26px rgba(32,61,94,.08);--radius:17px;--font:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',sans-serif;font-size:var(--font)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.topbar{height:66px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 22px;position:sticky;top:0;z-index:30;box-shadow:0 2px 12px #18324b08}
+.brand{display:flex;align-items:center;gap:10px;min-width:235px}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#d62828,#ff7770);display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;box-shadow:0 5px 12px #c6282833}
+.brand strong{display:block;font-size:17px;line-height:1.15}.brand small{font-size:11px;color:var(--muted)}
+.icon-btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:19px}
+.top-spacer{flex:1}.search{width:min(310px,25vw);position:relative}.search input{width:100%;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:10px 13px 10px 38px;outline:none}.search span{position:absolute;left:12px;top:7px;color:var(--muted);font-size:19px}
+.status{display:flex;align-items:center;gap:7px;color:#16865b;font-size:13px;white-space:nowrap}.dot{width:9px;height:9px;border-radius:50%;background:#19b978;box-shadow:0 0 0 4px #19b97820}
+.clock{text-align:right;line-height:1.2;white-space:nowrap}.clock b{display:block;font-size:14px}.clock small{color:var(--muted);font-size:11px}
+.layout{display:flex;min-height:calc(100vh - 66px)}
+.sidebar{width:248px;flex:0 0 248px;background:#fff;border-right:1px solid var(--line);padding:16px 12px 95px;transition:.25s;overflow:hidden}
+.sidebar.collapsed{width:0;flex-basis:0;padding-left:0;padding-right:0;border:0}
+.side-head{padding:5px 10px 15px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.6px}
+.menu{display:grid;gap:5px}.menu button{border:0;background:transparent;text-align:left;color:#42536a;padding:10px 12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:600;white-space:nowrap}
+.menu button .mi{width:23px;text-align:center;font-size:18px}.menu button:hover{background:#f2f6fc;color:var(--brand)}.menu button.active{background:#fff0f0;color:var(--brand);box-shadow:inset 3px 0 var(--brand)}
+.main{flex:1;min-width:0;padding:20px 22px 100px;max-width:1700px;margin:0 auto;width:100%}
+.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:0 0 15px}.welcome h1{font-size:25px;margin:0 0 2px}.welcome p{margin:0;color:var(--muted);font-size:13px}.date-chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:#52647a;font-size:12px;white-space:nowrap}
+.hero{min-height:174px;border-radius:20px;overflow:hidden;position:relative;padding:25px 30px;background:linear-gradient(110deg,#fff 0%,#e8f4ff 58%,#d8edff 100%);border:1px solid #dceaf7;box-shadow:var(--shadow);display:flex;align-items:center}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:6%;top:-125px;background:radial-gradient(circle,#fff9 0%,#70b9ed22 65%,transparent 70%)}
+.hero-copy{position:relative;z-index:2;max-width:720px}.hero h2{font-size:clamp(24px,3vw,39px);margin:0 0 4px;color:#163d68;font-weight:800}.hero h2 span{color:var(--brand)}.hero p{margin:4px 0;color:#48627e;font-size:14px}.tagline{font-weight:600;color:#a5212a!important}.hero-art{position:absolute;right:28px;bottom:10px;font-size:clamp(55px,8vw,100px);opacity:.9;filter:drop-shadow(0 9px 8px #37618b28)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px}.section-title h3{margin:0;font-size:17px}.section-title small{color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:14px 15px;box-shadow:var(--shadow);min-width:0;position:relative;overflow:hidden}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.kpi-label{font-size:12px;color:var(--muted);font-weight:600}.kpi-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:var(--tint);color:var(--accent)}
+.kpi-value{font-size:23px;font-weight:800;margin-top:8px;line-height:1.2}.kpi-note{font-size:11px;color:var(--muted);margin-top:4px}
+.panels{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow);min-width:0}
+.panel h3{font-size:15px;margin:0 0 12px}.legend{display:flex;gap:13px;font-size:11px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.chart{height:150px;display:flex;align-items:flex-end;gap:14px;padding:12px 4px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 36px,#edf2f7 37px)}
+.bar-group{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:5px;position:relative}.bar{width:15px;border-radius:5px 5px 0 0;min-height:3px}.bar.sales{background:#378fe3}.bar.profit{background:#35bd86}.bar-label{position:absolute;bottom:-22px;font-size:10px;color:var(--muted);white-space:nowrap}
+.chart-foot{font-size:11px;color:var(--muted);margin-top:28px}
+.stock-ring-wrap{display:flex;align-items:center;gap:15px;min-height:145px}.ring{width:112px;height:112px;border-radius:50%;background:conic-gradient(#24b77c 0 48%,#3b91e8 48% 100%);display:grid;place-items:center;flex:0 0 auto}.ring:after{content:"স্টক";width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;color:#43556b}.ring-info{font-size:12px;color:#52647a;line-height:1.9}.ring-info b{color:var(--ink);font-size:14px}
+.notice-list{display:grid;gap:9px}.notice{display:flex;gap:9px;align-items:flex-start;background:#f7faff;border:1px solid #edf2f8;border-radius:10px;padding:9px;font-size:12px}.notice span{font-size:16px}.notice small{display:block;color:var(--muted);font-size:10px}
+.cash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cash{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;align-items:center;gap:10px;min-width:0}.cash-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:var(--tint);color:var(--accent);font-size:18px;flex:0 0 auto}.cash strong{display:block;font-size:12px}.cash b{font-size:17px}.cash small{display:block;color:var(--muted);font-size:10px}
+.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick{border:1px solid var(--line);background:#fbfdff;border-radius:12px;padding:11px 5px;text-align:center;color:#34465d;font-size:11px;font-weight:600}.quick span{display:block;font-size:21px;margin-bottom:3px}.quick:hover{border-color:#efb2b2;background:#fff7f7}
+.shortcut-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:9px}.shortcut{border:1px solid var(--line);background:#fbfdff;border-radius:12px;padding:11px 5px;text-align:center;font-size:11px;font-weight:600;color:#40536b}.shortcut span{display:block;font-size:23px;margin-bottom:4px}
+.activity{display:grid;gap:0}.activity-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf1f6;font-size:12px}.activity-row:last-child{border:0}.activity-bullet{width:8px;height:8px;border-radius:50%;background:#4b9be7}.activity-row small{margin-left:auto;color:var(--muted);white-space:nowrap}
+.dock{position:fixed;z-index:25;bottom:0;left:248px;right:0;min-height:61px;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 10px;transition:.25s}
+.dock.full{left:0}.dock button{flex:1;max-width:115px;min-width:0;border:0;background:transparent;border-radius:10px;padding:5px 2px;color:#52647a;font-size:10px;font-weight:600;line-height:1.15}.dock button span{display:block;font-size:19px;margin-bottom:2px}.dock button.active,.dock button:hover{background:#fff0f0;color:var(--brand)}
+.overlay{position:fixed;inset:0;background:#10243b66;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}.modal{background:#fff;border-radius:18px;width:min(560px,100%);max-height:88vh;overflow:auto;box-shadow:0 22px 70px #0d203744;padding:20px}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.modal h2{font-size:19px;margin:0}.close{border:0;background:#f1f4f8;border-radius:9px;width:34px;height:34px;font-size:20px}.setting-group{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}.setting-group h3{font-size:14px;margin:0 0 10px}.field{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0;font-size:12px}.field input[type=color]{width:48px;height:30px;border:0;background:none}.field input[type=range]{width:150px}.field select{border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;color:var(--ink)}.setting-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}.btn{border:0;border-radius:10px;padding:9px 14px;background:var(--brand);color:white;font-weight:600}.btn.secondary{background:#edf2f8;color:#34465d}.toast{position:fixed;right:18px;top:80px;background:#173c60;color:white;padding:11px 16px;border-radius:11px;box-shadow:var(--shadow);z-index:90;display:none;font-size:13px}.toast.show{display:block}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr 1fr}.panels .panel:last-child{grid-column:1/-1}.cash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dock{left:0}.sidebar{position:fixed;z-index:45;top:66px;bottom:0;box-shadow:var(--shadow)}.sidebar.collapsed{transform:translateX(-100%);width:248px;flex-basis:248px;padding:16px 12px 95px}.sidebar:not(.collapsed){transform:translateX(0)}}
+@media(max-width:700px){.topbar{height:58px;padding:0 10px;gap:8px}.brand{min-width:0;flex:1}.brand strong{font-size:14px}.brand small{display:none}.logo{width:34px;height:34px}.search{display:none}.status{font-size:0}.status .dot{font-size:0}.clock b{font-size:12px}.clock small{font-size:9px}.layout{min-height:calc(100vh - 58px)}.sidebar{top:58px}.main{padding:14px 11px 115px}.welcome h1{font-size:21px}.date-chip{display:none}.hero{min-height:145px;padding:18px}.hero-art{right:10px;opacity:.22}.hero-copy{max-width:100%}.hero h2{font-size:25px}.hero p{font-size:12px;max-width:85%}.kpis{gap:8px}.kpi{padding:11px}.kpi-value{font-size:19px}.panels,.lower-grid{grid-template-columns:1fr}.panels .panel:last-child{grid-column:auto}.cash-grid{grid-template-columns:1fr 1fr}.cash{padding:9px;gap:7px}.cash b{font-size:14px}.quick-grid{grid-template-columns:repeat(4,1fr)}.dock{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:4px 5px;min-height:72px}.dock button{max-width:none;font-size:9px;padding:3px 0}.dock button span{font-size:17px}.shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- টপ বার -->
-    <header class="top-bar">
-      <div class="top-left">
-        <button id="drawerToggleBtn" class="btn inline" type="button">☰ মেনু</button>
-        <span class="brand-title">রকি স্টিকার ঘর / RSG</span>
-      </div>
-      <div class="top-right">
-        <span id="syncStatus" class="status-pill">Sync: Ready</span>
-        <span id="onlineStatus" class="status-pill">Online</span>
-        <span id="clockDisplay" class="status-pill">--:--:--</span>
-        <span id="dateDisplay" class="status-pill">--/--/----</span>
-        <div class="top-slots">
-          <span class="extra-slot" title="ভবিষ্যৎ স্লট ১">+1</span>
-          <span class="extra-slot" title="ভবিষ্যৎ স্লট ২">+2</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- সাইড ড্রয়ার ব্যাকড্রপ ও মেনু -->
-    <div id="drawerBackdrop" class="drawer-backdrop"></div>
-    <aside id="sideDrawer" class="side-drawer" aria-label="সাইড মেনুবার">
-      <button id="rsgHomeBtn" class="drawer-item drawer-home" type="button">↺ RSG হোম (রিসেট)</button>
-      <div id="drawerMenuList"></div>
-    </aside>
-
-    <!-- মূল পেজ -->
-    <main class="main-content">
-      <div class="section-head">
-        <div>
-          <h2 id="pageTitle" style="margin:0; font-size:20px;">বোর্ড</h2>
-          <div id="pageHookInfo" class="meta-note">প্রথম ধাপ: লেআউট, প্লেসহোল্ডার ও প্রাইভেসি মাস্কিং হুক প্রস্তুত</div>
-        </div>
-        <div class="filter-group">
-          <button id="addShortcutBtn" class="btn inline" type="button">+ শর্টকাট</button>
-          <button id="removeShortcutBtn" class="btn inline" type="button">- শর্টকাট</button>
-        </div>
-      </div>
-
-      <!-- ব্যানার / স্লাইডার -->
-      <section class="banner-box">
-        <strong>ব্যানার / স্লাইডার জায়গা</strong>
-        <div class="meta-note">রকি স্টিকার ঘর — প্রচারমূলক ব্যানার ও কাজের হাইলাইট স্লট</div>
-      </section>
-
-      <!-- বোর্ড পেজ (ডিফল্ট সক্রিয়) -->
-      <section id="view-board" class="section-box">
-        <div class="filter-bar">
-          <div class="filter-group">
-            <input id="datePicker" type="date" />
-            <button id="todayBtn" class="btn inline" type="button">আজ</button>
-            <button id="yesterdayBtn" class="btn inline" type="button">গতকাল</button>
-            <input id="monthPicker" type="month" />
-          </div>
-          <div class="filter-group">
-            <button id="privacyToggleBtn" class="btn inline" type="button">ব্যালেন্স দেখুন</button>
-          </div>
-        </div>
-
-        <!-- সারসংক্ষেপ কার্ড: ২ সারি × ৪ কলাম = ৮টি কার্ড -->
-        <div class="grid-4">
-          <div class="card" data-hook="total-cash"><div class="card-label">মোট নগদ (৫ কাউন্টার)</div><div class="card-value maskable" data-val="₹42,500">••••</div></div>
-          <div class="card" data-hook="common-upi"><div class="card-label">কমন অনলাইন (UPI)</div><div class="card-value maskable" data-val="₹18,200">••••</div></div>
-          <div class="card" data-hook="day-sales"><div class="card-label">নির্বাচিত দিনের বিক্রি</div><div class="card-value maskable" data-val="₹9,450">••••</div></div>
-          <div class="card" data-hook="month-sales"><div class="card-label">মাসের মোট বিক্রি / বাকি</div><div class="card-value maskable" data-val="₹2,45,000 / ₹12,000">••••</div></div>
-        </div>
-        <div class="grid-4">
-          <div class="card" data-hook="stock-sell"><div class="card-label">বর্তমান স্টক ভ্যালু (বিক্রি)</div><div class="card-value maskable" data-val="₹3,80,000">••••</div></div>
-          <div class="card" data-hook="stock-buy"><div class="card-label">বর্তমান স্টক ভ্যালু (কেনা)</div><div class="card-value maskable" data-val="₹2,65,000">••••</div></div>
-          <div class="card" data-hook="stock-profit"><div class="card-label">সম্ভাব্য স্টক লাভ</div><div class="card-value maskable" data-val="₹1,15,000">••••</div></div>
-          <div class="card" data-hook="month-net-profit"><div class="card-label">মাসের আনুমানিক নিট লাভ</div><div class="card-value maskable" data-val="₹64,000">••••</div></div>
-        </div>
-      </section>
-
-      <!-- মাঝের ৩ কলামের অংশ -->
-      <section class="grid-3">
-        <div class="card"><strong>গ্রাফ প্যানেল</strong><div class="card-sub">বিক্রি ও প্রবণতা চার্ট প্লেসহোল্ডার</div></div>
-        <div class="card"><strong>স্টক ভ্যালু সারসংক্ষেপ</strong><div class="card-sub">ক্যাটাগরিভিত্তিক স্টক সারসংক্ষেপ হুক</div></div>
-        <div class="card"><strong>নোটিস ও আপডেট</strong><div class="card-sub">পিকআপ টোকেন ও সিঙ্ক নোটিস প্লেসহোল্ডার</div></div>
-      </section>
-
-      <!-- ৫টি ক্যাশ কাউন্টার ও কাউন্টার-ভিত্তিক অনলাইন (UPI) -->
-      <section class="section-box">
-        <div class="section-head">
-          <h3 style="margin:0; font-size:16px;">৫টি ক্যাশ কাউন্টার ও কাউন্টার-ভিত্তিক অনলাইন (UPI)</h3>
-          <button id="transferBtn" class="btn inline" type="button">কাউন্টার / ব্যাংক / ঘর ট্রান্সফার</button>
-        </div>
-        <div id="countersGrid" class="grid-counters"></div>
-      </section>
-
-      <!-- ব্যাংক ও ঘরের জমা (প্রাইভেসি লকড) -->
-      <section class="section-box">
-        <div class="section-head">
-          <h3 style="margin:0; font-size:16px;">ব্যাংক ও ঘরের জমা (প্রাইভেসি লকড)</h3>
-          <button id="personalLedgerBtn" class="btn inline" type="button">পার্সোনাল খাতা খুলুন</button>
-        </div>
-        <div id="vaultsGrid" class="grid-4"></div>
-      </section>
-
-      <!-- কাস্টমাইজেবল মেশিন ও সার্ভিস শর্টকাট গ্রিড -->
-      <section class="section-box">
-        <div class="section-head">
-          <h3 style="margin:0; font-size:16px;">মেশিন ও সার্ভিস শর্টকাট গ্রিড</h3>
-          <span id="shortcutCountLabel" class="meta-note"></span>
-        </div>
-        <div id="shortcutGrid" class="shortcut-grid"></div>
-      </section>
-
-      <!-- অন্যান্য পেজের প্লেসহোল্ডার ভিউ -->
-      <section id="view-placeholder" class="section-box hidden">
-        <h3 id="placeholderHeading" style="margin-top:0;"></h3>
-        <p id="placeholderDesc" class="meta-note"></p>
-        <div id="socialControlBox" class="hidden">
-          <p><strong>সোশ্যাল কন্ট্রোল (ডাইরেক্ট আপলোড — URL বক্স নেই):</strong></p>
-          <input id="directMediaInput" type="file" accept="image/*" capture="environment" />
-          <div id="uploadPipelineStatus" class="card-sub">স্ট্যাটাস: প্রস্তুত</div>
-        </div>
-      </section>
-    </main>
-
-    <!-- নিচের ডক বোর্ড (১২টি অপশন: ১–১২) -->
-    <nav id="bottomDock" class="bottom-dock" aria-label="নিচের ডক বোর্ড"></nav>
+<div class="app">
+<header class="topbar">
+ <button class="icon-btn" id="menuToggle" aria-label="মেনু">☰</button>
+ <div class="brand"><div class="logo">RSG</div><div><strong>Rocky Sticker Ghar</strong><small>Business Management System · Foundation</small></div></div>
+ <div class="search"><span>⌕</span><input id="globalSearch" placeholder="পণ্য, বিল বা পেজ খুঁজুন..." /></div>
+ <div class="top-spacer"></div>
+ <div class="status"><i class="dot"></i> সংযোগ প্রস্তুত</div>
+ <div class="clock"><b id="timeNow">--:--</b><small id="dateNow">তারিখ লোড হচ্ছে</small></div>
+ <button class="icon-btn" id="settingsOpen" title="ড্যাশবোর্ড সেটিংস">⚙</button>
+</header>
+<div class="layout">
+<aside class="sidebar collapsed" id="sidebar">
+ <div class="side-head">প্রধান মেনু</div>
+ <nav class="menu" id="sideMenu">
+  <button class="active" data-page="বোর্ড"><span class="mi">▦</span>বোর্ড</button>
+  <button data-page="RSG APP"><span class="mi">📱</span>RSG APP</button>
+  <button data-page="স্টক চেক"><span class="mi">🔎</span>স্টক চেক</button>
+  <button data-page="স্টক এন্ট্রি"><span class="mi">📦</span>স্টক এন্ট্রি</button>
+  <button data-page="রেডিয়াম এন্ট্রি"><span class="mi">✂️</span>রেডিয়াম এন্ট্রি</button>
+  <button data-page="বিলিং"><span class="mi">🧾</span>বিলিং</button>
+  <button data-page="অনলাইন স্টক"><span class="mi">🌐</span>অনলাইন স্টক</button>
+  <button data-page="কেনা খাতা"><span class="mi">📒</span>কেনা খাতা</button>
+  <button data-page="সংসার খরচ"><span class="mi">🏠</span>সংসার খরচ</button>
+  <button data-page="দোকান খরচ"><span class="mi">🧮</span>দোকান খরচ</button>
+  <button data-page="লাভ-ক্ষতি"><span class="mi">📈</span>লাভ-ক্ষতি</button>
+  <button data-page="সেটিংস" id="sideSettings"><span class="mi">⚙️</span>সেটিংস</button>
+  <button data-page="JOON ব্যাকআপ"><span class="mi">☁️</span>JOON ব্যাকআপ</button>
+ </nav>
+</aside>
+<main class="main">
+ <div class="welcome"><div><h1>স্বাগতম, Rocky Sticker Ghar</h1><p>আপনার দোকানের গুরুত্বপূর্ণ কার্যক্রম ও হিসাব এক জায়গায়</p></div><div class="date-chip" id="dateChip">আজকের সারসংক্ষেপ</div></div>
+ <section class="hero">
+  <div class="hero-copy"><h2><span>Rocky</span> Sticker Ghar</h2><p>শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ</p><p class="tagline">আপনার শখ আমাদের সৃজনশীলতা — বাইক থেকে মোবাইল, সব মডিফিকেশন এক ছাদের নিচে।</p></div>
+  <div class="hero-art" aria-hidden="true">🏍️ 🛵</div>
+ </section>
+ <div class="section-title"><h3>ব্যবসার সারসংক্ষেপ</h3><small>লাইভ হিসাব সংযুক্ত হলে প্রকৃত তথ্য দেখাবে</small></div>
+ <section class="kpis">
+  <article class="kpi" style="--tint:#e8f3ff;--accent:#2878d0"><div class="kpi-top"><span class="kpi-label">আজকের মোট বিক্রি</span><span class="kpi-icon">🧾</span></div><div class="kpi-value">—</div><div class="kpi-note">বিলিং ডেটা সংযুক্ত করা বাকি</div></article>
+  <article class="kpi" style="--tint:#e8f8f0;--accent:#159b68"><div class="kpi-top"><span class="kpi-label">আজকের মোট লাভ</span><span class="kpi-icon">📈</span></div><div class="kpi-value">—</div><div class="kpi-note">প্রকৃত ক্রয়মূল্য ও বিক্রির হিসাবের ভিত্তিতে</div></article>
+  <article class="kpi" style="--tint:#fff2e5;--accent:#e28a24"><div class="kpi-top"><span class="kpi-label">আজকের মোট খরচ</span><span class="kpi-icon">💸</span></div><div class="kpi-value">—</div><div class="kpi-note">দোকান ও অন্যান্য খরচের সারসংক্ষেপ</div></article>
+  <article class="kpi" style="--tint:#f1eaff;--accent:#8955c8"><div class="kpi-top"><span class="kpi-label">বর্তমান স্টক মূল্য</span><span class="kpi-icon">📦</span></div><div class="kpi-value">—</div><div class="kpi-note">ক্রয়মূল্যে বর্তমান মজুত</div></article>
+ </section>
+ <div class="section-title"><h3>বিশ্লেষণ ও গুরুত্বপূর্ণ তথ্য</h3><small>ড্যাশবোর্ড প্যানেল</small></div>
+ <section class="panels">
+  <article class="panel"><h3>বিক্রি ও লাভের বিশ্লেষণ</h3><div class="legend"><span><i style="background:#378fe3"></i>বিক্রি</span><span><i style="background:#35bd86"></i>লাভ</span></div>
+   <div class="chart"><div class="bar-group"><i class="bar sales" style="height:45%"></i><i class="bar profit" style="height:28%"></i><small class="bar-label">১ম</small></div><div class="bar-group"><i class="bar sales" style="height:65%"></i><i class="bar profit" style="height:38%"></i><small class="bar-label">২য়</small></div><div class="bar-group"><i class="bar sales" style="height:53%"></i><i class="bar profit" style="height:32%"></i><small class="bar-label">৩য়</small></div><div class="bar-group"><i class="bar sales" style="height:78%"></i><i class="bar profit" style="height:48%"></i><small class="bar-label">৪র্থ</small></div><div class="bar-group"><i class="bar sales" style="height:60%"></i><i class="bar profit" style="height:40%"></i><small class="bar-label">৫ম</small></div></div>
+   <div class="chart-foot">এটি কেবল চার্টের নকশার নমুনা; প্রকৃত ডেটা যুক্ত না হওয়া পর্যন্ত হিসাব হিসেবে ব্যবহারযোগ্য নয়।</div>
+  </article>
+  <article class="panel"><h3>স্টক ভ্যালু সারসংক্ষেপ</h3><div class="stock-ring-wrap"><div class="ring"></div><div class="ring-info">ক্রয়মূল্য<br><b>—</b><br>সম্ভাব্য বিক্রয়মূল্য<br><b>—</b></div></div><div class="chart-foot">স্টক ডেটাবেস সংযুক্ত হলে চার্ট স্বয়ংক্রিয়ভাবে আপডেট হবে।</div></article>
+  <article class="panel"><h3>নোটিস ও আপডেট</h3><div class="notice-list"><div class="notice"><span>🔔</span><div>কম স্টকের সতর্কতা<small>স্টক ডেটা যুক্ত হলে এখানে দেখাবে</small></div></div><div class="notice"><span>☁️</span><div>ব্যাকআপ ও সিঙ্ক<small>সিঙ্কের প্রকৃত অবস্থা এখানে দেখাবে</small></div></div><div class="notice"><span>🛡️</span><div>নিরাপত্তা ও হিসাব<small>গুরুত্বপূর্ণ পরিবর্তনের নোটিস এখানে থাকবে</small></div></div></div></article>
+ </section>
+ <div class="section-title"><h3>ক্যাশ বক্স ও অনলাইন পেমেন্ট</h3><small>ছয়টি আলাদা হিসাব</small></div>
+ <section class="cash-grid">
+  <div class="cash" style="--tint:#e8f3ff;--accent:#2878d0"><div class="cash-icon">💼</div><div><strong>Main Cash Box</strong><b>—</b><small>বর্তমান ব্যালেন্স</small></div></div>
+  <div class="cash" style="--tint:#e9f8f1;--accent:#159b68"><div class="cash-icon">📱</div><div><strong>Mobile Box</strong><b>—</b><small>বর্তমান ব্যালেন্স</small></div></div>
+  <div class="cash" style="--tint:#fff4e8;--accent:#d88726"><div class="cash-icon">🖨️</div><div><strong>Xerox & Photo Box</strong><b>—</b><small>বর্তমান ব্যালেন্স</small></div></div>
+  <div class="cash" style="--tint:#f1eaff;--accent:#8955c8"><div class="cash-icon">🔑</div><div><strong>Key Box</strong><b>—</b><small>বর্তমান ব্যালেন্স</small></div></div>
+  <div class="cash" style="--tint:#fff0f0;--accent:#c62828"><div class="cash-icon">🧰</div><div><strong>Helmet & Tool Box</strong><b>—</b><small>বর্তমান ব্যালেন্স</small></div></div>
+  <div class="cash" style="--tint:#e8f7ff;--accent:#1689b9"><div class="cash-icon">💳</div><div><strong>Online / UPI</strong><b>—</b><small>বর্তমান ব্যালেন্স</small></div></div>
+ </section>
+ <div class="lower-grid">
+  <section><div class="section-title"><h3>দ্রুত কাজ</h3><small>Quick Actions</small></div><div class="panel"><div class="quick-grid"><button class="quick" data-page="বিলিং"><span>🧾</span>নতুন বিল</button><button class="quick" data-page="স্টক এন্ট্রি"><span>📦</span>পণ্য যোগ</button><button class="quick" data-page="কেনা খাতা"><span>📒</span>কেনার হিসাব</button><button class="quick" data-page="দোকান খরচ"><span>💸</span>খরচ যোগ</button><button class="quick" data-page="স্টক চেক"><span>🔎</span>স্টক খোঁজ</button><button class="quick" data-page="লাভ-ক্ষতি"><span>📊</span>রিপোর্ট</button><button class="quick" data-page="বোর্ড"><span>💰</span>ক্যাশ হিসাব</button><button class="quick" data-page="JOON ব্যাকআপ"><span>☁️</span>ব্যাকআপ</button></div></div></section>
+  <section><div class="section-title"><h3>মেশিন ও পরিষেবা শর্টকাট</h3><small>নমুনা বিন্যাস</small></div><div class="panel"><div class="shortcut-grid" id="shortcutGrid"><button class="shortcut"><span>✂️</span>রেডিয়াম কাটিং</button><button class="shortcut"><span>🏍️</span>বাইক স্টিকার</button><button class="shortcut"><span>🔑</span>চাবি তৈরি</button><button class="shortcut"><span>📱</span>মোবাইল স্টিকার</button><button class="shortcut"><span>🖨️</span>প্রিন্টার</button><button class="shortcut"><span>📄</span>ল্যামিনেশন</button></div></div></section>
+ </div>
+ <div class="section-title"><h3>সাম্প্রতিক কার্যক্রম</h3><small>Recent Activity</small></div>
+ <section class="panel activity"><div class="activity-row"><i class="activity-bullet"></i>সাম্প্রতিক কার্যক্রমের তালিকা ডেটাবেস যুক্ত হলে এখানে দেখা যাবে।<small>অপেক্ষমাণ</small></div><div class="activity-row"><i class="activity-bullet"></i>হিসাব সংশোধনের ইতিহাস আলাদাভাবে সংরক্ষণ করা হবে।<small>অডিট লগ</small></div></section>
+</main>
+</div>
+<nav class="dock" id="dock">
+ <button class="active" data-page="বোর্ড"><span>▦</span>বোর্ড</button><button data-page="RSG APP"><span>📱</span>RSG APP</button><button data-page="স্টক"><span>📦</span>স্টক</button><button data-page="স্টক চেক"><span>🔎</span>স্টক চেক</button><button data-page="স্টক এন্ট্রি"><span>➕</span>স্টক এন্ট্রি</button><button data-page="রেডিয়াম এন্ট্রি"><span>✂️</span>রেডিয়াম</button><button data-page="বিলিং"><span>🧾</span>বিলিং</button><button data-page="অনলাইন স্টক"><span>🌐</span>অনলাইন স্টক</button><button data-page="কেনা খাতা"><span>📒</span>কেনা খাতা</button><button data-page="সংসার খরচ"><span>🏠</span>সংসার</button><button data-page="দোকান খরচ"><span>🧮</span>দোকান খরচ</button><button data-page="লাভ-ক্ষতি"><span>📈</span>লাভ-ক্ষতি</button>
+</nav>
+</div>
+<div class="overlay" id="settingsModal">
+ <div class="modal">
+  <div class="modal-head"><h2>⚙️ ড্যাশবোর্ড কাস্টমাইজেশন</h2><button class="close" id="settingsClose">×</button></div>
+  <p style="font-size:12px;color:#718096;margin:0">এখানকার পরিবর্তন এই ব্রাউজার/ডিভাইসে সংরক্ষিত থাকবে।</p>
+  <div class="setting-group"><h3>রঙ ও চেহারা</h3>
+   <label class="field">পেজের ব্যাকগ্রাউন্ড <input type="color" id="bgColor" value="#f2f6fb"></label>
+   <label class="field">কার্ডের ব্যাকগ্রাউন্ড <input type="color" id="surfaceColor" value="#ffffff"></label>
+   <label class="field">প্রধান লেখা <input type="color" id="inkColor" value="#17263b"></label>
+   <label class="field">ব্র্যান্ডের রং <input type="color" id="brandColor" value="#c62828"></label>
+   <label class="field">ফন্টের আকার <input type="range" id="fontSize" min="14" max="19" value="16"></label>
   </div>
-
-  <script>
-    const MENU_ITEMS = [
-      'বোর্ড', 'RSG APP', 'স্টক', 'স্টক চেক', 'স্টক এন্ট্রি',
-      'রেডিয়াম এন্ট্রি', 'বিলিং', 'অনলাইন স্টক', 'কেনা খাতা',
-      'সংসার খরচ', 'দোকান খরচ', 'লাভ ক্ষতি', 'সেটিংস', 'JOON ব্যাকআপ'
-    ];
-    const DOCK_ITEMS = MENU_ITEMS.slice(0, 12); // RSG হোম, সেটিংস, JOON ব্যাকআপ বাদ
-
-    const COUNTERS = [
-      { name: '১. মেন ক্যাশ', cash: '₹15,000', upi: '••••' },
-      { name: '২. হেলমেট ক্যাশ', cash: '₹7,200', upi: '••••' },
-      { name: '৩. চাবি ক্যাশ', cash: '₹5,400', upi: '••••' },
-      { name: '৪. মোবাইলের স্টিকার ক্যাশ', cash: '₹8,900', upi: '••••' },
-      { name: '৫. জেরক্স প্রিন্ট আউট ক্যাশ', cash: '₹6,000', upi: '••••' }
-    ];
-
-    const VAULTS = [
-      { name: 'মেইন ব্যাংক অ্যাকাউন্ট', val: '₹1,25,000' },
-      { name: 'অন্য ব্যাংক অ্যাকাউন্ট', val: '₹40,000' },
-      { name: 'ঘরের জমা (সেফ)', val: '₹32,000' },
-      { name: 'মানিব্যাগ (পকেট)', val: '₹3,500' }
-    ];
-
-    let shortcuts = [
-      'বাইক স্টিকার মেশিন', 'হেলমেট স্টিকার', 'বাইকের চাবি কাটিং',
-      'মোবাইল স্কিন কাটিং', 'প্রিন্টার / জেরক্স', 'ল্যামিনেশন',
-      'নাম্বার প্লেট পাঞ্চ', 'LED / ফগ লাইট'
-    ];
-
-    let activePage = 'বোর্ড';
-    let balanceVisible = false;
-
-    const drawer = document.getElementById('sideDrawer');
-    const backdrop = document.getElementById('drawerBackdrop');
-
-    function setDrawer(open) {
-      drawer.classList.toggle('open', open);
-      backdrop.classList.toggle('open', open);
-    }
-
-    function renderMenus() {
-      const drawerList = document.getElementById('drawerMenuList');
-      drawerList.innerHTML = '';
-      MENU_ITEMS.forEach((label, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'drawer-item';
-        btn.textContent = `${idx + 1}. ${label}`;
-        btn.onclick = () => { navigateTo(label); setDrawer(false); };
-        drawerList.appendChild(btn);
-      });
-
-      const dock = document.getElementById('bottomDock');
-      dock.innerHTML = '';
-      DOCK_ITEMS.forEach((label) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `dock-btn ${activePage === label ? 'active' : ''}`;
-        btn.textContent = label;
-        btn.onclick = () => navigateTo(label);
-        dock.appendChild(btn);
-      });
-    }
-
-    function renderCountersAndVaults() {
-      const cGrid = document.getElementById('countersGrid');
-      cGrid.innerHTML = COUNTERS.map(c => `
-        <div class="card">
-          <div class="card-label">${c.name}</div>
-          <div class="card-value maskable" data-val="${c.cash}">${balanceVisible ? c.cash : '••••'}</div>
-          <div class="card-sub">UPI: ${balanceVisible ? 'LIVE' : c.upi}</div>
-        </div>
-      `).join('');
-
-      const vGrid = document.getElementById('vaultsGrid');
-      vGrid.innerHTML = VAULTS.map(v => `
-        <div class="card">
-          <div class="card-label">${v.name}</div>
-          <div class="card-value maskable" data-val="${v.val}">${balanceVisible ? v.val : '••••'}</div>
-        </div>
-      `).join('');
-
-      document.querySelectorAll('#view-board .maskable').forEach(el => {
-        el.textContent = balanceVisible ? el.dataset.val : '••••';
-      });
-    }
-
-    function renderShortcuts() {
-      const grid = document.getElementById('shortcutGrid');
-      grid.innerHTML = shortcuts.map(name => `<div class="shortcut-tile">${name}</div>`).join('');
-      document.getElementById('shortcutCountLabel').textContent = `মোট আইকন: ${shortcuts.length} (অটো-রিসাইজ সক্রিয়)`;
-    }
-
-    function navigateTo(pageName) {
-      activePage = pageName;
-      document.getElementById('pageTitle').textContent = pageName;
-      const isBoard = pageName === 'বোর্ড';
-      document.getElementById('view-board').classList.toggle('hidden', !isBoard);
-      const placeholder = document.getElementById('view-placeholder');
-      placeholder.classList.toggle('hidden', isBoard);
-
-      if (!isBoard) {
-        document.getElementById('placeholderHeading').textContent = `${pageName} — কাঠামো ও হুক`;
-        document.getElementById('placeholderDesc').textContent =
-          pageName === 'RSG APP'
-            ? 'শো-কেস + পিকআপ টোকেন/বুকিং + ঘরে ঘরে লাইভ ফিড (কোনো পেমেন্ট গেটওয়ে নেই)।'
-            : 'প্রথম ধাপের প্লেসহোল্ডার পেজ; বিস্তারিত হিসাব ও লজিক পরবর্তী ধাপে যুক্ত হবে।';
-        document.getElementById('socialControlBox').classList.toggle('hidden', pageName !== 'বিলিং');
-      }
-      renderMenus();
-    }
-
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('clockDisplay').textContent = now.toLocaleTimeString('bn-BD');
-      document.getElementById('dateDisplay').textContent = now.toLocaleDateString('bn-BD');
-      document.getElementById('onlineStatus').textContent = navigator.onLine ? 'Online' : 'Offline';
-    }
-
-    // ইভেন্টসমূহ
-    document.getElementById('drawerToggleBtn').onclick = () => setDrawer(!drawer.classList.contains('open'));
-    backdrop.onclick = () => setDrawer(false);
-    document.getElementById('rsgHomeBtn').onclick = () => {
-      balanceVisible = false;
-      document.getElementById('privacyToggleBtn').textContent = 'ব্যালেন্স দেখুন';
-      navigateTo('বোর্ড');
-      renderCountersAndVaults();
-      setDrawer(false);
-    };
-
-    document.getElementById('privacyToggleBtn').onclick = (e) => {
-      balanceVisible = !balanceVisible;
-      e.target.textContent = balanceVisible ? 'ব্যালেন্স লুকান' : 'ব্যালেন্স দেখুন';
-      renderCountersAndVaults();
-    };
-
-    document.getElementById('addShortcutBtn').onclick = () => {
-      shortcuts.push(`কাস্টম আইকন ${shortcuts.length + 1}`);
-      renderShortcuts();
-    };
-    document.getElementById('removeShortcutBtn').onclick = () => {
-      if (shortcuts.length > 1) { shortcuts.pop(); renderShortcuts(); }
-    };
-
-    const datePicker = document.getElementById('datePicker');
-    const monthPicker = document.getElementById('monthPicker');
-    const todayStr = new Date().toISOString().slice(0, 10);
-    datePicker.value = todayStr;
-    monthPicker.value = todayStr.slice(0, 7);
-
-    document.getElementById('todayBtn').onclick = () => { datePicker.value = new Date().toISOString().slice(0, 10); };
-    document.getElementById('yesterdayBtn').onclick = () => {
-      const d = new Date(); d.setDate(d.getDate() - 1);
-      datePicker.value = d.toISOString().slice(0, 10);
-    };
-
-    document.getElementById('transferBtn').onclick = () => alert('হুক: কাউন্টার / ব্যাংক / ঘর ট্রান্সফার মডাল');
-    document.getElementById('personalLedgerBtn').onclick = () => alert('হুক: পার্সোনাল খাতা (পিন/বায়োমেট্রিক লক)');
-
-    document.getElementById('directMediaInput').onchange = (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const statusEl = document.getElementById('uploadPipelineStatus');
-      statusEl.textContent = `স্ট্যাটাস: আপলোড হচ্ছে (${file.name}) → সার্ভারে সেভ → অ্যাপে লাইভ (হুক)`;
-    };
-
-    // ইনিশিয়ালাইজেশন
-    renderMenus();
-    renderCountersAndVaults();
-    renderShortcuts();
-    updateClock();
-    setInterval(updateClock, 1000);
-  </script>
+  <div class="setting-group"><h3>ড্যাশবোর্ডের বিন্যাস</h3>
+   <label class="field">সারসংক্ষেপ কার্ডের কলাম <select id="kpiCols"><option value="4">৪টি</option><option value="3">৩টি</option><option value="2">২টি</option></select></label>
+   <label class="field">বাম মেনু শুরুতে খোলা থাকবে <input type="checkbox" id="drawerDefault"></label>
+   <label class="field">ব্যানার দেখান <input type="checkbox" id="bannerVisible" checked></label>
+  </div>
+  <div class="setting-actions"><button class="btn secondary" id="resetSettings">ডিফল্টে ফেরত</button><button class="btn" id="saveSettings">পরিবর্তন সংরক্ষণ</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const sidebar=$('#sidebar'),dock=$('#dock');
+function updateClock(){const d=new Date();$('#timeNow').textContent=d.toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});$('#dateNow').textContent=d.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});$('#dateChip').textContent=d.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'});}
+updateClock();setInterval(updateClock,30000);
+function toggleMenu(){sidebar.classList.toggle('collapsed');dock.classList.toggle('full',sidebar.classList.contains('collapsed'))}
+$('#menuToggle').addEventListener('click',toggleMenu);
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function goPage(name){if(name==='সেটিংস'){openSettings();return}if(name==='বোর্ড'||name==='RSG Home'){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page==='বোর্ড'));toast('মূল বোর্ডে আছেন');return}toast(name+' বিভাগটি পরবর্তী ধাপে যুক্ত হবে।');document.querySelectorAll('#sideMenu button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>goPage(b.dataset.page)));
+$('#sideSettings').addEventListener('click',openSettings);
+$('#settingsOpen').addEventListener('click',openSettings);
+function openSettings(){$('#settingsModal').classList.add('show')}
+function closeSettings(){$('#settingsModal').classList.remove('show')}
+$('#settingsClose').addEventListener('click',closeSettings);
+$('#settingsModal').addEventListener('click',e=>{if(e.target===$('#settingsModal'))closeSettings()});
+const defaults={bg:'#f2f6fb',surface:'#ffffff',ink:'#17263b',brand:'#c62828',font:16,kpi:4,drawer:false,banner:true};
+function applySettings(s){const r=document.documentElement.style;r.setProperty('--bg',s.bg);r.setProperty('--surface',s.surface);r.setProperty('--ink',s.ink);r.setProperty('--brand',s.brand);r.setProperty('--font',s.font+'px');$('.kpis').style.gridTemplateColumns=`repeat(${s.kpi},minmax(0,1fr))`;document.querySelector('.hero').style.display=s.banner?'flex':'none';$('#bgColor').value=s.bg;$('#surfaceColor').value=s.surface;$('#inkColor').value=s.ink;$('#brandColor').value=s.brand;$('#fontSize').value=s.font;$('#kpiCols').value=s.kpi;$('#drawerDefault').checked=s.drawer;$('#bannerVisible').checked=s.banner}
+function readSettings(){return{bg:$('#bgColor').value,surface:$('#surfaceColor').value,ink:$('#inkColor').value,brand:$('#brandColor').value,font:Number($('#fontSize').value),kpi:Number($('#kpiCols').value),drawer:$('#drawerDefault').checked,banner:$('#bannerVisible').checked}}
+let saved;try{saved=JSON.parse(localStorage.getItem('rsg_dashboard_settings')||'null')}catch(e){saved=null}
+applySettings({...defaults,...(saved||{})});
+$('#saveSettings').addEventListener('click',()=>{const s=readSettings();applySettings(s);localStorage.setItem('rsg_dashboard_settings',JSON.stringify(s));sidebar.classList.toggle('collapsed',!s.drawer);dock.classList.toggle('full',!s.drawer);closeSettings();toast('ড্যাশবোর্ডের সেটিংস সংরক্ষণ হয়েছে')});
+$('#resetSettings').addEventListener('click',()=>{localStorage.removeItem('rsg_dashboard_settings');applySettings(defaults);sidebar.classList.add('collapsed');dock.classList.add('full');toast('ডিফল্ট ডিজাইন ফিরিয়ে আনা হয়েছে')});
+$('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())toast('সার্চ ব্যবস্থা ডেটাবেস যুক্ত হলে চালু হবে।')});
+</script>
 </body>
 </html>
