@@ -1642,6 +1642,61 @@
     galleryInput.addEventListener("change", async () => { const f = galleryInput.files?.[0]; if (f) await uploadBlobOrFile(f, f.name); galleryInput.value = ""; });
     camFallbackInput.addEventListener("change", async () => { const f = camFallbackInput.files?.[0]; if (f) await uploadBlobOrFile(f, f.name); camFallbackInput.value = ""; });
   })();
-  </script>
+  </script> 
+  async function pushSocialFeedToFirestore(suiteState, showToast = false) {
+  if (!suiteState) return false;
+  const shopId = (typeof activeShopId === "function" ? activeShopId() : "rocky-sticker-ghar-v4");
+  const projectId = (typeof FIREBASE_PROJECT !== "undefined" ? FIREBASE_PROJECT : "rocky-sticker-ghar");
+  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/shops/${encodeURIComponent(shopId)}/social_feed/posts`;
+  const payload = {
+    fields: {
+      socialPostsJson: { stringValue: JSON.stringify(suiteState.socialPosts || []) },
+      appConfigJson: { stringValue: JSON.stringify(suiteState.appConfig || {}) },
+      updatedAt: { stringValue: new Date().toISOString() }
+    }
+  };
+
+  if (!navigator.onLine) {
+    localStorage.setItem("rsg_social_push_queue", JSON.stringify(payload));
+    if (showToast && typeof toast === "function") toast("অফলাইন—পোস্ট কিউতে রাখা হয়েছে");
+    return false;
+  }
+
+  try {
+    const res = await fetch(url, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      console.error("Social push failed:", res.status, errText);
+      localStorage.setItem("rsg_social_push_queue", JSON.stringify(payload));
+      if (showToast && typeof toast === "function") toast(`পুশ ব্যর্থ (HTTP ${res.status})`);
+      return false;
+    }
+    localStorage.removeItem("rsg_social_push_queue");
+    if (showToast && typeof toast === "function") toast("সোশ্যাল ফিড ক্লাউডে পুশ হয়েছে");
+    return true;
+  } catch (e) {
+    console.error("Social push error:", e);
+    localStorage.setItem("rsg_social_push_queue", JSON.stringify(payload));
+    if (showToast && typeof toast === "function") toast("নেটওয়ার্ক সমস্যায় পুশ হয়নি");
+    return false;
+  }
+}
+
+window.addEventListener("online", () => {
+  const queued = localStorage.getItem("rsg_social_push_queue");
+  if (!queued) return;
+  try {
+    const parsed = JSON.parse(queued);
+    const state = {
+      socialPosts: JSON.parse(parsed?.fields?.socialPostsJson?.stringValue || "[]"),
+      appConfig: JSON.parse(parsed?.fields?.appConfigJson?.stringValue || "{}")
+    };
+    pushSocialFeedToFirestore(state, true);
+  } catch (_) {}
+});
 </body>
 </html>
