@@ -3,180 +3,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f3f7fc">
-<title>RSG | Rocky Sticker Ghar – Business Dashboard</title>
+<meta name="theme-color" content="#f5f8fc">
+<title>RSG – Rocky Sticker Ghar | Custom Dashboard</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
-:root{
- --bg:#f2f6fb;--surface:#fff;--surface2:#f7faff;--ink:#17263b;--muted:#718096;
- --line:#e2eaf3;--brand:#c62828;--brand2:#ef4444;--blue:#2878d0;--green:#159b68;
- --shadow:0 8px 26px rgba(32,61,94,.08);--radius:17px;--font:16px;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',sans-serif;font-size:var(--font)}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.app{min-height:100vh}
-.topbar{height:66px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 22px;position:sticky;top:0;z-index:30;box-shadow:0 2px 12px #18324b08}
-.brand{display:flex;align-items:center;gap:10px;min-width:235px}
-.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#d62828,#ff7770);display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;box-shadow:0 5px 12px #c6282833}
-.brand strong{display:block;font-size:17px;line-height:1.15}.brand small{font-size:11px;color:var(--muted)}
-.icon-btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:19px}
-.top-spacer{flex:1}.search{width:min(310px,25vw);position:relative}.search input{width:100%;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:10px 13px 10px 38px;outline:none}.search span{position:absolute;left:12px;top:7px;color:var(--muted);font-size:19px}
-.status{display:flex;align-items:center;gap:7px;color:#16865b;font-size:13px;white-space:nowrap}.dot{width:9px;height:9px;border-radius:50%;background:#19b978;box-shadow:0 0 0 4px #19b97820}
-.clock{text-align:right;line-height:1.2;white-space:nowrap}.clock b{display:block;font-size:14px}.clock small{color:var(--muted);font-size:11px}
-.layout{display:flex;min-height:calc(100vh - 66px)}
-.sidebar{width:248px;flex:0 0 248px;background:#fff;border-right:1px solid var(--line);padding:16px 12px 95px;transition:.25s;overflow:hidden}
-.sidebar.collapsed{width:0;flex-basis:0;padding-left:0;padding-right:0;border:0}
-.side-head{padding:5px 10px 15px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.6px}
-.menu{display:grid;gap:5px}.menu button{border:0;background:transparent;text-align:left;color:#42536a;padding:10px 12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:600;white-space:nowrap}
-.menu button .mi{width:23px;text-align:center;font-size:18px}.menu button:hover{background:#f2f6fc;color:var(--brand)}.menu button.active{background:#fff0f0;color:var(--brand);box-shadow:inset 3px 0 var(--brand)}
-.main{flex:1;min-width:0;padding:20px 22px 100px;max-width:1700px;margin:0 auto;width:100%}
-.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:0 0 15px}.welcome h1{font-size:25px;margin:0 0 2px}.welcome p{margin:0;color:var(--muted);font-size:13px}.date-chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:#52647a;font-size:12px;white-space:nowrap}
-.hero{min-height:174px;border-radius:20px;overflow:hidden;position:relative;padding:25px 30px;background:linear-gradient(110deg,#fff 0%,#e8f4ff 58%,#d8edff 100%);border:1px solid #dceaf7;box-shadow:var(--shadow);display:flex;align-items:center}
-.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:6%;top:-125px;background:radial-gradient(circle,#fff9 0%,#70b9ed22 65%,transparent 70%)}
-.hero-copy{position:relative;z-index:2;max-width:720px}.hero h2{font-size:clamp(24px,3vw,39px);margin:0 0 4px;color:#163d68;font-weight:800}.hero h2 span{color:var(--brand)}.hero p{margin:4px 0;color:#48627e;font-size:14px}.tagline{font-weight:600;color:#a5212a!important}.hero-art{position:absolute;right:28px;bottom:10px;font-size:clamp(55px,8vw,100px);opacity:.9;filter:drop-shadow(0 9px 8px #37618b28)}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px}.section-title h3{margin:0;font-size:17px}.section-title small{color:var(--muted)}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:14px 15px;box-shadow:var(--shadow);min-width:0;position:relative;overflow:hidden}
-.kpi-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.kpi-label{font-size:12px;color:var(--muted);font-weight:600}.kpi-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:var(--tint);color:var(--accent)}
-.kpi-value{font-size:23px;font-weight:800;margin-top:8px;line-height:1.2}.kpi-note{font-size:11px;color:var(--muted);margin-top:4px}
-.panels{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:13px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow);min-width:0}
-.panel h3{font-size:15px;margin:0 0 12px}.legend{display:flex;gap:13px;font-size:11px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
-.chart{height:150px;display:flex;align-items:flex-end;gap:14px;padding:12px 4px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 36px,#edf2f7 37px)}
-.bar-group{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:5px;position:relative}.bar{width:15px;border-radius:5px 5px 0 0;min-height:3px}.bar.sales{background:#378fe3}.bar.profit{background:#35bd86}.bar-label{position:absolute;bottom:-22px;font-size:10px;color:var(--muted);white-space:nowrap}
-.chart-foot{font-size:11px;color:var(--muted);margin-top:28px}
-.stock-ring-wrap{display:flex;align-items:center;gap:15px;min-height:145px}.ring{width:112px;height:112px;border-radius:50%;background:conic-gradient(#24b77c 0 48%,#3b91e8 48% 100%);display:grid;place-items:center;flex:0 0 auto}.ring:after{content:"স্টক";width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;color:#43556b}.ring-info{font-size:12px;color:#52647a;line-height:1.9}.ring-info b{color:var(--ink);font-size:14px}
-.notice-list{display:grid;gap:9px}.notice{display:flex;gap:9px;align-items:flex-start;background:#f7faff;border:1px solid #edf2f8;border-radius:10px;padding:9px;font-size:12px}.notice span{font-size:16px}.notice small{display:block;color:var(--muted);font-size:10px}
-.cash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cash{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;align-items:center;gap:10px;min-width:0}.cash-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:var(--tint);color:var(--accent);font-size:18px;flex:0 0 auto}.cash strong{display:block;font-size:12px}.cash b{font-size:17px}.cash small{display:block;color:var(--muted);font-size:10px}
-.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick{border:1px solid var(--line);background:#fbfdff;border-radius:12px;padding:11px 5px;text-align:center;color:#34465d;font-size:11px;font-weight:600}.quick span{display:block;font-size:21px;margin-bottom:3px}.quick:hover{border-color:#efb2b2;background:#fff7f7}
-.shortcut-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:9px}.shortcut{border:1px solid var(--line);background:#fbfdff;border-radius:12px;padding:11px 5px;text-align:center;font-size:11px;font-weight:600;color:#40536b}.shortcut span{display:block;font-size:23px;margin-bottom:4px}
-.activity{display:grid;gap:0}.activity-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf1f6;font-size:12px}.activity-row:last-child{border:0}.activity-bullet{width:8px;height:8px;border-radius:50%;background:#4b9be7}.activity-row small{margin-left:auto;color:var(--muted);white-space:nowrap}
-.dock{position:fixed;z-index:25;bottom:0;left:248px;right:0;min-height:61px;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 10px;transition:.25s}
-.dock.full{left:0}.dock button{flex:1;max-width:115px;min-width:0;border:0;background:transparent;border-radius:10px;padding:5px 2px;color:#52647a;font-size:10px;font-weight:600;line-height:1.15}.dock button span{display:block;font-size:19px;margin-bottom:2px}.dock button.active,.dock button:hover{background:#fff0f0;color:var(--brand)}
-.overlay{position:fixed;inset:0;background:#10243b66;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}.modal{background:#fff;border-radius:18px;width:min(560px,100%);max-height:88vh;overflow:auto;box-shadow:0 22px 70px #0d203744;padding:20px}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.modal h2{font-size:19px;margin:0}.close{border:0;background:#f1f4f8;border-radius:9px;width:34px;height:34px;font-size:20px}.setting-group{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}.setting-group h3{font-size:14px;margin:0 0 10px}.field{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0;font-size:12px}.field input[type=color]{width:48px;height:30px;border:0;background:none}.field input[type=range]{width:150px}.field select{border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;color:var(--ink)}.setting-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}.btn{border:0;border-radius:10px;padding:9px 14px;background:var(--brand);color:white;font-weight:600}.btn.secondary{background:#edf2f8;color:#34465d}.toast{position:fixed;right:18px;top:80px;background:#173c60;color:white;padding:11px 16px;border-radius:11px;box-shadow:var(--shadow);z-index:90;display:none;font-size:13px}.toast.show{display:block}
-@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr 1fr}.panels .panel:last-child{grid-column:1/-1}.cash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dock{left:0}.sidebar{position:fixed;z-index:45;top:66px;bottom:0;box-shadow:var(--shadow)}.sidebar.collapsed{transform:translateX(-100%);width:248px;flex-basis:248px;padding:16px 12px 95px}.sidebar:not(.collapsed){transform:translateX(0)}}
-@media(max-width:700px){.topbar{height:58px;padding:0 10px;gap:8px}.brand{min-width:0;flex:1}.brand strong{font-size:14px}.brand small{display:none}.logo{width:34px;height:34px}.search{display:none}.status{font-size:0}.status .dot{font-size:0}.clock b{font-size:12px}.clock small{font-size:9px}.layout{min-height:calc(100vh - 58px)}.sidebar{top:58px}.main{padding:14px 11px 115px}.welcome h1{font-size:21px}.date-chip{display:none}.hero{min-height:145px;padding:18px}.hero-art{right:10px;opacity:.22}.hero-copy{max-width:100%}.hero h2{font-size:25px}.hero p{font-size:12px;max-width:85%}.kpis{gap:8px}.kpi{padding:11px}.kpi-value{font-size:19px}.panels,.lower-grid{grid-template-columns:1fr}.panels .panel:last-child{grid-column:auto}.cash-grid{grid-template-columns:1fr 1fr}.cash{padding:9px;gap:7px}.cash b{font-size:14px}.quick-grid{grid-template-columns:repeat(4,1fr)}.dock{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:4px 5px;min-height:72px}.dock button{max-width:none;font-size:9px;padding:3px 0}.dock button span{font-size:17px}.shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:root{--page:#f3f7fc;--card:#fff;--ink:#1c2b40;--muted:#718096;--line:#e1e9f2;--brand:#c62828;--accent:#2879c9;--shadow:0 10px 28px rgba(36,65,98,.09);--radius:19px}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font-family:'Hind Siliguri',sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
+.top{height:68px;position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:14px}
+.menu-toggle,.top-action{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#f8fbff;color:#34465d;font-size:20px}
+.brand{display:flex;align-items:center;gap:10px}.brand-logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,#b91c1c,#fa7770);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;box-shadow:0 5px 14px #c628282b}.brand b{font-size:17px;display:block;line-height:1.1}.brand small{font-size:11px;color:var(--muted)}
+.topfill{flex:1}.top-status{font-size:12px;color:#18865e;display:flex;align-items:center;gap:7px}.green-dot{width:9px;height:9px;border-radius:50%;background:#19b978}.date-time{text-align:right;font-size:12px;line-height:1.3}.date-time small{display:block;color:var(--muted)}
+.shell{display:flex;min-height:calc(100vh - 68px)}
+.sidebar{width:252px;flex:0 0 252px;background:#fff;border-right:1px solid var(--line);padding:17px 12px 100px;transition:.25s;overflow:hidden}
+.sidebar.hide{width:0;flex-basis:0;padding-left:0;padding-right:0;border:0}
+.side-caption{font-size:11px;font-weight:700;color:#93a0b0;padding:5px 11px 13px;letter-spacing:.7px}
+.menu-list{display:grid;gap:5px}.menu-list button{display:flex;align-items:center;gap:12px;text-align:left;white-space:nowrap;border:0;background:transparent;padding:10px 12px;border-radius:11px;color:#43536a;font-weight:600}.menu-list button:hover{background:#f3f7fc;color:var(--brand)}.menu-list button.active{background:#fff0f0;color:var(--brand);box-shadow:inset 3px 0 var(--brand)}.menu-icon{width:22px;text-align:center;font-size:17px}
+.main{width:100%;min-width:0;max-width:1700px;margin:auto;padding:22px 24px 100px}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.page-heading h1{font-size:24px;margin:0}.page-heading p{font-size:13px;color:var(--muted);margin:1px 0 0}.edit-dashboard{border:1px solid #f0c5c5;background:#fff7f7;color:#a92222;border-radius:12px;padding:9px 14px;font-weight:700;white-space:nowrap}.edit-dashboard:hover{background:#ffeded}
+.banner-wrap{position:relative;margin-bottom:25px}.banner{height:clamp(190px,22vw,300px);min-height:190px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(110deg,#e5f2ff,#fff 55%,#d8ecff);border:1px solid #dce8f4;box-shadow:var(--shadow);display:flex;align-items:center}
+.banner-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.banner.has-image .banner-image{display:block}.banner-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.96),rgba(255,255,255,.76) 48%,rgba(255,255,255,.04));pointer-events:none}.banner.no-image .banner-shade{display:none}
+.banner-copy{position:relative;z-index:2;padding:28px 34px;max-width:72%;pointer-events:none}.banner-copy h2{font-size:clamp(25px,3.6vw,43px);line-height:1.12;margin:0 0 7px;color:#183c63;font-weight:800}.banner-copy p{margin:3px 0;color:#4b6178;font-size:15px}.banner-copy .banner-tagline{font-weight:700;color:#ad242b}.banner-tools{position:absolute;z-index:3;right:13px;top:13px;display:flex;gap:7px}.banner-tools button{border:1px solid #ffffffb8;background:#ffffffdf;color:#30445b;border-radius:10px;padding:8px 11px;font-size:12px;font-weight:700;box-shadow:0 3px 12px #16324b15}.banner-tools button:hover{background:#fff}.banner-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:7px;color:#59718b;text-align:center}.banner-empty strong{font-size:18px}.banner-empty span{font-size:12px}.banner.no-image .banner-empty{display:flex}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px;gap:12px}.section-head h2{font-size:18px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:2px 0 0}.add-shortcut{border:1px solid #cfe0f2;background:#fff;color:#2468a7;border-radius:11px;padding:8px 12px;font-weight:700;font-size:12px;white-space:nowrap}
+.shortcut-area{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow)}
+.shortcut-strip{display:flex;gap:13px;overflow-x:auto;overflow-y:hidden;padding:3px 2px 11px;scrollbar-width:thin;scrollbar-color:#c7d5e4 transparent}
+.shortcut-card{position:relative;flex:0 0 150px;min-width:150px;height:156px;border:1px solid #e2eaf3;border-radius:16px;background:#fbfdff;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;box-shadow:0 3px 10px #17365309;transition:.18s}
+.shortcut-card:hover{transform:translateY(-3px);border-color:#b9d2eb;box-shadow:0 9px 18px #17365315}
+.shortcut-photo{height:112px;width:100%;background:linear-gradient(145deg,#e9f3fc,#f9fbff);display:grid;place-items:center;overflow:hidden;color:#6e8aa6;font-size:42px}.shortcut-photo img{width:100%;height:100%;object-fit:cover}.shortcut-name{height:43px;display:flex;align-items:center;justify-content:center;padding:4px 8px;text-align:center;font-size:13px;font-weight:700;color:#344961;line-height:1.2}
+.card-controls{position:absolute;top:6px;right:6px;display:flex;gap:4px;opacity:0;transition:.15s}.shortcut-card:hover .card-controls,.shortcut-card:focus-within .card-controls{opacity:1}.card-controls button{width:27px;height:27px;border:0;border-radius:8px;background:#ffffffed;color:#34465d;font-size:13px;box-shadow:0 2px 8px #142c451c}
+.empty-shortcuts{padding:32px 15px;text-align:center;color:var(--muted);font-size:13px}.empty-shortcuts b{display:block;color:#40546c;font-size:16px;margin-bottom:5px}
+.dock{position:fixed;z-index:18;bottom:0;left:252px;right:0;min-height:64px;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:3px;padding:5px 9px;transition:.25s}.dock.full{left:0}.dock button{flex:1;min-width:0;max-width:118px;border:0;background:transparent;border-radius:10px;padding:5px 2px;color:#52647a;font-size:10px;font-weight:600;line-height:1.2}.dock button span{display:block;font-size:19px;margin-bottom:2px}.dock button.active,.dock button:hover{background:#fff0f0;color:var(--brand)}
+.modal-backdrop{position:fixed;inset:0;z-index:60;background:#10243b77;display:none;align-items:center;justify-content:center;padding:16px}.modal-backdrop.open{display:flex}.modal{width:min(570px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:19px;padding:20px;box-shadow:0 25px 80px #0b1e3470}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.modal-head h2{font-size:19px;margin:0}.close{border:0;border-radius:9px;background:#eef3f8;width:34px;height:34px;font-size:21px;color:#43536a}.field{display:grid;gap:5px;margin:12px 0;font-size:13px;font-weight:600;color:#41536a}.field input[type=text],.field textarea,.field select{width:100%;border:1px solid #dce5ef;border-radius:10px;padding:10px 11px;outline:none;background:#fbfdff;color:#24364c}.field textarea{min-height:65px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#77aee0;box-shadow:0 0 0 3px #3188d51a}.upload-box{border:1px dashed #9db7d0;border-radius:13px;padding:15px;background:#f7fbff;text-align:center}.upload-box input{max-width:100%;font-size:12px}.preview{height:130px;border-radius:11px;overflow:hidden;background:#edf4fb;margin-top:10px;display:grid;place-items:center;color:#71869b}.preview img{width:100%;height:100%;object-fit:contain}.modal-actions{display:flex;justify-content:space-between;gap:8px;margin-top:16px}.actions-right{display:flex;gap:8px}.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:var(--brand);color:#fff}.btn.light{background:#edf2f7;color:#43536a}.btn.danger{background:#fff0f0;color:#b42323}.hint{font-size:11px;color:#7b8a9b;font-weight:400}.toast{position:fixed;right:18px;top:82px;z-index:100;background:#193e60;color:white;border-radius:11px;padding:11px 15px;font-size:13px;display:none;box-shadow:var(--shadow)}.toast.show{display:block}
+@media(max-width:1050px){.sidebar{position:fixed;top:68px;bottom:0;z-index:40;box-shadow:var(--shadow)}.sidebar.hide{transform:translateX(-100%);width:252px;flex-basis:252px;padding:17px 12px 100px}.sidebar:not(.hide){transform:translateX(0)}.dock{left:0}}
+@media(max-width:700px){.top{height:59px;padding:0 10px;gap:8px}.brand b{font-size:14px}.brand small{display:none}.brand-logo{width:36px;height:36px}.top-status{font-size:0}.top-status .green-dot{width:9px;height:9px}.date-time{font-size:10px}.date-time small{font-size:9px}.sidebar{top:59px}.main{padding:15px 11px 95px}.page-heading h1{font-size:20px}.page-heading p{font-size:11px}.edit-dashboard{padding:8px 9px;font-size:11px}.banner{height:190px;min-height:190px;border-radius:16px}.banner-copy{padding:18px;max-width:90%}.banner-copy h2{font-size:25px}.banner-copy p{font-size:12px}.banner-tools{right:7px;top:7px}.banner-tools button{padding:6px 8px;font-size:10px}.shortcut-area{padding:11px;border-radius:15px}.shortcut-card{flex-basis:128px;min-width:128px;height:139px}.shortcut-photo{height:98px}.shortcut-name{height:40px;font-size:12px}.section-head h2{font-size:16px}.dock{display:grid;grid-template-columns:repeat(6,1fr);min-height:72px;padding:4px 4px;gap:1px}.dock button{max-width:none;font-size:9px}.dock button span{font-size:17px}}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="topbar">
- <button class="icon-btn" id="menuToggle" aria-label="মেনু">☰</button>
- <div class="brand"><div class="logo">RSG</div><div><strong>Rocky Sticker Ghar</strong><small>Business Management System · Foundation</small></div></div>
- <div class="search"><span>⌕</span><input id="globalSearch" placeholder="পণ্য, বিল বা পেজ খুঁজুন..." /></div>
- <div class="top-spacer"></div>
- <div class="status"><i class="dot"></i> সংযোগ প্রস্তুত</div>
- <div class="clock"><b id="timeNow">--:--</b><small id="dateNow">তারিখ লোড হচ্ছে</small></div>
- <button class="icon-btn" id="settingsOpen" title="ড্যাশবোর্ড সেটিংস">⚙</button>
+<header class="top">
+ <button class="menu-toggle" id="menuToggle" aria-label="মেনু খুলুন">☰</button>
+ <div class="brand"><div class="brand-logo">RSG</div><div><b>Rocky Sticker Ghar</b><small>Business Management Software</small></div></div>
+ <div class="topfill"></div>
+ <div class="top-status"><i class="green-dot"></i> সিস্টেম প্রস্তুত</div>
+ <div class="date-time"><b id="clock">--:--</b><small id="date">তারিখ</small></div>
+ <button class="top-action" id="openSettings" title="ড্যাশবোর্ড সাজান">⚙</button>
 </header>
-<div class="layout">
-<aside class="sidebar collapsed" id="sidebar">
- <div class="side-head">প্রধান মেনু</div>
- <nav class="menu" id="sideMenu">
-  <button class="active" data-page="বোর্ড"><span class="mi">▦</span>বোর্ড</button>
-  <button data-page="RSG APP"><span class="mi">📱</span>RSG APP</button>
-  <button data-page="স্টক চেক"><span class="mi">🔎</span>স্টক চেক</button>
-  <button data-page="স্টক এন্ট্রি"><span class="mi">📦</span>স্টক এন্ট্রি</button>
-  <button data-page="রেডিয়াম এন্ট্রি"><span class="mi">✂️</span>রেডিয়াম এন্ট্রি</button>
-  <button data-page="বিলিং"><span class="mi">🧾</span>বিলিং</button>
-  <button data-page="অনলাইন স্টক"><span class="mi">🌐</span>অনলাইন স্টক</button>
-  <button data-page="কেনা খাতা"><span class="mi">📒</span>কেনা খাতা</button>
-  <button data-page="সংসার খরচ"><span class="mi">🏠</span>সংসার খরচ</button>
-  <button data-page="দোকান খরচ"><span class="mi">🧮</span>দোকান খরচ</button>
-  <button data-page="লাভ-ক্ষতি"><span class="mi">📈</span>লাভ-ক্ষতি</button>
-  <button data-page="সেটিংস" id="sideSettings"><span class="mi">⚙️</span>সেটিংস</button>
-  <button data-page="JOON ব্যাকআপ"><span class="mi">☁️</span>JOON ব্যাকআপ</button>
+<div class="shell">
+<aside class="sidebar hide" id="sidebar">
+ <div class="side-caption">RSG MAIN MENU</div>
+ <nav class="menu-list" id="sideMenu">
+  <button class="active" data-page="বোর্ড"><span class="menu-icon">▦</span>বোর্ড</button>
+  <button data-page="RSG APP"><span class="menu-icon">📱</span>RSG APP</button>
+  <button data-page="স্টক চেক"><span class="menu-icon">🔎</span>স্টক চেক</button>
+  <button data-page="স্টক এন্ট্রি"><span class="menu-icon">📦</span>স্টক এন্ট্রি</button>
+  <button data-page="রেডিয়াম এন্ট্রি"><span class="menu-icon">✂️</span>রেডিয়াম এন্ট্রি</button>
+  <button data-page="বিলিং"><span class="menu-icon">🧾</span>বিলিং</button>
+  <button data-page="অনলাইন স্টক"><span class="menu-icon">🌐</span>অনলাইন স্টক</button>
+  <button data-page="কেনা খাতা"><span class="menu-icon">📒</span>কেনা খাতা</button>
+  <button data-page="সংসার খরচ"><span class="menu-icon">🏠</span>সংসার খরচ</button>
+  <button data-page="দোকান খরচ"><span class="menu-icon">🧮</span>দোকান খরচ</button>
+  <button data-page="লাভ-ক্ষতি"><span class="menu-icon">📈</span>লাভ-ক্ষতি</button>
+  <button data-page="সেটিংস"><span class="menu-icon">⚙️</span>সেটিংস</button>
+  <button data-page="JOON ব্যাকআপ"><span class="menu-icon">☁️</span>JOON ব্যাকআপ</button>
  </nav>
 </aside>
 <main class="main">
- <div class="welcome"><div><h1>স্বাগতম, Rocky Sticker Ghar</h1><p>আপনার দোকানের গুরুত্বপূর্ণ কার্যক্রম ও হিসাব এক জায়গায়</p></div><div class="date-chip" id="dateChip">আজকের সারসংক্ষেপ</div></div>
- <section class="hero">
-  <div class="hero-copy"><h2><span>Rocky</span> Sticker Ghar</h2><p>শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ</p><p class="tagline">আপনার শখ আমাদের সৃজনশীলতা — বাইক থেকে মোবাইল, সব মডিফিকেশন এক ছাদের নিচে।</p></div>
-  <div class="hero-art" aria-hidden="true">🏍️ 🛵</div>
+ <div class="page-heading"><div><h1>RSG ড্যাশবোর্ড</h1><p>আপনার দোকানের প্রচার ও প্রয়োজনীয় শর্টকাট নিজের মতো সাজিয়ে নিন</p></div><button class="edit-dashboard" id="customizeBtn">✎ ড্যাশবোর্ড সাজান</button></div>
+ <section class="banner no-image" id="banner">
+  <img class="banner-image" id="bannerImage" alt="নিজস্ব ড্যাশবোর্ড ব্যানার">
+  <div class="banner-shade"></div>
+  <div class="banner-copy"><h2 id="bannerTitle">Rocky Sticker Ghar</h2><p id="bannerSubtitle">শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ</p><p class="banner-tagline" id="bannerTagline">আপনার শখ আমাদের সৃজনশীলতা</p></div>
+  <div class="banner-empty"><strong>আপনার নিজের প্রচারমূলক ব্যানার যোগ করুন</strong><span>ছবি আপলোড করে এই জায়গাটি নিজের পছন্দমতো সাজিয়ে নিন</span></div>
+  <div class="banner-tools"><button id="editBanner">✎ ব্যানার সম্পাদনা</button><button id="removeBanner">× ছবি সরান</button></div>
  </section>
- <div class="section-title"><h3>ব্যবসার সারসংক্ষেপ</h3><small>লাইভ হিসাব সংযুক্ত হলে প্রকৃত তথ্য দেখাবে</small></div>
- <section class="kpis">
-  <article class="kpi" style="--tint:#e8f3ff;--accent:#2878d0"><div class="kpi-top"><span class="kpi-label">আজকের মোট বিক্রি</span><span class="kpi-icon">🧾</span></div><div class="kpi-value">—</div><div class="kpi-note">বিলিং ডেটা সংযুক্ত করা বাকি</div></article>
-  <article class="kpi" style="--tint:#e8f8f0;--accent:#159b68"><div class="kpi-top"><span class="kpi-label">আজকের মোট লাভ</span><span class="kpi-icon">📈</span></div><div class="kpi-value">—</div><div class="kpi-note">প্রকৃত ক্রয়মূল্য ও বিক্রির হিসাবের ভিত্তিতে</div></article>
-  <article class="kpi" style="--tint:#fff2e5;--accent:#e28a24"><div class="kpi-top"><span class="kpi-label">আজকের মোট খরচ</span><span class="kpi-icon">💸</span></div><div class="kpi-value">—</div><div class="kpi-note">দোকান ও অন্যান্য খরচের সারসংক্ষেপ</div></article>
-  <article class="kpi" style="--tint:#f1eaff;--accent:#8955c8"><div class="kpi-top"><span class="kpi-label">বর্তমান স্টক মূল্য</span><span class="kpi-icon">📦</span></div><div class="kpi-value">—</div><div class="kpi-note">ক্রয়মূল্যে বর্তমান মজুত</div></article>
- </section>
- <div class="section-title"><h3>বিশ্লেষণ ও গুরুত্বপূর্ণ তথ্য</h3><small>ড্যাশবোর্ড প্যানেল</small></div>
- <section class="panels">
-  <article class="panel"><h3>বিক্রি ও লাভের বিশ্লেষণ</h3><div class="legend"><span><i style="background:#378fe3"></i>বিক্রি</span><span><i style="background:#35bd86"></i>লাভ</span></div>
-   <div class="chart"><div class="bar-group"><i class="bar sales" style="height:45%"></i><i class="bar profit" style="height:28%"></i><small class="bar-label">১ম</small></div><div class="bar-group"><i class="bar sales" style="height:65%"></i><i class="bar profit" style="height:38%"></i><small class="bar-label">২য়</small></div><div class="bar-group"><i class="bar sales" style="height:53%"></i><i class="bar profit" style="height:32%"></i><small class="bar-label">৩য়</small></div><div class="bar-group"><i class="bar sales" style="height:78%"></i><i class="bar profit" style="height:48%"></i><small class="bar-label">৪র্থ</small></div><div class="bar-group"><i class="bar sales" style="height:60%"></i><i class="bar profit" style="height:40%"></i><small class="bar-label">৫ম</small></div></div>
-   <div class="chart-foot">এটি কেবল চার্টের নকশার নমুনা; প্রকৃত ডেটা যুক্ত না হওয়া পর্যন্ত হিসাব হিসেবে ব্যবহারযোগ্য নয়।</div>
-  </article>
-  <article class="panel"><h3>স্টক ভ্যালু সারসংক্ষেপ</h3><div class="stock-ring-wrap"><div class="ring"></div><div class="ring-info">ক্রয়মূল্য<br><b>—</b><br>সম্ভাব্য বিক্রয়মূল্য<br><b>—</b></div></div><div class="chart-foot">স্টক ডেটাবেস সংযুক্ত হলে চার্ট স্বয়ংক্রিয়ভাবে আপডেট হবে।</div></article>
-  <article class="panel"><h3>নোটিস ও আপডেট</h3><div class="notice-list"><div class="notice"><span>🔔</span><div>কম স্টকের সতর্কতা<small>স্টক ডেটা যুক্ত হলে এখানে দেখাবে</small></div></div><div class="notice"><span>☁️</span><div>ব্যাকআপ ও সিঙ্ক<small>সিঙ্কের প্রকৃত অবস্থা এখানে দেখাবে</small></div></div><div class="notice"><span>🛡️</span><div>নিরাপত্তা ও হিসাব<small>গুরুত্বপূর্ণ পরিবর্তনের নোটিস এখানে থাকবে</small></div></div></div></article>
- </section>
- <div class="section-title"><h3>ক্যাশ বক্স ও অনলাইন পেমেন্ট</h3><small>ছয়টি আলাদা হিসাব</small></div>
- <section class="cash-grid">
-  <div class="cash" style="--tint:#e8f3ff;--accent:#2878d0"><div class="cash-icon">💼</div><div><strong>Main Cash Box</strong><b>—</b><small>বর্তমান ব্যালেন্স</small></div></div>
-  <div class="cash" style="--tint:#e9f8f1;--accent:#159b68"><div class="cash-icon">📱</div><div><strong>Mobile Box</strong><b>—</b><small>বর্তমান ব্যালেন্স</small></div></div>
-  <div class="cash" style="--tint:#fff4e8;--accent:#d88726"><div class="cash-icon">🖨️</div><div><strong>Xerox & Photo Box</strong><b>—</b><small>বর্তমান ব্যালেন্স</small></div></div>
-  <div class="cash" style="--tint:#f1eaff;--accent:#8955c8"><div class="cash-icon">🔑</div><div><strong>Key Box</strong><b>—</b><small>বর্তমান ব্যালেন্স</small></div></div>
-  <div class="cash" style="--tint:#fff0f0;--accent:#c62828"><div class="cash-icon">🧰</div><div><strong>Helmet & Tool Box</strong><b>—</b><small>বর্তমান ব্যালেন্স</small></div></div>
-  <div class="cash" style="--tint:#e8f7ff;--accent:#1689b9"><div class="cash-icon">💳</div><div><strong>Online / UPI</strong><b>—</b><small>বর্তমান ব্যালেন্স</small></div></div>
- </section>
- <div class="lower-grid">
-  <section><div class="section-title"><h3>দ্রুত কাজ</h3><small>Quick Actions</small></div><div class="panel"><div class="quick-grid"><button class="quick" data-page="বিলিং"><span>🧾</span>নতুন বিল</button><button class="quick" data-page="স্টক এন্ট্রি"><span>📦</span>পণ্য যোগ</button><button class="quick" data-page="কেনা খাতা"><span>📒</span>কেনার হিসাব</button><button class="quick" data-page="দোকান খরচ"><span>💸</span>খরচ যোগ</button><button class="quick" data-page="স্টক চেক"><span>🔎</span>স্টক খোঁজ</button><button class="quick" data-page="লাভ-ক্ষতি"><span>📊</span>রিপোর্ট</button><button class="quick" data-page="বোর্ড"><span>💰</span>ক্যাশ হিসাব</button><button class="quick" data-page="JOON ব্যাকআপ"><span>☁️</span>ব্যাকআপ</button></div></div></section>
-  <section><div class="section-title"><h3>মেশিন ও পরিষেবা শর্টকাট</h3><small>নমুনা বিন্যাস</small></div><div class="panel"><div class="shortcut-grid" id="shortcutGrid"><button class="shortcut"><span>✂️</span>রেডিয়াম কাটিং</button><button class="shortcut"><span>🏍️</span>বাইক স্টিকার</button><button class="shortcut"><span>🔑</span>চাবি তৈরি</button><button class="shortcut"><span>📱</span>মোবাইল স্টিকার</button><button class="shortcut"><span>🖨️</span>প্রিন্টার</button><button class="shortcut"><span>📄</span>ল্যামিনেশন</button></div></div></section>
- </div>
- <div class="section-title"><h3>সাম্প্রতিক কার্যক্রম</h3><small>Recent Activity</small></div>
- <section class="panel activity"><div class="activity-row"><i class="activity-bullet"></i>সাম্প্রতিক কার্যক্রমের তালিকা ডেটাবেস যুক্ত হলে এখানে দেখা যাবে।<small>অপেক্ষমাণ</small></div><div class="activity-row"><i class="activity-bullet"></i>হিসাব সংশোধনের ইতিহাস আলাদাভাবে সংরক্ষণ করা হবে।<small>অডিট লগ</small></div></section>
+ <div class="section-head"><div><h2>মেশিন ও পরিষেবা</h2><p>নিজের পছন্দমতো ছবি, নাম ও ক্রম সাজান — ডানে-বাঁয়ে সরিয়ে সবগুলো দেখুন</p></div><button class="add-shortcut" id="addShortcut">＋ নতুন যোগ</button></div>
+ <section class="shortcut-area"><div class="shortcut-strip" id="shortcutStrip"></div></section>
 </main>
 </div>
 <nav class="dock" id="dock">
- <button class="active" data-page="বোর্ড"><span>▦</span>বোর্ড</button><button data-page="RSG APP"><span>📱</span>RSG APP</button><button data-page="স্টক"><span>📦</span>স্টক</button><button data-page="স্টক চেক"><span>🔎</span>স্টক চেক</button><button data-page="স্টক এন্ট্রি"><span>➕</span>স্টক এন্ট্রি</button><button data-page="রেডিয়াম এন্ট্রি"><span>✂️</span>রেডিয়াম</button><button data-page="বিলিং"><span>🧾</span>বিলিং</button><button data-page="অনলাইন স্টক"><span>🌐</span>অনলাইন স্টক</button><button data-page="কেনা খাতা"><span>📒</span>কেনা খাতা</button><button data-page="সংসার খরচ"><span>🏠</span>সংসার</button><button data-page="দোকান খরচ"><span>🧮</span>দোকান খরচ</button><button data-page="লাভ-ক্ষতি"><span>📈</span>লাভ-ক্ষতি</button>
+ <button class="active" data-page="বোর্ড"><span>▦</span>বোর্ড</button>
+ <button data-page="RSG APP"><span>📱</span>RSG APP</button>
+ <button data-page="স্টক"><span>📦</span>স্টক</button>
+ <button data-page="স্টক চেক"><span>🔎</span>স্টক চেক</button>
+ <button data-page="স্টক এন্ট্রি"><span>➕</span>স্টক এন্ট্রি</button>
+ <button data-page="রেডিয়াম এন্ট্রি"><span>✂️</span>রেডিয়াম</button>
+ <button data-page="বিলিং"><span>🧾</span>বিলিং</button>
+ <button data-page="অনলাইন স্টক"><span>🌐</span>অনলাইন স্টক</button>
+ <button data-page="কেনা খাতা"><span>📒</span>কেনা খাতা</button>
+ <button data-page="সংসার খরচ"><span>🏠</span>সংসার</button>
+ <button data-page="দোকান খরচ"><span>🧮</span>দোকান খরচ</button>
+ <button data-page="লাভ-ক্ষতি"><span>📈</span>লাভ-ক্ষতি</button>
 </nav>
-</div>
-<div class="overlay" id="settingsModal">
- <div class="modal">
-  <div class="modal-head"><h2>⚙️ ড্যাশবোর্ড কাস্টমাইজেশন</h2><button class="close" id="settingsClose">×</button></div>
-  <p style="font-size:12px;color:#718096;margin:0">এখানকার পরিবর্তন এই ব্রাউজার/ডিভাইসে সংরক্ষিত থাকবে।</p>
-  <div class="setting-group"><h3>রঙ ও চেহারা</h3>
-   <label class="field">পেজের ব্যাকগ্রাউন্ড <input type="color" id="bgColor" value="#f2f6fb"></label>
-   <label class="field">কার্ডের ব্যাকগ্রাউন্ড <input type="color" id="surfaceColor" value="#ffffff"></label>
-   <label class="field">প্রধান লেখা <input type="color" id="inkColor" value="#17263b"></label>
-   <label class="field">ব্র্যান্ডের রং <input type="color" id="brandColor" value="#c62828"></label>
-   <label class="field">ফন্টের আকার <input type="range" id="fontSize" min="14" max="19" value="16"></label>
-  </div>
-  <div class="setting-group"><h3>ড্যাশবোর্ডের বিন্যাস</h3>
-   <label class="field">সারসংক্ষেপ কার্ডের কলাম <select id="kpiCols"><option value="4">৪টি</option><option value="3">৩টি</option><option value="2">২টি</option></select></label>
-   <label class="field">বাম মেনু শুরুতে খোলা থাকবে <input type="checkbox" id="drawerDefault"></label>
-   <label class="field">ব্যানার দেখান <input type="checkbox" id="bannerVisible" checked></label>
-  </div>
-  <div class="setting-actions"><button class="btn secondary" id="resetSettings">ডিফল্টে ফেরত</button><button class="btn" id="saveSettings">পরিবর্তন সংরক্ষণ</button></div>
- </div>
-</div>
+
+<div class="modal-backdrop" id="bannerModal"><div class="modal">
+ <div class="modal-head"><h2>ব্যানার নিজের মতো সাজান</h2><button class="close" data-close="bannerModal">×</button></div>
+ <label class="field">ব্যানারের ছবি আপলোড করুন <div class="upload-box"><input type="file" id="bannerFile" accept="image/*"><div class="hint">নিজের দোকান, পণ্য বা প্রচারের ছবি বেছে নিন। নতুন ছবি দিলে আগের ছবিটি বদলে যাবে।</div><div class="preview" id="bannerPreview">ছবির নমুনা এখানে দেখা যাবে</div></div></label>
+ <label class="field">প্রধান শিরোনাম<input type="text" id="bannerTitleInput" maxlength="90"></label>
+ <label class="field">দ্বিতীয় লাইন<input type="text" id="bannerSubtitleInput" maxlength="120"></label>
+ <label class="field">প্রচারের লেখা<input type="text" id="bannerTaglineInput" maxlength="160"></label>
+ <div class="modal-actions"><button class="btn danger" id="deleteBanner">ব্যানার মুছে দিন</button><div class="actions-right"><button class="btn light" data-close="bannerModal">বাতিল</button><button class="btn" id="saveBanner">সংরক্ষণ</button></div></div>
+</div></div>
+
+<div class="modal-backdrop" id="shortcutModal"><div class="modal">
+ <div class="modal-head"><h2 id="shortcutModalTitle">নতুন শর্টকাট যোগ করুন</h2><button class="close" data-close="shortcutModal">×</button></div>
+ <input type="hidden" id="shortcutId">
+ <label class="field">শর্টকাটের নাম<input type="text" id="shortcutName" maxlength="35" placeholder="যেমন: স্টিকার কাটিং মেশিন"></label>
+ <label class="field">ছবি আপলোড করুন <div class="upload-box"><input type="file" id="shortcutFile" accept="image/*"><div class="hint">নিজের পছন্দের মেশিন বা পরিষেবার ছবি দিন। ছবি না দিলেও আইকন দিয়ে রাখা যাবে।</div><div class="preview" id="shortcutPreview">ছবির নমুনা এখানে দেখা যাবে</div></div></label>
+ <label class="field">ছবি না থাকলে দেখানোর আইকন<input type="text" id="shortcutEmoji" maxlength="4" placeholder="যেমন ✂️"></label>
+ <div class="modal-actions"><button class="btn danger" id="deleteShortcut" style="display:none">মুছে দিন</button><div class="actions-right"><button class="btn light" data-close="shortcutModal">বাতিল</button><button class="btn" id="saveShortcut">সংরক্ষণ</button></div></div>
+</div></div>
+
+<div class="modal-backdrop" id="settingsModal"><div class="modal">
+ <div class="modal-head"><h2>ড্যাশবোর্ডের চেহারা নিয়ন্ত্রণ</h2><button class="close" data-close="settingsModal">×</button></div>
+ <label class="field">পেজের পেছনের রং<input type="color" id="pageColor" value="#f3f7fc"></label>
+ <label class="field">কার্ডের রং<input type="color" id="cardColor" value="#ffffff"></label>
+ <label class="field">লেখার রং<input type="color" id="textColor" value="#1c2b40"></label>
+ <label class="field">প্রধান ব্র্যান্ড রং<input type="color" id="brandColor" value="#c62828"></label>
+ <label class="field">ব্যানারের উচ্চতা <select id="bannerHeight"><option value="190">ছোট</option><option value="240" selected>মাঝারি</option><option value="300">বড়</option><option value="360">আরও বড়</option></select></label>
+ <label class="field">মেশিন/পরিষেবার ছবির কার্ডের প্রস্থ <select id="tileWidth"><option value="120">ছোট</option><option value="150" selected>মাঝারি</option><option value="180">বড়</option><option value="210">আরও বড়</option></select></label>
+ <div class="modal-actions"><button class="btn light" id="resetDesign">ডিফল্ট রং ফিরিয়ে আনুন</button><div class="actions-right"><button class="btn" id="saveDesign">সেটিংস সংরক্ষণ</button></div></div>
+</div></div>
 <div class="toast" id="toast"></div>
 <script>
-const $=s=>document.querySelector(s);
-const sidebar=$('#sidebar'),dock=$('#dock');
-function updateClock(){const d=new Date();$('#timeNow').textContent=d.toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});$('#dateNow').textContent=d.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});$('#dateChip').textContent=d.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'});}
-updateClock();setInterval(updateClock,30000);
-function toggleMenu(){sidebar.classList.toggle('collapsed');dock.classList.toggle('full',sidebar.classList.contains('collapsed'))}
-$('#menuToggle').addEventListener('click',toggleMenu);
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
-function goPage(name){if(name==='সেটিংস'){openSettings();return}if(name==='বোর্ড'||name==='RSG Home'){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page==='বোর্ড'));toast('মূল বোর্ডে আছেন');return}toast(name+' বিভাগটি পরবর্তী ধাপে যুক্ত হবে।');document.querySelectorAll('#sideMenu button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>goPage(b.dataset.page)));
-$('#sideSettings').addEventListener('click',openSettings);
-$('#settingsOpen').addEventListener('click',openSettings);
-function openSettings(){$('#settingsModal').classList.add('show')}
-function closeSettings(){$('#settingsModal').classList.remove('show')}
-$('#settingsClose').addEventListener('click',closeSettings);
-$('#settingsModal').addEventListener('click',e=>{if(e.target===$('#settingsModal'))closeSettings()});
-const defaults={bg:'#f2f6fb',surface:'#ffffff',ink:'#17263b',brand:'#c62828',font:16,kpi:4,drawer:false,banner:true};
-function applySettings(s){const r=document.documentElement.style;r.setProperty('--bg',s.bg);r.setProperty('--surface',s.surface);r.setProperty('--ink',s.ink);r.setProperty('--brand',s.brand);r.setProperty('--font',s.font+'px');$('.kpis').style.gridTemplateColumns=`repeat(${s.kpi},minmax(0,1fr))`;document.querySelector('.hero').style.display=s.banner?'flex':'none';$('#bgColor').value=s.bg;$('#surfaceColor').value=s.surface;$('#inkColor').value=s.ink;$('#brandColor').value=s.brand;$('#fontSize').value=s.font;$('#kpiCols').value=s.kpi;$('#drawerDefault').checked=s.drawer;$('#bannerVisible').checked=s.banner}
-function readSettings(){return{bg:$('#bgColor').value,surface:$('#surfaceColor').value,ink:$('#inkColor').value,brand:$('#brandColor').value,font:Number($('#fontSize').value),kpi:Number($('#kpiCols').value),drawer:$('#drawerDefault').checked,banner:$('#bannerVisible').checked}}
-let saved;try{saved=JSON.parse(localStorage.getItem('rsg_dashboard_settings')||'null')}catch(e){saved=null}
-applySettings({...defaults,...(saved||{})});
-$('#saveSettings').addEventListener('click',()=>{const s=readSettings();applySettings(s);localStorage.setItem('rsg_dashboard_settings',JSON.stringify(s));sidebar.classList.toggle('collapsed',!s.drawer);dock.classList.toggle('full',!s.drawer);closeSettings();toast('ড্যাশবোর্ডের সেটিংস সংরক্ষণ হয়েছে')});
-$('#resetSettings').addEventListener('click',()=>{localStorage.removeItem('rsg_dashboard_settings');applySettings(defaults);sidebar.classList.add('collapsed');dock.classList.add('full');toast('ডিফল্ট ডিজাইন ফিরিয়ে আনা হয়েছে')});
-$('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())toast('সার্চ ব্যবস্থা ডেটাবেস যুক্ত হলে চালু হবে।')});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const defaultState={
+ banner:{image:'',title:'Rocky Sticker Ghar',subtitle:'শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ',tagline:'আপনার শখ আমাদের সৃজনশীলতা'},
+ shortcuts:[
+  {id:'s1',name:'রেডিয়াম কাটিং',emoji:'✂️',image:''},
+  {id:'s2',name:'মেনু ক্যাশ',emoji:'🧾',image:''},
+  {id:'s3',name:'হেলমেট',emoji:'🏍️',image:''},
+  {id:'s4',name:'চাবি',emoji:'🔑',image:''},
+  {id:'s5',name:'স্টিকার',emoji:'🎨',image:''},
+  {id:'s6',name:'জেরক্স',emoji:'🖨️',image:''}
+ ],
+ design:{page:'#f3f7fc',card:'#ffffff',text:'#1c2b40',brand:'#c62828',bannerHeight:240,tileWidth:150}
+};
+let state=loadState(),pendingBannerImage=null,pendingShortcutImage=null;
+function loadState(){try{const v=JSON.parse(localStorage.getItem('rsg_custom_dashboard_v2'));return v?{...structuredClone(defaultState),...v,banner:{...defaultState.banner,...v.banner},design:{...defaultState.design,...v.design},shortcuts:Array.isArray(v.shortcuts)?v.shortcuts:defaultState.shortcuts}:structuredClone(defaultState)}catch(e){return structuredClone(defaultState)}}
+function persist(){try{localStorage.setItem('rsg_custom_dashboard_v2',JSON.stringify(state))}catch(e){toast('ছবি সংরক্ষণের জায়গা পূর্ণ হয়েছে। ছোট আকারের ছবি ব্যবহার করুন।')}}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function openModal(id){$('#'+id).classList.add('open')}function closeModal(id){$('#'+id).classList.remove('open')}
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
+$$('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+function renderBanner(){const b=state.banner,el=$('#banner');$('#bannerTitle').textContent=b.title;$('#bannerSubtitle').textContent=b.subtitle;$('#bannerTagline').textContent=b.tagline;$('#bannerImage').src=b.image||'';el.classList.toggle('has-image',!!b.image);el.classList.toggle('no-image',!b.image);$('#bannerTitleInput').value=b.title;$('#bannerSubtitleInput').value=b.subtitle;$('#bannerTaglineInput').value=b.tagline;$('#bannerPreview').innerHTML=b.image?`<img src="${b.image}" alt="ব্যানার নমুনা">`:'ছবির নমুনা এখানে দেখা যাবে'}
+function renderShortcuts(){const strip=$('#shortcutStrip');strip.innerHTML='';if(!state.shortcuts.length){strip.innerHTML='<div class="empty-shortcuts"><b>এখনও কোনো মেশিন বা পরিষেবার ছবি যোগ করা হয়নি</b>“নতুন যোগ” বাটনে চাপ দিয়ে নিজের পছন্দমতো সাজানো শুরু করুন।</div>';return}
+ state.shortcuts.forEach((item,index)=>{const card=document.createElement('article');card.className='shortcut-card';const photo=document.createElement('div');photo.className='shortcut-photo';if(item.image){const img=document.createElement('img');img.src=item.image;img.alt=item.name;photo.append(img)}else photo.textContent=item.emoji||'🖼️';const name=document.createElement('div');name.className='shortcut-name';name.textContent=item.name;const controls=document.createElement('div');controls.className='card-controls';[['↑','আগে নিন',-1],['↓','পরে নিন',1],['✎','সম্পাদনা',0]].forEach(([label,title,move])=>{const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.title=title;btn.addEventListener('click',()=>move===0?editShortcut(item.id):moveShortcut(index,move));controls.append(btn)});card.append(photo,name,controls);strip.append(card)})
+}
+function renderDesign(){const d=state.design,r=document.documentElement.style;r.setProperty('--page',d.page);r.setProperty('--card',d.card);r.setProperty('--ink',d.text);r.setProperty('--brand',d.brand);$('#pageColor').value=d.page;$('#cardColor').value=d.card;$('#textColor').value=d.text;$('#brandColor').value=d.brand;$('#bannerHeight').value=d.bannerHeight;$('#tileWidth').value=d.tileWidth;$('#banner').style.height=d.bannerHeight+'px';$$('.shortcut-card').forEach(c=>{c.style.flexBasis=d.tileWidth+'px';c.style.minWidth=d.tileWidth+'px'})}
+function render(){renderBanner();renderShortcuts();renderDesign()}
+function readImage(file,callback){if(!file)return;if(!file.type.startsWith('image/')){toast('অনুগ্রহ করে ছবির ফাইল নির্বাচন করুন');return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const max=1500,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);callback(canvas.toDataURL('image/jpeg',.82))};img.src=reader.result};reader.readAsDataURL(file)}
+$('#editBanner').addEventListener('click',()=>{pendingBannerImage=state.banner.image||null;renderBanner();openModal('bannerModal')});
+$('#customizeBtn').addEventListener('click',()=>openModal('settingsModal'));
+$('#openSettings').addEventListener('click',()=>openModal('settingsModal'));
+$('#bannerFile').addEventListener('change',e=>readImage(e.target.files[0],data=>{pendingBannerImage=data;$('#bannerPreview').innerHTML=`<img src="${data}" alt="নতুন ব্যানার">`}));
+$('#saveBanner').addEventListener('click',()=>{state.banner={image:pendingBannerImage||'',title:$('#bannerTitleInput').value.trim(),subtitle:$('#bannerSubtitleInput').value.trim(),tagline:$('#bannerTaglineInput').value.trim()};persist();renderBanner();closeModal('bannerModal');toast('ব্যানার সংরক্ষণ হয়েছে')});
+function deleteBanner(){state.banner.image='';persist();renderBanner();closeModal('bannerModal');toast('ব্যানারের ছবি সরানো হয়েছে')}
+$('#deleteBanner').addEventListener('click',deleteBanner);$('#removeBanner').addEventListener('click',()=>{if(confirm('ব্যানারের ছবিটি সরিয়ে দিতে চান?'))deleteBanner()});
+function editShortcut(id){const item=state.shortcuts.find(x=>x.id===id);if(!item)return;$('#shortcutId').value=id;$('#shortcutName').value=item.name;$('#shortcutEmoji').value=item.emoji||'';pendingShortcutImage=item.image||null;$('#shortcutPreview').innerHTML=item.image?`<img src="${item.image}" alt="ছবি">`:'ছবির নমুনা এখানে দেখা যাবে';$('#shortcutModalTitle').textContent='শর্টকাট সম্পাদনা';$('#deleteShortcut').style.display='inline-block';$('#shortcutFile').value='';openModal('shortcutModal')}
+function moveShortcut(index,delta){const next=index+delta;if(next<0||next>=state.shortcuts.length)return;[state.shortcuts[index],state.shortcuts[next]]=[state.shortcuts[next],state.shortcuts[index]];persist();renderShortcuts()}
+$('#addShortcut').addEventListener('click',()=>{$('#shortcutId').value='';$('#shortcutName').value='';$('#shortcutEmoji').value='🖼️';$('#shortcutFile').value='';pendingShortcutImage=null;$('#shortcutPreview').textContent='ছবির নমুনা এখানে দেখা যাবে';$('#shortcutModalTitle').textContent='নতুন মেশিন বা পরিষেবা যোগ';$('#deleteShortcut').style.display='none';openModal('shortcutModal')});
+$('#shortcutFile').addEventListener('change',e=>readImage(e.target.files[0],data=>{pendingShortcutImage=data;$('#shortcutPreview').innerHTML=`<img src="${data}" alt="নতুন ছবি">`}));
+$('#saveShortcut').addEventListener('click',()=>{const name=$('#shortcutName').value.trim();if(!name){toast('শর্টকাটের নাম লিখুন');return}const id=$('#shortcutId').value,item={id:id||'s'+Date.now(),name,emoji:$('#shortcutEmoji').value.trim()||'🖼️',image:pendingShortcutImage||''};if(id){const i=state.shortcuts.findIndex(x=>x.id===id);if(i>=0)state.shortcuts[i]=item}else state.shortcuts.push(item);persist();renderShortcuts();closeModal('shortcutModal');toast('শর্টকাট সংরক্ষণ হয়েছে')});
+$('#deleteShortcut').addEventListener('click',()=>{const id=$('#shortcutId').value;if(!id)return;if(confirm('এই শর্টকাটটি মুছে দিতে চান?')){state.shortcuts=state.shortcuts.filter(x=>x.id!==id);persist();renderShortcuts();closeModal('shortcutModal');toast('শর্টকাট মুছে ফেলা হয়েছে')}});
+$('#saveDesign').addEventListener('click',()=>{state.design={page:$('#pageColor').value,card:$('#cardColor').value,text:$('#textColor').value,brand:$('#brandColor').value,bannerHeight:Number($('#bannerHeight').value),tileWidth:Number($('#tileWidth').value)};persist();renderDesign();closeModal('settingsModal');toast('ড্যাশবোর্ডের চেহারা সংরক্ষণ হয়েছে')});
+$('#resetDesign').addEventListener('click',()=>{state.design={...defaultState.design};persist();renderDesign();toast('ডিফল্ট রং ও আকার ফিরেছে')});
+function updateClock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'})}updateClock();setInterval(updateClock,30000);
+const sidebar=$('#sidebar'),dock=$('#dock');$('#menuToggle').addEventListener('click',()=>{sidebar.classList.toggle('hide');dock.classList.toggle('full',sidebar.classList.contains('hide'))});
+function selectPage(name){if(name==='বোর্ড'){toast('আপনি মূল ড্যাশবোর্ডে আছেন');return}toast(name+' পেজটি পরবর্তী ধাপে আলাদা কোড হিসেবে যুক্ত হবে।');$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name))}
+$$('[data-page]').forEach(b=>b.addEventListener('click',()=>selectPage(b.dataset.page)));
+render();
 </script>
 </body>
 </html>
