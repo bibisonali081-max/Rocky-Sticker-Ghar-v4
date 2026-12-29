@@ -1,807 +1,393 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="pastel" data-dock="auto">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Rocky Sticker Ghar (RSG) — Fast Board & Customization System</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>রকি স্টিকার ঘর / RSG — প্রথম সেকশন ও বোর্ড সেটআপ</title>
   <style>
-    :root {
-      --bg: #eef4fb;
-      --surface: #ffffff;
-      --surface-2: #f4f8fd;
-      --text: #0f172a;
-      --muted: #52637a;
-      --border: rgba(15, 23, 42, .12);
-      --primary: #0284c7;
-      --secondary: #d97706;
-      --accent-blue: #0284c7;
-      --accent-amber: #d97706;
-      --accent-green: #059669;
-      --accent-purple: #7c3aed;
-      --accent-red: #dc2626;
-      --font: 'Hind Siliguri', sans-serif;
-      --scale: 1;
-      --radius: 16px;
-      --btn-radius: 10px;
-      --border-style: solid;
-      --shadow: 0 6px 20px rgba(15, 23, 42, .06);
-      --glow: 0 0 0 transparent;
-      --sidebar-w: 248px;
-      --dock-pad: 86px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #070c18;
-      --surface: #0f172a;
-      --surface-2: #17233f;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, .18);
-      --shadow: 0 12px 30px rgba(0, 0, 0, .42);
-    }
-
-    [data-theme="premium"] {
-      --bg: #050811;
-      --surface: #0d1426;
-      --surface-2: #14203b;
-      --text: #f8fafc;
-      --muted: #a5b4fc;
-      --border: rgba(56, 189, 248, .24);
-      --primary: #38bdf8;
-      --secondary: #f59e0b;
-      --shadow: 0 14px 34px rgba(2, 6, 23, .65);
-    }
-
-    [data-shape="square"] { --radius: 4px; --btn-radius: 4px; }
-    [data-glow="on"] { --glow: 0 0 18px color-mix(in srgb, var(--primary) 35%, transparent); }
-
     * { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0;
-      background: var(--bg); color: var(--text);
-      font-family: var(--font); font-size: calc(15px * var(--scale));
-      overflow-x: hidden;
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding-bottom: 84px;
+    }
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* ২. উপরের টপ বার */
+    .top-bar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 8px 12px; border-bottom: 1px solid currentColor;
+    }
+    .top-left, .top-right, .top-slots { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-title { font-weight: 700; font-size: 15px; }
+    .status-pill { font-size: 12px; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; }
+    .extra-slot { width: 28px; height: 28px; border: 1px dashed currentColor; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
+
+    /* ১. বাম দিকের সাইড মেনুবার (ডিফল্টভাবে বন্ধ/লুকানো) */
+    .drawer-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 40;
+    }
+    .drawer-backdrop.open { display: block; }
+    .side-drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 270px; z-index: 50;
+      transform: translateX(-100%); transition: transform 0.2s ease;
+      overflow-y: auto; padding: 12px; border-right: 1px solid currentColor;
+    }
+    .side-drawer.open { transform: translateX(0); }
+    .drawer-item, .btn {
+      width: 100%; text-align: left; padding: 8px 10px; margin-bottom: 6px;
+      border: 1px solid currentColor; border-radius: 6px; cursor: pointer; font-size: 13px;
+    }
+    .btn.inline { width: auto; margin-bottom: 0; }
+    .drawer-home { font-weight: 700; border-width: 2px; }
+
+    /* মূল কন্টেন্ট */
+    .main-content { flex: 1; padding: 12px; max-width: 1280px; width: 100%; margin: 0 auto; }
+    .section-box { border: 1px solid currentColor; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .banner-box { border: 1px dashed currentColor; border-radius: 8px; padding: 18px; text-align: center; margin-bottom: 14px; }
+
+    /* গ্রিডসমূহ */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .grid-counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .card { border: 1px solid currentColor; border-radius: 6px; padding: 10px; }
+    .card-label { font-size: 12px; opacity: 0.85; margin-bottom: 4px; }
+    .card-value { font-size: 18px; font-weight: 700; }
+    .card-sub { font-size: 12px; margin-top: 4px; }
+
+    /* কাস্টমাইজেবল শর্টকাট গ্রিড (অটো-রিসাইজ) */
+    .shortcut-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+    .shortcut-tile {
+      border: 1px solid currentColor; border-radius: 6px; padding: 10px 8px;
+      text-align: center; font-size: 12px; position: relative;
     }
 
-    .hidden { display: none !important; }
-    .muted { color: var(--muted); font-size: .86rem; }
-    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .stack { display: flex; flex-direction: column; gap: 10px; }
-    .sep { border: 0; border-top: 1px var(--border-style) var(--border); margin: 10px 0; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: var(--surface-2); border: 1px var(--border-style) var(--border);
-      padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600;
-    }
+    /* ফিল্টার ও প্রাইভেসি বার */
+    .filter-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    /* Top Header */
-    header.top {
-      position: sticky; top: 0; z-index: 60;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 16px; background: var(--surface);
-      border-bottom: 1px var(--border-style) var(--border); box-shadow: var(--shadow);
+    /* ৬. নিচের ডক বোর্ড (১২টি অপশন, সর্বোচ্চ ২ লাইন, কমপ্যাক্ট হাইট) */
+    .bottom-dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around;
+      gap: 4px; padding: 4px 6px; max-height: 76px; overflow-y: auto;
+      border-top: 1px solid currentColor;
     }
-    .logo {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; font-weight: 800; padding: 6px 11px; border-radius: var(--btn-radius);
-      box-shadow: var(--glow); letter-spacing: .4px;
+    .dock-btn {
+      flex: 1 1 78px; max-width: 120px; padding: 5px 4px; font-size: 11px;
+      border: 1px solid currentColor; border-radius: 4px; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .dock-btn.active { font-weight: 700; border-width: 2px; }
 
-    /* Layout Shell */
-    .shell { display: flex; min-height: calc(100vh - 60px); }
-    aside.side {
-      width: var(--sidebar-w); flex-shrink: 0;
-      background: var(--surface); border-right: 1px var(--border-style) var(--border);
-      padding: 12px; display: flex; flex-direction: column; gap: 6px;
-      position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto;
-    }
-    aside.side.compact { width: 76px; }
-    aside.side.compact .nav-label { display: none; }
-    .nav-item {
-      display: flex; align-items: center; gap: 10px; width: 100%;
-      padding: 10px 12px; border: 0; border-radius: var(--btn-radius);
-      background: transparent; color: var(--text); cursor: pointer;
-      font-family: inherit; font-size: .92rem; text-align: left;
-    }
-    .nav-item:hover { background: var(--surface-2); }
-    .nav-item.active {
-      background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 75%, var(--secondary)));
-      color: #fff; font-weight: 700; box-shadow: var(--glow);
-    }
-
-    main.main {
-      flex: 1; min-width: 0; padding: 16px 18px var(--dock-pad);
-      display: flex; flex-direction: column; gap: 14px;
-    }
-
-    .card {
-      background: var(--surface); border: 1px var(--border-style) var(--border);
-      border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
-      position: relative;
-    }
-
-    /* Hero & Date Bar */
-    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-    .date-bar {
-      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-      background: var(--surface); border: 1px var(--border-style) var(--border);
-      border-radius: var(--radius); padding: 10px 14px; box-shadow: var(--shadow);
-    }
-
-    /* Banner Studio Slider */
-    .banner-box {
-      position: relative; overflow: hidden; border-radius: var(--radius);
-      border: 1px var(--border-style) var(--border); box-shadow: var(--shadow);
-      background: linear-gradient(125deg, #0f172a, #0284c7 55%, #d97706);
-    }
-    .banner-slide {
-      padding: 24px; display: flex; align-items: flex-end;
-      background-size: cover; position: relative;
-    }
-    .banner-slide::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(0deg, rgba(2, 6, 23, .82), rgba(2, 6, 23, .16));
-    }
-    .banner-slide > div { position: relative; z-index: 2; color: #fff; max-width: 720px; }
-
-    /* Grids & Resizable Cards */
-    .grid-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .kpi-card {
-      background: var(--surface); border: 1px var(--border-style) var(--border);
-      border-top: 4px solid var(--accent-blue); border-radius: var(--radius);
-      padding: 13px; box-shadow: var(--shadow); position: relative; min-width: 0;
-    }
-    .kpi-card .val { font-size: 1.25rem; font-weight: 800; margin-top: 6px; }
-    .span-1 { grid-column: span 1; }
-    .span-2 { grid-column: span 2; }
-    .span-3 { grid-column: span 3; }
-    .span-4 { grid-column: span 4; }
-
-    .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .sec-title { margin: 0; font-size: 1.05rem; font-weight: 700; }
-
-    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-
-    /* Inputs & Buttons */
-    input, select, textarea {
-      width: 100%; padding: 9px 11px; border-radius: var(--btn-radius);
-      border: 1px var(--border-style) var(--border); background: var(--surface-2);
-      color: var(--text); font-family: inherit; font-size: .9rem;
-    }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 13px; border-radius: var(--btn-radius); border: 1px solid transparent;
-      cursor: pointer; font-family: inherit; font-weight: 600; font-size: .88rem;
-    }
-    .btn-p { background: var(--primary); color: #fff; box-shadow: var(--glow); }
-    .btn-s { background: var(--secondary); color: #fff; }
-    .btn-g { background: var(--accent-green); color: #fff; }
-    .btn-d { background: var(--accent-red); color: #fff; }
-    .btn-o { background: var(--surface-2); border-color: var(--border); color: var(--text); }
-    .btn-sm { padding: 5px 9px; font-size: .8rem; }
-
-    /* Design Mode Controls */
-    .design-active [data-node] {
-      outline: 2px dashed var(--accent-purple); outline-offset: 2px; cursor: grab;
-    }
-    .node-tools {
-      display: none; position: absolute; top: 8px; right: 8px; z-index: 15;
-      background: rgba(15, 23, 42, .92); color: #fff; padding: 4px 6px;
-      border-radius: 8px; gap: 4px; align-items: center;
-    }
-    .design-active .node-tools { display: flex; }
-
-    /* Dock Bar */
-    .dock {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
-      display: flex; align-items: center; justify-content: space-around; gap: 4px;
-      padding: 6px 8px; background: var(--surface);
-      border-top: 1px var(--border-style) var(--border); box-shadow: 0 -6px 20px rgba(0, 0, 0, .12);
-      overflow-x: auto;
-    }
-    [data-dock="off"] .dock { display: none !important; }
-    @media (min-width: 961px) {
-      [data-dock="auto"] .dock { display: none; }
-      [data-dock="desktop"] .dock { left: var(--sidebar-w); }
-    }
-    .dock button {
-      flex: 0 0 auto; min-width: 68px; border: 0; border-radius: var(--btn-radius);
-      background: transparent; color: var(--muted); font-family: inherit;
-      font-size: .74rem; padding: 6px 8px; cursor: pointer; white-space: nowrap;
-    }
-    .dock button.active { background: var(--surface-2); color: var(--primary); font-weight: 700; }
-
-    /* Drawer / Modal */
-    .drawer {
-      position: fixed; top: 60px; right: 0; bottom: 0; width: min(440px, 100vw);
-      z-index: 85; background: var(--surface); border-left: 1px var(--border-style) var(--border);
-      padding: 16px; overflow-y: auto; box-shadow: -12px 0 32px rgba(0, 0, 0, .22);
-    }
-    .toast {
-      position: fixed; bottom: 92px; right: 16px; z-index: 120;
-      background: #0f172a; color: #fff; border: 1px solid var(--primary);
-      padding: 10px 15px; border-radius: 12px; box-shadow: var(--shadow);
-    }
-
-    @media (max-width: 960px) {
-      aside.side {
-        position: fixed; left: 0; top: 60px; bottom: 68px; height: auto; z-index: 80;
-        transform: translateX(-105%); transition: .2s;
-      }
-      aside.side.open { transform: translateX(0); }
-      .grid-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .span-3, .span-4 { grid-column: span 2; }
-      .g2, .g3, .g4 { grid-template-columns: 1fr; }
-      main.main { padding: 12px 12px 96px; }
-    }
+    .hidden { display: none; }
+    .meta-note { font-size: 12px; opacity: 0.85; }
   </style>
 </head>
 <body>
-  <!-- Top Header -->
-  <header class="top">
-    <div class="row">
-      <button class="btn btn-o btn-sm" id="btnMenu" title="Sidebar">☰</button>
-      <span class="logo">RSG</span>
-      <div>
-        <div style="font-weight:800;line-height:1.1">Rocky Sticker Ghar</div>
-        <div class="muted">v5.15 • rocky-sticker-ghar-v4</div>
+  <div class="app-shell">
+    <!-- টপ বার -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="drawerToggleBtn" class="btn inline" type="button">☰ মেনু</button>
+        <span class="brand-title">রকি স্টিকার ঘর / RSG</span>
       </div>
-      <span class="badge" id="notifBadge">🔔 6</span>
-    </div>
-    <div class="row">
-      <span class="badge" id="clockBadge">--:--</span>
-      <span class="badge" id="syncBadge">● Synced</span>
-      <button class="btn btn-o btn-sm" id="btnDesignToggle">🎨 Design Mode</button>
-      <button class="btn btn-o btn-sm" id="btnStudioOpen">🛠 Studio</button>
-      <button class="btn btn-o btn-sm" id="btnMaskToggle" title="Privacy Mask">👁️</button>
-    </div>
-  </header>
+      <div class="top-right">
+        <span id="syncStatus" class="status-pill">Sync: Ready</span>
+        <span id="onlineStatus" class="status-pill">Online</span>
+        <span id="clockDisplay" class="status-pill">--:--:--</span>
+        <span id="dateDisplay" class="status-pill">--/--/----</span>
+        <div class="top-slots">
+          <span class="extra-slot" title="ভবিষ্যৎ স্লট ১">+1</span>
+          <span class="extra-slot" title="ভবিষ্যৎ স্লট ২">+2</span>
+        </div>
+      </div>
+    </header>
 
-  <div class="shell">
-    <aside class="side" id="sidebar"></aside>
+    <!-- সাইড ড্রয়ার ব্যাকড্রপ ও মেনু -->
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="sideDrawer" class="side-drawer" aria-label="সাইড মেনুবার">
+      <button id="rsgHomeBtn" class="drawer-item drawer-home" type="button">↺ RSG হোম (রিসেট)</button>
+      <div id="drawerMenuList"></div>
+    </aside>
 
-    <main class="main" id="fastBoard">
-      <!-- Design Mode Toolbar -->
-      <div class="card hidden" id="designBar" style="background:linear-gradient(90deg,#1e1b4b,#0f172a);color:#fff">
-        <div class="row" style="justify-content:space-between">
-          <div class="row">
-            <strong>🎨 Design Mode</strong>
-            <select id="deviceProfileSelect" style="width:130px;color:#0f172a;background:#fff">
-              <option value="desktop">Desktop Profile</option>
-              <option value="mobile">Mobile Profile</option>
-            </select>
-            <select id="dashProfileSelect" style="width:185px;color:#0f172a;background:#fff">
-              <option value="My Dashboard">My Dashboard</option>
-              <option value="Premium Dashboard">Premium Dashboard</option>
-              <option value="Daily Business Dashboard">Daily Business Dashboard</option>
-              <option value="Custom Dashboard">Custom Dashboard</option>
-            </select>
-          </div>
-          <div class="row">
-            <button class="btn btn-g btn-sm" id="btnSaveDesign">Save Design</button>
-            <button class="btn btn-o btn-sm" id="btnUndo">Undo</button>
-            <button class="btn btn-o btn-sm" id="btnRedo">Redo</button>
-            <button class="btn btn-s btn-sm" id="btnResetLayout">Reset</button>
-            <button class="btn btn-o btn-sm" id="btnBackupDesign">Backup</button>
-            <label class="btn btn-o btn-sm">Restore <input type="file" id="restoreDesignFile" accept="application/json" class="hidden" /></label>
-            <button class="btn btn-d btn-sm" id="btnExitDesign">Exit</button>
-          </div>
+    <!-- মূল পেজ -->
+    <main class="main-content">
+      <div class="section-head">
+        <div>
+          <h2 id="pageTitle" style="margin:0; font-size:20px;">বোর্ড</h2>
+          <div id="pageHookInfo" class="meta-note">প্রথম ধাপ: লেআউট, প্লেসহোল্ডার ও প্রাইভেসি মাস্কিং হুক প্রস্তুত</div>
+        </div>
+        <div class="filter-group">
+          <button id="addShortcutBtn" class="btn inline" type="button">+ শর্টকাট</button>
+          <button id="removeShortcutBtn" class="btn inline" type="button">- শর্টকাট</button>
         </div>
       </div>
 
-      <!-- Hero Section -->
-      <section class="card" data-node="hero" data-span="4">
-        <div class="node-tools">
-          <button class="btn btn-o btn-sm" onclick="FB.cycleSpan('hero')">↔ Resize</button>
-          <button class="btn btn-d btn-sm" onclick="FB.hideNode('hero')">Hide</button>
-        </div>
-        <div class="hero-top">
-          <div>
-            <h2 style="margin:0;font-size:1.45rem">শক্তিপুর</h2>
-            <div class="muted" style="margin-top:4px">৫টি ক্যাশ কাউন্টার • এক বিলে রেডিয়াম + মাল • ৩৬০° ও ভিডিও • Public Stock • কমন অনলাইন (UPI)</div>
+      <!-- ব্যানার / স্লাইডার -->
+      <section class="banner-box">
+        <strong>ব্যানার / স্লাইডার জায়গা</strong>
+        <div class="meta-note">রকি স্টিকার ঘর — প্রচারমূলক ব্যানার ও কাজের হাইলাইট স্লট</div>
+      </section>
+
+      <!-- বোর্ড পেজ (ডিফল্ট সক্রিয়) -->
+      <section id="view-board" class="section-box">
+        <div class="filter-bar">
+          <div class="filter-group">
+            <input id="datePicker" type="date" />
+            <button id="todayBtn" class="btn inline" type="button">আজ</button>
+            <button id="yesterdayBtn" class="btn inline" type="button">গতকাল</button>
+            <input id="monthPicker" type="month" />
           </div>
-          <div class="row">
-            <button class="btn btn-s btn-sm" onclick="FB.toast('রেডিয়াম ক্যামেরা (Fast Board Hook)')">📷 রেডিয়াম ক্যামেরা</button>
-            <button class="btn btn-p btn-sm" onclick="FB.toast('Public Stock View (Fast Board Hook)')">🌐 Public Stock</button>
-            <button class="btn btn-g btn-sm" id="btnQuickSync">🔄 সিঙ্ক</button>
-            <button class="btn btn-o btn-sm" id="btnOpenThemeTab">⚙️ সেটিংস</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Date & Filter Bar -->
-      <section class="date-bar" data-node="datebar" data-span="4">
-        <span class="muted">তারিখ:</span>
-        <input type="date" id="datePicker" value="2026-12-29" style="width:165px" />
-        <button class="btn btn-o btn-sm" id="btnToday">আজ</button>
-        <button class="btn btn-o btn-sm" id="btnYesterday">গতকাল</button>
-        <span class="muted">মাস:</span>
-        <input type="month" id="monthPicker" value="2026-12" style="width:165px" />
-        <button class="btn btn-p btn-sm" id="btnBalanceView" style="margin-left:auto">👁️ ব্যালেন্স দেখুন</button>
-      </section>
-
-      <!-- Banner Studio Live Slot -->
-      <section class="banner-box" data-node="banner" data-span="4" id="bannerSlot"></section>
-
-      <!-- KPI Cards (8 Cards, Colored Top Borders) -->
-      <section class="grid-board" id="kpiBoard"></section>
-
-      <!-- 5 Cash Counters & Counter-wise UPI -->
-      <section class="card" data-node="cash5" data-span="4">
-        <div class="node-tools">
-          <button class="btn btn-d btn-sm" onclick="FB.hideNode('cash5')">Hide</button>
-        </div>
-        <div class="sec-head">
-          <h3 class="sec-title">৫টি ক্যাশ কাউন্টার ও কাউন্টার-ভিত্তিক অনলাইন (UPI)</h3>
-          <button class="btn btn-s btn-sm" onclick="FB.toast('কাউন্টার / ব্যাংক / ঘর ট্রান্সফার মোড')">⇄ কাউন্টার / ব্যাংক / ঘর ট্রান্সফার</button>
-        </div>
-        <div class="g4" id="cash5Grid"></div>
-      </section>
-
-      <!-- Bank & Home Privacy Locked -->
-      <section class="card" data-node="bank" data-span="4">
-        <div class="node-tools">
-          <button class="btn btn-d btn-sm" onclick="FB.hideNode('bank')">Hide</button>
-        </div>
-        <div class="sec-head">
-          <h3 class="sec-title">ব্যাংক ও ঘরের জমা (প্রাইভেসি লকড)</h3>
-          <button class="btn btn-s btn-sm" id="btnPersonalLedger">📒 পার্সোনাল খাতা খুলুন</button>
-        </div>
-        <div class="g4" id="bankGrid"></div>
-      </section>
-
-      <!-- Chart + Custom Widgets -->
-      <section class="grid-board" id="widgetBoard"></section>
-
-      <!-- Quick Shortcuts -->
-      <section class="card" data-node="shortcuts" data-span="4">
-        <div class="node-tools">
-          <button class="btn btn-d btn-sm" onclick="FB.hideNode('shortcuts')">Hide</button>
-        </div>
-        <div class="sec-head">
-          <h3 class="sec-title">কুইক শর্টকাট (Quick Shortcuts)</h3>
-          <div class="row">
-            <input id="newScName" placeholder="নতুন শর্টকাট নাম" style="width:170px" />
-            <input id="newScIcon" value="⚡" style="width:62px;text-align:center" />
-            <button class="btn btn-p btn-sm" id="btnAddSc">+ যোগ</button>
+          <div class="filter-group">
+            <button id="privacyToggleBtn" class="btn inline" type="button">ব্যালেন্স দেখুন</button>
           </div>
         </div>
-        <div class="g4" id="shortcutGrid"></div>
+
+        <!-- সারসংক্ষেপ কার্ড: ২ সারি × ৪ কলাম = ৮টি কার্ড -->
+        <div class="grid-4">
+          <div class="card" data-hook="total-cash"><div class="card-label">মোট নগদ (৫ কাউন্টার)</div><div class="card-value maskable" data-val="₹42,500">••••</div></div>
+          <div class="card" data-hook="common-upi"><div class="card-label">কমন অনলাইন (UPI)</div><div class="card-value maskable" data-val="₹18,200">••••</div></div>
+          <div class="card" data-hook="day-sales"><div class="card-label">নির্বাচিত দিনের বিক্রি</div><div class="card-value maskable" data-val="₹9,450">••••</div></div>
+          <div class="card" data-hook="month-sales"><div class="card-label">মাসের মোট বিক্রি / বাকি</div><div class="card-value maskable" data-val="₹2,45,000 / ₹12,000">••••</div></div>
+        </div>
+        <div class="grid-4">
+          <div class="card" data-hook="stock-sell"><div class="card-label">বর্তমান স্টক ভ্যালু (বিক্রি)</div><div class="card-value maskable" data-val="₹3,80,000">••••</div></div>
+          <div class="card" data-hook="stock-buy"><div class="card-label">বর্তমান স্টক ভ্যালু (কেনা)</div><div class="card-value maskable" data-val="₹2,65,000">••••</div></div>
+          <div class="card" data-hook="stock-profit"><div class="card-label">সম্ভাব্য স্টক লাভ</div><div class="card-value maskable" data-val="₹1,15,000">••••</div></div>
+          <div class="card" data-hook="month-net-profit"><div class="card-label">মাসের আনুমানিক নিট লাভ</div><div class="card-value maskable" data-val="₹64,000">••••</div></div>
+        </div>
       </section>
 
-      <!-- Backup & Restore -->
-      <section class="card" data-node="backup" data-span="4">
-        <div class="sec-head">
-          <h3 class="sec-title">ব্যাকআপ ও রিস্টোর</h3>
-          <div class="row">
-            <button class="btn btn-g btn-sm" id="btnJsonBackup">⬇ JSON ব্যাকআপ</button>
-            <label class="btn btn-o btn-sm">⬆ রিস্টোর <input type="file" id="jsonRestoreInput" accept="application/json" class="hidden" /></label>
-          </div>
+      <!-- মাঝের ৩ কলামের অংশ -->
+      <section class="grid-3">
+        <div class="card"><strong>গ্রাফ প্যানেল</strong><div class="card-sub">বিক্রি ও প্রবণতা চার্ট প্লেসহোল্ডার</div></div>
+        <div class="card"><strong>স্টক ভ্যালু সারসংক্ষেপ</strong><div class="card-sub">ক্যাটাগরিভিত্তিক স্টক সারসংক্ষেপ হুক</div></div>
+        <div class="card"><strong>নোটিস ও আপডেট</strong><div class="card-sub">পিকআপ টোকেন ও সিঙ্ক নোটিস প্লেসহোল্ডার</div></div>
+      </section>
+
+      <!-- ৫টি ক্যাশ কাউন্টার ও কাউন্টার-ভিত্তিক অনলাইন (UPI) -->
+      <section class="section-box">
+        <div class="section-head">
+          <h3 style="margin:0; font-size:16px;">৫টি ক্যাশ কাউন্টার ও কাউন্টার-ভিত্তিক অনলাইন (UPI)</h3>
+          <button id="transferBtn" class="btn inline" type="button">কাউন্টার / ব্যাংক / ঘর ট্রান্সফার</button>
+        </div>
+        <div id="countersGrid" class="grid-counters"></div>
+      </section>
+
+      <!-- ব্যাংক ও ঘরের জমা (প্রাইভেসি লকড) -->
+      <section class="section-box">
+        <div class="section-head">
+          <h3 style="margin:0; font-size:16px;">ব্যাংক ও ঘরের জমা (প্রাইভেসি লকড)</h3>
+          <button id="personalLedgerBtn" class="btn inline" type="button">পার্সোনাল খাতা খুলুন</button>
+        </div>
+        <div id="vaultsGrid" class="grid-4"></div>
+      </section>
+
+      <!-- কাস্টমাইজেবল মেশিন ও সার্ভিস শর্টকাট গ্রিড -->
+      <section class="section-box">
+        <div class="section-head">
+          <h3 style="margin:0; font-size:16px;">মেশিন ও সার্ভিস শর্টকাট গ্রিড</h3>
+          <span id="shortcutCountLabel" class="meta-note"></span>
+        </div>
+        <div id="shortcutGrid" class="shortcut-grid"></div>
+      </section>
+
+      <!-- অন্যান্য পেজের প্লেসহোল্ডার ভিউ -->
+      <section id="view-placeholder" class="section-box hidden">
+        <h3 id="placeholderHeading" style="margin-top:0;"></h3>
+        <p id="placeholderDesc" class="meta-note"></p>
+        <div id="socialControlBox" class="hidden">
+          <p><strong>সোশ্যাল কন্ট্রোল (ডাইরেক্ট আপলোড — URL বক্স নেই):</strong></p>
+          <input id="directMediaInput" type="file" accept="image/*" capture="environment" />
+          <div id="uploadPipelineStatus" class="card-sub">স্ট্যাটাস: প্রস্তুত</div>
         </div>
       </section>
     </main>
+
+    <!-- নিচের ডক বোর্ড (১২টি অপশন: ১–১২) -->
+    <nav id="bottomDock" class="bottom-dock" aria-label="নিচের ডক বোর্ড"></nav>
   </div>
 
-  <!-- Bottom Dock Bar -->
-  <nav class="dock" id="dockBar"></nav>
-
-  <!-- Customization Studio Drawer -->
-  <aside class="drawer hidden" id="studioDrawer">
-    <div class="row" style="justify-content:space-between">
-      <h3 style="margin:0">🛠 Studio & Customization</h3>
-      <button class="btn btn-d btn-sm" id="btnStudioClose">✕</button>
-    </div>
-    <hr class="sep" />
-
-    <div class="stack">
-      <strong>১. Theme Customization Center</strong>
-      <div class="g2">
-        <select id="thPreset">
-          <option value="pastel">Light / Soft Pastel (Default)</option>
-          <option value="dark">Dark Theme</option>
-          <option value="premium">Premium Neon Dark</option>
-        </select>
-        <select id="thFont">
-          <option value="'Hind Siliguri', sans-serif">Hind Siliguri</option>
-          <option value="'Noto Sans Bengali', sans-serif">Noto Sans Bengali</option>
-          <option value="'Tiro Bangla', serif">Tiro Bangla</option>
-        </select>
-        <input type="color" id="thPrimary" value="#0284c7" />
-        <input type="color" id="thSecondary" value="#d97706" />
-        <select id="thShape"><option value="rounded">Rounded Corner</option><option value="square">Square Corner</option></select>
-        <select id="thBorder"><option value="solid">Solid Border</option><option value="dashed">Dashed Border</option></select>
-        <input type="number" id="thScale" step="0.05" min="0.85" max="1.25" value="1" />
-        <select id="thGlow"><option value="off">Glow Off</option><option value="on">Glow On</option></select>
-      </div>
-      <button class="btn btn-p btn-sm" id="btnApplyTheme">থিম প্রয়োগ করুন</button>
-    </div>
-
-    <hr class="sep" />
-
-    <div class="stack">
-      <strong>২. Dock Bar ও Sidebar কন্ট্রোল</strong>
-      <div class="g2">
-        <select id="dockModeSelect">
-          <option value="auto">Dock: Mobile Auto</option>
-          <option value="desktop">Dock: Desktop + Mobile</option>
-          <option value="off">Dock: Off</option>
-        </select>
-        <button class="btn btn-o btn-sm" id="btnSidebarCompact">Sidebar Compact Toggle</button>
-      </div>
-      <div id="sidebarConfigList" class="stack"></div>
-    </div>
-
-    <hr class="sep" />
-
-    <div class="stack">
-      <strong>৩. Banner Studio (Dashboard Only)</strong>
-      <input id="bnTitle" placeholder="ব্যানার শিরোনাম" />
-      <input id="bnSub" placeholder="সাব-টাইটেল" />
-      <div class="g2">
-        <input type="number" id="bnHeight" value="180" min="110" max="360" placeholder="উচ্চতা (px)" />
-        <input type="number" id="bnInterval" value="4500" min="1500" step="500" placeholder="Slide ms" />
-      </div>
-      <div class="g2">
-        <label class="btn btn-o btn-sm">💻 Desktop ছবি <input type="file" id="bnDeskFile" accept="image/*" class="hidden" /></label>
-        <label class="btn btn-o btn-sm">📱 Mobile ছবি <input type="file" id="bnMobFile" accept="image/*" class="hidden" /></label>
-      </div>
-      <div class="g3">
-        <input type="number" id="bnCropZoom" step="0.1" min="1" max="2.5" value="1" placeholder="Crop/Zoom" />
-        <select id="bnPos">
-          <option value="center">Center</option>
-          <option value="top">Top</option>
-          <option value="bottom">Bottom</option>
-        </select>
-        <select id="bnAuto"><option value="on">Auto Slide ON</option><option value="off">OFF</option></select>
-      </div>
-      <div class="row">
-        <button class="btn btn-g btn-sm" id="btnAddBanner">+ Banner যোগ</button>
-        <button class="btn btn-s btn-sm" id="btnPreviewBanner">Live Preview</button>
-      </div>
-      <div class="banner-box" id="bnPreview"></div>
-      <div id="bnList" class="stack"></div>
-    </div>
-
-    <hr class="sep" />
-
-    <div class="stack">
-      <strong>৪. নতুন Widget ও PIN সেটিংস</strong>
-      <div class="g3">
-        <input id="nwTitle" placeholder="Widget নাম" />
-        <input id="nwVal" placeholder="মান / নোট" />
-        <button class="btn btn-p btn-sm" id="btnAddWidget">+ যোগ</button>
-      </div>
-      <div class="row">
-        <input type="password" id="pinSet" placeholder="নতুন Delete PIN" style="flex:1" />
-        <button class="btn btn-o btn-sm" id="btnSavePin">PIN সেভ</button>
-      </div>
-    </div>
-  </aside>
-
-  <div class="toast hidden" id="toast"></div>
-
   <script>
-  (() => {
-    const KEY = "RSG_FASTBOARD_V1";
-    const DEFAULT_SHORTCUTS = [
-      ["এক বিল বুক", "🧾"], ["রেডিয়াম ক্যামেরা", "📷"], ["স্টক এন্ট্রি", "➕"],
-      ["স্টক চেক", "📦"], ["হেলমেট ও পার্টস", "🪖"], ["চাবি ও অ্যাক্সেসরিজ", "🔑"],
-      ["মোবাইল স্টিকার", "📱"], ["জেরক্স ও প্রিন্ট", "🖨️"], ["ল্যামিনেশন ও PVC", "🪪"]
+    const MENU_ITEMS = [
+      'বোর্ড', 'RSG APP', 'স্টক', 'স্টক চেক', 'স্টক এন্ট্রি',
+      'রেডিয়াম এন্ট্রি', 'বিলিং', 'অনলাইন স্টক', 'কেনা খাতা',
+      'সংসার খরচ', 'দোকান খরচ', 'লাভ ক্ষতি', 'সেটিংস', 'JOON ব্যাকআপ'
+    ];
+    const DOCK_ITEMS = MENU_ITEMS.slice(0, 12); // RSG হোম, সেটিংস, JOON ব্যাকআপ বাদ
+
+    const COUNTERS = [
+      { name: '১. মেন ক্যাশ', cash: '₹15,000', upi: '••••' },
+      { name: '২. হেলমেট ক্যাশ', cash: '₹7,200', upi: '••••' },
+      { name: '৩. চাবি ক্যাশ', cash: '₹5,400', upi: '••••' },
+      { name: '৪. মোবাইলের স্টিকার ক্যাশ', cash: '₹8,900', upi: '••••' },
+      { name: '৫. জেরক্স প্রিন্ট আউট ক্যাশ', cash: '₹6,000', upi: '••••' }
     ];
 
-    const defaultState = () => ({
-      pin: "1234",
-      masked: true,
-      sidebarCompact: false,
-      dockMode: "auto",
-      activeProfile: "My Dashboard",
-      theme: { preset: "pastel", primary: "#0284c7", secondary: "#d97706", font: "'Hind Siliguri', sans-serif", shape: "rounded", border: "solid", scale: 1, glow: "off" },
-      banners: [{ title: "Rocky Sticker Ghar • শক্তিপুর হাই স্কুল মোড়", sub: "বাইক স্টিকার, হেলমেট, রেডিয়াম কাটিং ও প্রিন্টিং", desk: "", mob: "", height: 180, interval: 4500, pos: "center", zoom: 1, auto: true, visible: true }],
-      kpis: [
-        { id: "k1", label: "মোট নগদ (৫ কাউন্টার)", val: 48500, color: "#0284c7", span: 1 },
-        { id: "k2", label: "কমন অনলাইন (UPI)", val: 19200, color: "#059669", span: 1 },
-        { id: "k3", label: "নির্বাচিত দিনের বিক্রি", val: 6450, color: "#d97706", span: 1 },
-        { id: "k4", label: "মাসের মোট বিক্রি / বাকি", val: 184000, color: "#7c3aed", span: 1 },
-        { id: "k5", label: "বর্তমান স্টক ভ্যালু (বিক্রি)", val: 312000, color: "#0284c7", span: 1 },
-        { id: "k6", label: "বর্তমান স্টক ভ্যালু (কেনা)", val: 215000, color: "#d97706", span: 1 },
-        { id: "k7", label: "সম্ভাব্য স্টক লাভ", val: 97000, color: "#059669", span: 1 },
-        { id: "k8", label: "মাসের আনুমানিক নিট লাভ", val: 42800, color: "#dc2626", span: 1 }
-      ],
-      cash5: [
-        { name: "১. মেন ক্যাশ", bal: 18000, upi: 6200, color: "#0284c7" },
-        { name: "২. হেলমেট ক্যাশ", bal: 9500, upi: 3100, color: "#d97706" },
-        { name: "৩. চাবি ক্যাশ", bal: 6200, upi: 2400, color: "#059669" },
-        { name: "৪. মোবাইলের স্টিকার ক্যাশ", bal: 8400, upi: 4100, color: "#7c3aed" },
-        { name: "৫. জেরক্স প্রিন্ট আউট ক্যাশ", bal: 6400, upi: 3400, color: "#dc2626" }
-      ],
-      bank: [
-        { name: "মেইন ব্যাংক অ্যাকাউন্ট", bal: 125000, color: "#0284c7" },
-        { name: "অন্য ব্যাংক অ্যাকাউন্ট", bal: 34000, color: "#7c3aed" },
-        { name: "ঘরের জমা (সেফ)", bal: 52000, color: "#059669" },
-        { name: "মানিব্যাগ (পকেটে)", bal: 3800, color: "#d97706" }
-      ],
-      shortcuts: DEFAULT_SHORTCUTS.map(([name, icon], i) => ({ id: "sc" + i, name, icon, visible: true })),
-      sidebarItems: [
-        ["fastboard", "⚡", "Fast Board", true],
-        ["studio", "🎨", "Banner & Theme", true],
-        ["shortcuts", "🧩", "Shortcuts", true],
-        ["backup", "💾", "Backup", true]
-      ],
-      customWidgets: [{ id: "w1", title: "আজকের আপডেট", value: "৫টি কাউন্টার ও UPI সিঙ্ক প্রস্তুত", span: 2 }],
-      hiddenNodes: [],
-      undoStack: [],
-      redoStack: []
-    });
+    const VAULTS = [
+      { name: 'মেইন ব্যাংক অ্যাকাউন্ট', val: '₹1,25,000' },
+      { name: 'অন্য ব্যাংক অ্যাকাউন্ট', val: '₹40,000' },
+      { name: 'ঘরের জমা (সেফ)', val: '₹32,000' },
+      { name: 'মানিব্যাগ (পকেট)', val: '₹3,500' }
+    ];
 
-    let state = { ...defaultState(), ...(JSON.parse(localStorage.getItem(KEY) || "null") || {}) };
-    let designMode = false;
-    let slideIdx = 0;
-    let slideTimer = null;
-    let tempBn = { desk: "", mob: "" };
+    let shortcuts = [
+      'বাইক স্টিকার মেশিন', 'হেলমেট স্টিকার', 'বাইকের চাবি কাটিং',
+      'মোবাইল স্কিন কাটিং', 'প্রিন্টার / জেরক্স', 'ল্যামিনেশন',
+      'নাম্বার প্লেট পাঞ্চ', 'LED / ফগ লাইট'
+    ];
 
-    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
-    const pushUndo = () => { state.undoStack.push(JSON.stringify({ kpis: state.kpis, shortcuts: state.shortcuts, customWidgets: state.customWidgets, hiddenNodes: state.hiddenNodes })); state.redoStack = []; };
-    const toast = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.classList.remove("hidden"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add("hidden"), 2300); };
-    const fmt = (n) => state.masked ? "••••" : "₹" + Number(n || 0).toLocaleString("en-IN");
-    const checkPin = () => { const p = prompt("Delete PIN দিন (ডিফল্ট: 1234):"); if (p === null) return false; if (p.trim() !== state.pin) { toast("ভুল Delete PIN!"); return false; } return true; };
-    const readImg = (f) => f ? new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); }) : Promise.resolve("");
+    let activePage = 'বোর্ড';
+    let balanceVisible = false;
 
-    function applyTheme() {
-      const t = state.theme;
-      const r = document.documentElement;
-      r.setAttribute("data-theme", t.preset || "pastel");
-      r.setAttribute("data-shape", t.shape || "rounded");
-      r.setAttribute("data-glow", t.glow || "off");
-      r.setAttribute("data-dock", state.dockMode || "auto");
-      r.style.setProperty("--primary", t.primary || "#0284c7");
-      r.style.setProperty("--secondary", t.secondary || "#d97706");
-      r.style.setProperty("--font", t.font || "'Hind Siliguri', sans-serif");
-      r.style.setProperty("--scale", t.scale || 1);
-      r.style.setProperty("--border-style", t.border || "solid");
-      document.getElementById("sidebar").classList.toggle("compact", !!state.sidebarCompact);
+    const drawer = document.getElementById('sideDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+
+    function setDrawer(open) {
+      drawer.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
     }
 
-    function startSlider() {
-      clearInterval(slideTimer);
-      const vis = state.banners.filter(b => b.visible !== false);
-      if (!vis.length || vis[0].auto === false) return;
-      slideTimer = setInterval(() => { slideIdx++; renderBanner(); }, Math.max(1500, Number(vis[0].interval || 4500)));
-    }
-
-    function renderBanner() {
-      const el = document.getElementById("bannerSlot");
-      if (state.hiddenNodes.includes("banner")) { el.classList.add("hidden"); return; }
-      el.classList.remove("hidden");
-      const vis = state.banners.filter(b => b.visible !== false);
-      if (!vis.length) { el.innerHTML = `<div class="banner-slide" style="min-height:150px"><div><h3 style="margin:0">Banner Studio খালি</h3></div></div>`; return; }
-      const cur = vis[slideIdx % vis.length];
-      const img = (window.innerWidth <= 960 && cur.mob) ? cur.mob : cur.desk;
-      const h = Number(cur.height || 180);
-      el.innerHTML = `<div class="banner-slide" style="min-height:${h}px;background-position:${cur.pos || "center"};${img ? `background-image:url('${img}');transform:scale(${cur.zoom || 1})` : ""}"><div><h2 style="margin:0">${cur.title}</h2><p style="margin:4px 0 0">${cur.sub || ""}</p></div></div>`;
-    }
-
-    function render() {
-      applyTheme();
-      renderBanner();
-
-      // Hidden nodes
-      document.querySelectorAll("[data-node]").forEach(n => {
-        if (["banner", "shortcuts", "backup"].includes(n.dataset.node)) return;
-        n.classList.toggle("hidden", state.hiddenNodes.includes(n.dataset.node));
+    function renderMenus() {
+      const drawerList = document.getElementById('drawerMenuList');
+      drawerList.innerHTML = '';
+      MENU_ITEMS.forEach((label, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'drawer-item';
+        btn.textContent = `${idx + 1}. ${label}`;
+        btn.onclick = () => { navigateTo(label); setDrawer(false); };
+        drawerList.appendChild(btn);
       });
 
-      // Sidebar & Dock
-      const sb = document.getElementById("sidebar");
-      sb.innerHTML = state.sidebarItems.filter(x => x[3]).map(([id, ic, lb]) =>
-        `<button class="nav-item ${id === "fastboard" ? "active" : ""}" onclick="FB.nav('${id}')"><span>${ic}</span><span class="nav-label">${lb}</span></button>`
-      ).join("");
-
-      document.getElementById("dockBar").innerHTML = state.sidebarItems.filter(x => x[3]).map(([id, ic, lb]) =>
-        `<button class="${id === "fastboard" ? "active" : ""}" onclick="FB.nav('${id}')">${ic}<br>${lb}</button>`
-      ).join("");
-
-      // KPIs
-      document.getElementById("kpiBoard").innerHTML = state.kpis.map(k =>
-        `<div class="kpi-card span-${k.span || 1}" data-node="${k.id}" style="border-top-color:${k.color}">
-          <div class="node-tools"><button class="btn btn-o btn-sm" onclick="FB.cycleSpan('${k.id}')">↔</button><button class="btn btn-d btn-sm" onclick="FB.hideNode('${k.id}')">×</button></div>
-          <div class="muted">${k.label}</div>
-          <div class="val">${fmt(k.val)}</div>
-        </div>`
-      ).join("");
-
-      // Cash 5
-      document.getElementById("cash5Grid").innerHTML = state.cash5.map(c =>
-        `<div class="kpi-card" style="border-top-color:${c.color}"><div style="font-weight:700">${c.name}</div><div class="val">${fmt(c.bal)}</div><div class="muted" style="margin-top:4px">UPI: ${fmt(c.upi)}</div></div>`
-      ).join("");
-
-      // Bank
-      document.getElementById("bankGrid").innerHTML = state.bank.map(b =>
-        `<div class="kpi-card" style="border-top-color:${b.color}"><div style="font-weight:700">${b.name}</div><div class="val">${fmt(b.bal)}</div></div>`
-      ).join("");
-
-      // Widgets
-      document.getElementById("widgetBoard").innerHTML = state.customWidgets.map(w =>
-        `<div class="card span-${w.span || 2}" data-node="${w.id}">
-          <div class="node-tools"><button class="btn btn-o btn-sm" onclick="FB.cycleSpan('${w.id}')">↔</button><button class="btn btn-d btn-sm" onclick="FB.delWidget('${w.id}')">×</button></div>
-          <h3 class="sec-title">${w.title}</h3>
-          <div class="muted" style="margin-top:6px">${w.value}</div>
-        </div>`
-      ).join("");
-
-      // Shortcuts
-      const scSec = document.querySelector('[data-node="shortcuts"]');
-      scSec.classList.toggle("hidden", state.hiddenNodes.includes("shortcuts"));
-      document.getElementById("shortcutGrid").innerHTML = state.shortcuts.filter(s => s.visible).map(s =>
-        `<div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center">
-          <button class="btn btn-o" style="flex:1;justify-content:flex-start" onclick="FB.toast('${s.name} ওপেন হচ্ছে')">${s.icon} ${s.name}</button>
-          <button class="btn btn-d btn-sm" style="margin-left:6px" onclick="FB.hideShortcut('${s.id}')">×</button>
-        </div>`
-      ).join("");
-
-      // Backup section
-      document.querySelector('[data-node="backup"]').classList.toggle("hidden", state.hiddenNodes.includes("backup"));
-
-      // Studio lists
-      document.getElementById("sidebarConfigList").innerHTML = state.sidebarItems.map((it, i) =>
-        `<div class="row" style="justify-content:space-between"><span>${it[1]} ${it[2]}</span><button class="btn btn-o btn-sm" onclick="FB.toggleSide(${i})">${it[3] ? "Visible" : "Hidden"}</button></div>`
-      ).join("");
-      document.getElementById("bnList").innerHTML = state.banners.map((b, i) =>
-        `<div class="row" style="justify-content:space-between"><span>${b.title}</span><div class="row"><button class="btn btn-o btn-sm" onclick="FB.toggleBn(${i})">${b.visible === false ? "Show" : "Hide"}</button><button class="btn btn-d btn-sm" onclick="FB.delBn(${i})">×</button></div></div>`
-      ).join("");
-
-      // Mask icon
-      document.getElementById("btnMaskToggle").textContent = state.masked ? "🙈" : "👁️";
-      document.querySelectorAll("[data-node]").forEach(el => el.draggable = designMode);
+      const dock = document.getElementById('bottomDock');
+      dock.innerHTML = '';
+      DOCK_ITEMS.forEach((label) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `dock-btn ${activePage === label ? 'active' : ''}`;
+        btn.textContent = label;
+        btn.onclick = () => navigateTo(label);
+        dock.appendChild(btn);
+      });
     }
 
-    // Clock
-    const tick = () => { document.getElementById("clockBadge").textContent = new Date().toLocaleTimeString("bn-IN", { hour: "2-digit", minute: "2-digit" }); };
-    tick(); setInterval(tick, 15000);
+    function renderCountersAndVaults() {
+      const cGrid = document.getElementById('countersGrid');
+      cGrid.innerHTML = COUNTERS.map(c => `
+        <div class="card">
+          <div class="card-label">${c.name}</div>
+          <div class="card-value maskable" data-val="${c.cash}">${balanceVisible ? c.cash : '••••'}</div>
+          <div class="card-sub">UPI: ${balanceVisible ? 'LIVE' : c.upi}</div>
+        </div>
+      `).join('');
 
-    // Drag & Drop Resize
-    let dragNode = null;
-    document.addEventListener("dragstart", e => { if (designMode) dragNode = e.target.closest("[data-node]"); });
-    document.addEventListener("dragover", e => { if (designMode) e.preventDefault(); });
-    document.addEventListener("drop", e => {
-      const target = e.target.closest("[data-node]");
-      if (!designMode || !dragNode || !target || dragNode === target) return;
-      pushUndo();
-      const swap = (arr) => {
-        const a = arr.findIndex(x => x.id === dragNode.dataset.node);
-        const b = arr.findIndex(x => x.id === target.dataset.node);
-        if (a > -1 && b > -1) [arr[a], arr[b]] = [arr[b], arr[a]];
-      };
-      swap(state.kpis); swap(state.customWidgets);
-      save(); render();
-    });
+      const vGrid = document.getElementById('vaultsGrid');
+      vGrid.innerHTML = VAULTS.map(v => `
+        <div class="card">
+          <div class="card-label">${v.name}</div>
+          <div class="card-value maskable" data-val="${v.val}">${balanceVisible ? v.val : '••••'}</div>
+        </div>
+      `).join('');
 
-    // Controls
-    document.getElementById("btnMenu").onclick = () => document.getElementById("sidebar").classList.toggle("open");
-    document.getElementById("btnStudioOpen").onclick = () => document.getElementById("studioDrawer").classList.remove("hidden");
-    document.getElementById("btnStudioClose").onclick = () => document.getElementById("studioDrawer").classList.add("hidden");
-    document.getElementById("btnOpenThemeTab").onclick = () => document.getElementById("studioDrawer").classList.remove("hidden");
-    document.getElementById("btnMaskToggle").onclick = () => { state.masked = !state.masked; save(); render(); };
-    document.getElementById("btnBalanceView").onclick = () => { state.masked = !state.masked; save(); render(); toast(state.masked ? "ব্যালেন্স লুকানো হয়েছে" : "ব্যালেন্স দেখানো হচ্ছে"); };
-    document.getElementById("btnQuickSync").onclick = () => { document.getElementById("syncBadge").textContent = "● Synced Now"; toast("Fast Board সিঙ্ক হয়েছে"); };
-
-    document.getElementById("btnDesignToggle").onclick = () => {
-      designMode = !designMode;
-      document.body.classList.toggle("design-active", designMode);
-      document.getElementById("designBar").classList.toggle("hidden", !designMode);
-      render();
-    };
-    document.getElementById("btnExitDesign").onclick = () => { designMode = false; document.body.classList.remove("design-active"); document.getElementById("designBar").classList.add("hidden"); render(); };
-    document.getElementById("btnSaveDesign").onclick = () => { save(); toast("ডিজাইন সংরক্ষিত হয়েছে"); };
-    document.getElementById("btnUndo").onclick = () => {
-      const prev = state.undoStack.pop(); if (!prev) return toast("Undo নেই");
-      state.redoStack.push(JSON.stringify({ kpis: state.kpis, shortcuts: state.shortcuts, customWidgets: state.customWidgets, hiddenNodes: state.hiddenNodes }));
-      Object.assign(state, JSON.parse(prev)); save(); render();
-    };
-    document.getElementById("btnRedo").onclick = () => {
-      const next = state.redoStack.pop(); if (!next) return toast("Redo নেই");
-      state.undoStack.push(JSON.stringify({ kpis: state.kpis, shortcuts: state.shortcuts, customWidgets: state.customWidgets, hiddenNodes: state.hiddenNodes }));
-      Object.assign(state, JSON.parse(next)); save(); render();
-    };
-    document.getElementById("btnResetLayout").onclick = () => { if (!checkPin()) return; state = defaultState(); save(); render(); toast("Reset সম্পন্ন"); };
-    document.getElementById("btnBackupDesign").onclick = () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
-      a.download = "RSG-FastBoard-Backup.json"; a.click();
-    };
-    document.getElementById("restoreDesignFile").onchange = async e => {
-      if (!checkPin()) return;
-      const f = e.target.files[0]; if (!f) return;
-      state = { ...defaultState(), ...JSON.parse(await f.text()) }; save(); render(); toast("Restore সম্পন্ন");
-    };
-    document.getElementById("btnJsonBackup").onclick = () => document.getElementById("btnBackupDesign").click();
-    document.getElementById("jsonRestoreInput").onchange = e => document.getElementById("restoreDesignFile").files = e.target.files, document.getElementById("restoreDesignFile").dispatchEvent(new Event("change"));
-
-    document.getElementById("btnApplyTheme").onclick = () => {
-      state.theme = {
-        preset: document.getElementById("thPreset").value,
-        font: document.getElementById("thFont").value,
-        primary: document.getElementById("thPrimary").value,
-        secondary: document.getElementById("thSecondary").value,
-        shape: document.getElementById("thShape").value,
-        border: document.getElementById("thBorder").value,
-        scale: Number(document.getElementById("thScale").value || 1),
-        glow: document.getElementById("thGlow").value
-      };
-      save(); render(); toast("থিম প্রয়োগ হয়েছে");
-    };
-    document.getElementById("dockModeSelect").onchange = e => { state.dockMode = e.target.value; save(); applyTheme(); };
-    document.getElementById("btnSidebarCompact").onclick = () => { state.sidebarCompact = !state.sidebarCompact; save(); applyTheme(); };
-
-    document.getElementById("bnDeskFile").onchange = async e => tempBn.desk = await readImg(e.target.files[0]);
-    document.getElementById("bnMobFile").onchange = async e => tempBn.mob = await readImg(e.target.files[0]);
-    document.getElementById("btnPreviewBanner").onclick = () => {
-      const h = Number(document.getElementById("bnHeight").value || 180);
-      const img = (window.innerWidth <= 960 && tempBn.mob) ? tempBn.mob : tempBn.desk;
-      document.getElementById("bnPreview").innerHTML = `<div class="banner-slide" style="min-height:${h}px;background-position:${document.getElementById("bnPos").value};${img ? `background-image:url('${img}');transform:scale(${document.getElementById("bnCropZoom").value || 1})` : ""}"><div><h3 style="margin:0">${document.getElementById("bnTitle").value || "Preview"}</h3><p style="margin:4px 0 0">${document.getElementById("bnSub").value || ""}</p></div></div>`;
-    };
-    document.getElementById("btnAddBanner").onclick = () => {
-      state.banners.push({
-        title: document.getElementById("bnTitle").value || "RSG Banner",
-        sub: document.getElementById("bnSub").value || "",
-        height: Number(document.getElementById("bnHeight").value || 180),
-        interval: Number(document.getElementById("bnInterval").value || 4500),
-        pos: document.getElementById("bnPos").value,
-        zoom: Number(document.getElementById("bnCropZoom").value || 1),
-        auto: document.getElementById("bnAuto").value === "on",
-        desk: tempBn.desk, mob: tempBn.mob, visible: true
+      document.querySelectorAll('#view-board .maskable').forEach(el => {
+        el.textContent = balanceVisible ? el.dataset.val : '••••';
       });
-      tempBn = { desk: "", mob: "" }; save(); startSlider(); render(); toast("Banner যোগ হয়েছে");
+    }
+
+    function renderShortcuts() {
+      const grid = document.getElementById('shortcutGrid');
+      grid.innerHTML = shortcuts.map(name => `<div class="shortcut-tile">${name}</div>`).join('');
+      document.getElementById('shortcutCountLabel').textContent = `মোট আইকন: ${shortcuts.length} (অটো-রিসাইজ সক্রিয়)`;
+    }
+
+    function navigateTo(pageName) {
+      activePage = pageName;
+      document.getElementById('pageTitle').textContent = pageName;
+      const isBoard = pageName === 'বোর্ড';
+      document.getElementById('view-board').classList.toggle('hidden', !isBoard);
+      const placeholder = document.getElementById('view-placeholder');
+      placeholder.classList.toggle('hidden', isBoard);
+
+      if (!isBoard) {
+        document.getElementById('placeholderHeading').textContent = `${pageName} — কাঠামো ও হুক`;
+        document.getElementById('placeholderDesc').textContent =
+          pageName === 'RSG APP'
+            ? 'শো-কেস + পিকআপ টোকেন/বুকিং + ঘরে ঘরে লাইভ ফিড (কোনো পেমেন্ট গেটওয়ে নেই)।'
+            : 'প্রথম ধাপের প্লেসহোল্ডার পেজ; বিস্তারিত হিসাব ও লজিক পরবর্তী ধাপে যুক্ত হবে।';
+        document.getElementById('socialControlBox').classList.toggle('hidden', pageName !== 'বিলিং');
+      }
+      renderMenus();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clockDisplay').textContent = now.toLocaleTimeString('bn-BD');
+      document.getElementById('dateDisplay').textContent = now.toLocaleDateString('bn-BD');
+      document.getElementById('onlineStatus').textContent = navigator.onLine ? 'Online' : 'Offline';
+    }
+
+    // ইভেন্টসমূহ
+    document.getElementById('drawerToggleBtn').onclick = () => setDrawer(!drawer.classList.contains('open'));
+    backdrop.onclick = () => setDrawer(false);
+    document.getElementById('rsgHomeBtn').onclick = () => {
+      balanceVisible = false;
+      document.getElementById('privacyToggleBtn').textContent = 'ব্যালেন্স দেখুন';
+      navigateTo('বোর্ড');
+      renderCountersAndVaults();
+      setDrawer(false);
     };
 
-    document.getElementById("btnAddSc").onclick = () => {
-      const name = document.getElementById("newScName").value.trim(); if (!name) return;
-      pushUndo();
-      state.shortcuts.push({ id: "sc" + Date.now(), name, icon: document.getElementById("newScIcon").value || "⚡", visible: true });
-      document.getElementById("newScName").value = ""; save(); render();
-    };
-    document.getElementById("btnAddWidget").onclick = () => {
-      const title = document.getElementById("nwTitle").value.trim(); if (!title) return;
-      pushUndo();
-      state.customWidgets.push({ id: "w" + Date.now(), title, value: document.getElementById("nwVal").value || "Custom Widget", span: 2 });
-      document.getElementById("nwTitle").value = ""; document.getElementById("nwVal").value = ""; save(); render();
-    };
-    document.getElementById("btnSavePin").onclick = () => {
-      const p = document.getElementById("pinSet").value.trim();
-      if (p.length >= 4) { state.pin = p; save(); toast("Delete PIN সেভ হয়েছে"); }
-    };
-    document.getElementById("btnToday").onclick = () => { document.getElementById("datePicker").value = new Date().toISOString().slice(0, 10); toast("আজকের তারিখ সেট হয়েছে"); };
-    document.getElementById("btnYesterday").onclick = () => { const d = new Date(Date.now() - 86400000); document.getElementById("datePicker").value = d.toISOString().slice(0, 10); toast("গতকালের তারিখ সেট হয়েছে"); };
-    document.getElementById("btnPersonalLedger").onclick = () => toast("পার্সোনাল খাতা (Fast Board Hook)");
-
-    window.FB = {
-      toast,
-      nav: (id) => {
-        document.getElementById("sidebar").classList.remove("open");
-        if (id === "studio") document.getElementById("studioDrawer").classList.remove("hidden");
-        else document.querySelector(`[data-node="${id}"]`)?.scrollIntoView({ behavior: "smooth" });
-      },
-      cycleSpan: (id) => {
-        pushUndo();
-        const item = state.kpis.find(x => x.id === id) || state.customWidgets.find(x => x.id === id);
-        if (item) item.span = (item.span || 1) >= 4 ? 1 : (item.span || 1) + 1;
-        save(); render();
-      },
-      hideNode: (id) => { pushUndo(); if (!state.hiddenNodes.includes(id)) state.hiddenNodes.push(id); save(); render(); },
-      delWidget: (id) => { if (!checkPin()) return; pushUndo(); state.customWidgets = state.customWidgets.filter(w => w.id !== id); save(); render(); },
-      hideShortcut: (id) => { pushUndo(); const s = state.shortcuts.find(x => x.id === id); if (s) s.visible = false; save(); render(); },
-      toggleSide: (i) => { state.sidebarItems[i][3] = !state.sidebarItems[i][3]; save(); render(); },
-      toggleBn: (i) => { state.banners[i].visible = state.banners[i].visible === false ? true : false; save(); render(); },
-      delBn: (i) => { if (!checkPin()) return; state.banners.splice(i, 1); save(); render(); }
+    document.getElementById('privacyToggleBtn').onclick = (e) => {
+      balanceVisible = !balanceVisible;
+      e.target.textContent = balanceVisible ? 'ব্যালেন্স লুকান' : 'ব্যালেন্স দেখুন';
+      renderCountersAndVaults();
     };
 
-    startSlider();
-    render();
-  })();
+    document.getElementById('addShortcutBtn').onclick = () => {
+      shortcuts.push(`কাস্টম আইকন ${shortcuts.length + 1}`);
+      renderShortcuts();
+    };
+    document.getElementById('removeShortcutBtn').onclick = () => {
+      if (shortcuts.length > 1) { shortcuts.pop(); renderShortcuts(); }
+    };
+
+    const datePicker = document.getElementById('datePicker');
+    const monthPicker = document.getElementById('monthPicker');
+    const todayStr = new Date().toISOString().slice(0, 10);
+    datePicker.value = todayStr;
+    monthPicker.value = todayStr.slice(0, 7);
+
+    document.getElementById('todayBtn').onclick = () => { datePicker.value = new Date().toISOString().slice(0, 10); };
+    document.getElementById('yesterdayBtn').onclick = () => {
+      const d = new Date(); d.setDate(d.getDate() - 1);
+      datePicker.value = d.toISOString().slice(0, 10);
+    };
+
+    document.getElementById('transferBtn').onclick = () => alert('হুক: কাউন্টার / ব্যাংক / ঘর ট্রান্সফার মডাল');
+    document.getElementById('personalLedgerBtn').onclick = () => alert('হুক: পার্সোনাল খাতা (পিন/বায়োমেট্রিক লক)');
+
+    document.getElementById('directMediaInput').onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const statusEl = document.getElementById('uploadPipelineStatus');
+      statusEl.textContent = `স্ট্যাটাস: আপলোড হচ্ছে (${file.name}) → সার্ভারে সেভ → অ্যাপে লাইভ (হুক)`;
+    };
+
+    // ইনিশিয়ালাইজেশন
+    renderMenus();
+    renderCountersAndVaults();
+    renderShortcuts();
+    updateClock();
+    setInterval(updateClock, 1000);
   </script>
 </body>
 </html>
