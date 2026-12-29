@@ -308,5 +308,202 @@ document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.pre
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 </script>
+ <script>
+(function(){
+  const DOCK_KEY='rsg_dock_v1', BOARD_KEY='rsg_board_v1', BACKUP_STATE_KEY='rsg_custom_dashboard_v2', SIDE_KEY='rsg_settings_side';
+  const defaultDock=[
+    {page:'RSG Home',label:'হোম',icon:'home'},{page:'বোর্ড',label:'বোর্ড',icon:'board'},
+    {page:'RSG APP',label:'RSG APP',icon:'phone'},{page:'স্টক চেক',label:'স্টক চেক',icon:'search'},
+    {page:'স্টক এন্ট্রি',label:'স্টক এন্ট্রি',icon:'plus'},{page:'রেডিয়াম এন্ট্রি',label:'রেডিয়াম',icon:'scissors'},
+    {page:'বিলিং',label:'বিলিং',icon:'bill'},{page:'অনলাইন স্টক',label:'অনলাইন স্টক',icon:'globe'},
+    {page:'কেনা খাতা',label:'কেনা খাতা',icon:'ledger'},{page:'সংসার খরচ',label:'সংসার',icon:'home'},
+    {page:'দোকান খরচ',label:'দোকান খরচ',icon:'calculator'},{page:'লাভ-ক্ষতি',label:'লাভ-ক্ষতি',icon:'chart'}
+  ];
+  const defaultBoard={
+    privacyLocked:true,stockSell:0,stockBuy:0,monthProfit:0,
+    counters:{
+      c1:{name:'১. মেন ক্যাশ',cash:0,upi:0,color:'#16a34a'},
+      c2:{name:'২. হেলমেট ক্যাশ',cash:0,upi:0,color:'#0284c7'},
+      c3:{name:'৩. চাবি ক্যাশ',cash:0,upi:0,color:'#d97706'},
+      c4:{name:'৪. মোবাইলের স্টিকার ক্যাশ',cash:0,upi:0,color:'#0d9488'},
+      c5:{name:'৫. জেরক্স প্রিন্ট আউট ক্যাশ',cash:0,upi:0,color:'#15803d'}
+    },
+    vault:{
+      mainBank:{name:'মেইন ব্যাংক অ্যাকাউন্ট',bal:0,color:'#0284c7'},
+      otherBank:{name:'অন্য ব্যাংক অ্যাকাউন্ট',bal:0,color:'#2563eb'},
+      homeSafe:{name:'ঘরের জমা (সেফ)',bal:0,color:'#ea580c'},
+      wallet:{name:'মানিব্যাগ (পকেট)',bal:0,color:'#0d9488'}
+    },
+    entries:[]
+  };
+  const readJSON=(k,fb)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??fb}catch(e){return fb}};
+  const writeJSON=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  let dockItems=readJSON(DOCK_KEY,null);
+  if(!Array.isArray(dockItems)||!dockItems.length){dockItems=structuredClone(defaultDock);writeJSON(DOCK_KEY,dockItems)}
+  let boardState=readJSON(BOARD_KEY,null);
+  boardState=boardState?{...structuredClone(defaultBoard),...boardState,counters:{...defaultBoard.counters,...(boardState.counters||{})},vault:{...defaultBoard.vault,...(boardState.vault||{})},entries:Array.isArray(boardState.entries)?boardState.entries:[]}:structuredClone(defaultBoard);
+
+  const isoToday=()=>new Date().toISOString().slice(0,10);
+  const isoShift=d=>{const t=new Date();t.setDate(t.getDate()+d);return t.toISOString().slice(0,10)};
+  const fmtMoney=n=>boardState.privacyLocked?'••••':'₹'+Number(n||0).toLocaleString('en-IN');
+
+  function ensureBoardUI(){
+    let page=document.getElementById('boardPage');
+    if(!page){
+      const main=document.querySelector('main')||document.body;
+      page=document.createElement('section');page.id='boardPage';page.className='board-page';page.style.display='none';
+      page.innerHTML=`
+        <div class="board-toolbar">
+          <div class="board-filters">
+            <label>তারিখ: <input type="date" id="boardDate"></label>
+            <button type="button" id="boardToday">আজ</button>
+            <button type="button" id="boardYesterday">গতকাল</button>
+            <label>মাস: <input type="month" id="boardMonth"></label>
+          </div>
+          <div class="board-actions">
+            <button type="button" class="btn light" id="toggleBoardPrivacy">👁 ব্যালেন্স দেখুন</button>
+            <button type="button" class="btn" id="openBoardEntry">+ এন্ট্রি যোগ</button>
+          </div>
+        </div>
+        <div class="board-grid-4" id="boardSummaryGrid"></div>
+        <div class="board-box"><div class="board-box-head"><h2>৫টি ক্যাশ কাউন্টার ও কাউন্টার-ভিত্তিক অনলাইন (UPI)</h2><button type="button" class="board-pill" id="boardTransferBtn">⇄ কাউন্টার / ব্যাংক / ঘর ট্রান্সফার</button></div><div class="board-grid-4" id="boardCountersGrid"></div></div>
+        <div class="board-box"><div class="board-box-head"><h2>ব্যাংক ও ঘরের জমা (প্রাইভেসি লকড)</h2><button type="button" class="board-pill warn" id="boardPersonalBtn">পার্সোনাল খাতা খুলুন</button></div><div class="board-grid-4" id="boardVaultGrid"></div></div>`;
+      main.prepend(page);
+    }
+    if(!document.getElementById('boardEntryModal')){
+      const m=document.createElement('div');m.className='modal-backdrop';m.id='boardEntryModal';
+      m.innerHTML=`<div class="modal"><div class="modal-head"><h2>বোর্ড এন্ট্রি / ট্রান্সফার</h2><button class="close" onclick="document.getElementById('boardEntryModal').classList.remove('open')">×</button></div>
+        <label class="field">ধরন <select id="boardMode"><option value="sale">নির্বাচিত দিনের বিক্রি (ক্যাশ / UPI)</option><option value="transfer">কাউন্টার / ব্যাংক / ঘর ট্রান্সফার</option></select></label>
+        <label class="field">অ্যাকাউন্ট <select id="boardAccount"><option value="c1">১. মেন ক্যাশ</option><option value="c2">২. হেলমেট ক্যাশ</option><option value="c3">৩. চাবি ক্যাশ</option><option value="c4">৪. মোবাইলের স্টিকার ক্যাশ</option><option value="c5">৫. জেরক্স প্রিন্ট আউট ক্যাশ</option><option value="mainBank">মেইন ব্যাংক অ্যাকাউন্ট</option><option value="otherBank">অন্য ব্যাংক অ্যাকাউন্ট</option><option value="homeSafe">ঘরের জমা (সেফ)</option><option value="wallet">মানিব্যাগ (পকেট)</option></select></label>
+        <label class="field">মাধ্যম <select id="boardChannel"><option value="cash">নগদ (Cash)</option><option value="upi">অনলাইন (UPI)</option></select></label>
+        <label class="field">টাকা (₹) <input type="number" id="boardAmount" min="0" step="1"></label>
+        <label class="field">নোট <input type="text" id="boardNote"></label>
+        <div class="modal-actions"><div></div><div class="actions-right"><button class="btn light" onclick="document.getElementById('boardEntryModal').classList.remove('open')">বাতিল</button><button class="btn" id="saveBoardEntry">সংরক্ষণ</button></div></div></div>`;
+      document.body.appendChild(m);
+    }
+  }
+
+  function renderDock(active){
+    const dock=document.getElementById('dock');if(!dock)return;
+    dock.innerHTML='';
+    dockItems.forEach(it=>{
+      const b=document.createElement('button');b.dataset.page=it.page;if(it.page===active)b.classList.add('active');
+      b.innerHTML=`<span data-icon="${it.icon||'board'}"></span>${it.label}`;
+      b.onclick=()=>typeof selectPage==='function'&&selectPage(it.page);
+      dock.appendChild(b);
+    });
+    if(typeof paintIcons==='function')paintIcons();
+  }
+
+  function renderBoard(){
+    ensureBoardUI();
+    const dEl=document.getElementById('boardDate'),mEl=document.getElementById('boardMonth');
+    if(!dEl.value)dEl.value=isoToday();
+    if(!mEl.value)mEl.value=dEl.value.slice(0,7);
+    const selD=dEl.value,selM=mEl.value;
+    const cs=Object.values(boardState.counters);
+    const cashSum=cs.reduce((s,c)=>s+Number(c.cash||0),0),upiSum=cs.reduce((s,c)=>s+Number(c.upi||0),0);
+    const daySale=boardState.entries.filter(e=>e.type==='sale'&&e.date===selD).reduce((s,e)=>s+Number(e.amount||0),0);
+    const monSale=boardState.entries.filter(e=>e.type==='sale'&&(e.date||'').startsWith(selM)).reduce((s,e)=>s+Number(e.amount||0),0);
+    const sg=document.getElementById('boardSummaryGrid');sg.innerHTML='';
+    [
+      ['মোট নগদ (৫ কাউন্টার)',cashSum,'#0d9488'],['কমন অনলাইন (UPI)',upiSum,'#0284c7'],
+      ['নির্বাচিত দিনের বিক্রি',daySale,'#d97706'],['মাসের মোট বিক্রি / বাকি',monSale,'#ea580c'],
+      ['বর্তমান স্টক ভ্যালু (বিক্রি)',boardState.stockSell,'#0d9488','stock'],['বর্তমান স্টক ভ্যালু (কেনা)',boardState.stockBuy,'#0284c7','stock'],
+      ['সম্ভাব্য স্টক লাভ',Number(boardState.stockSell||0)-Number(boardState.stockBuy||0),'#d97706'],['মাসের আনুমানিক নিট লাভ',boardState.monthProfit,'#dc2626','profit']
+    ].forEach(([lbl,val,col,act])=>{
+      const card=document.createElement('div');card.className='board-card';card.style.borderLeftColor=col;
+      card.innerHTML=`<small>${lbl}</small><b>${fmtMoney(val)}</b>`;
+      card.onclick=()=>{
+        if(boardState.privacyLocked){typeof toast==='function'&&toast('আগে ব্যালেন্স দেখুন চালু করুন');return}
+        if(act==='stock'){boardState.stockSell=Number(prompt('বিক্রি ভ্যালু:',boardState.stockSell)??boardState.stockSell)||0;boardState.stockBuy=Number(prompt('কেনা ভ্যালু:',boardState.stockBuy)??boardState.stockBuy)||0}
+        if(act==='profit'){boardState.monthProfit=Number(prompt('মাসের নিট লাভ:',boardState.monthProfit)??boardState.monthProfit)||0}
+        writeJSON(BOARD_KEY,boardState);renderBoard();
+      };
+      sg.appendChild(card);
+    });
+    const cg=document.getElementById('boardCountersGrid');cg.innerHTML='';
+    Object.entries(boardState.counters).forEach(([k,c])=>{
+      const card=document.createElement('div');card.className='board-card';card.style.borderLeftColor=c.color;
+      card.innerHTML=`<small>${c.name}</small><b>${fmtMoney(c.cash)}</b><div class="sub">UPI: ${fmtMoney(c.upi)}</div>`;
+      card.onclick=()=>openBoardModal('sale',k);cg.appendChild(card);
+    });
+    const vg=document.getElementById('boardVaultGrid');vg.innerHTML='';
+    Object.entries(boardState.vault).forEach(([k,v])=>{
+      const card=document.createElement('div');card.className='board-card';card.style.borderLeftColor=v.color;
+      card.innerHTML=`<small>${v.name}</small><b>${fmtMoney(v.bal)}</b>`;
+      card.onclick=()=>openBoardModal('transfer',k);vg.appendChild(card);
+    });
+    document.getElementById('toggleBoardPrivacy').textContent=boardState.privacyLocked?'👁 ব্যালেন্স দেখুন':'🙈 ব্যালেন্স লুকান';
+  }
+
+  function openBoardModal(mode,acc){
+    document.getElementById('boardMode').value=mode;document.getElementById('boardAccount').value=acc;
+    document.getElementById('boardAmount').value='';document.getElementById('boardNote').value='';
+    document.getElementById('boardEntryModal').classList.add('open');
+  }
+
+  function exportAllBackup(){
+    const payload={app:'RSG – Rocky Sticker Ghar',exportedAt:new Date().toISOString(),dashboard:readJSON(BACKUP_STATE_KEY,{}),dock:dockItems,board:boardState,side:localStorage.getItem(SIDE_KEY)||'right'};
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+    a.download=`RSG_Full_Backup_${isoToday()}.json`;a.click();URL.revokeObjectURL(a.href);
+  }
+  function importAllBackup(file){
+    if(!file)return;const r=new FileReader();
+    r.onload=()=>{try{
+      const p=JSON.parse(r.result);
+      if(p.dashboard)writeJSON(BACKUP_STATE_KEY,p.dashboard);
+      if(Array.isArray(p.dock)&&p.dock.length){dockItems=p.dock;writeJSON(DOCK_KEY,dockItems)}
+      if(p.board){boardState={...structuredClone(defaultBoard),...p.board};writeJSON(BOARD_KEY,boardState)}
+      if(p.side)localStorage.setItem(SIDE_KEY,p.side);
+      location.reload();
+    }catch(e){typeof toast==='function'&&toast('ব্যাকআপ ফাইল সঠিক নয়')}};
+    r.readAsText(file,'UTF-8');
+  }
+
+  function injectBackupControls(){
+    const box=document.querySelector('#settingsModal .modal-actions')||document.querySelector('#settingsModal .modal');
+    if(!box||document.getElementById('rsgExportBtn'))return;
+    const exp=document.createElement('button');exp.type='button';exp.className='btn light';exp.id='rsgExportBtn';exp.textContent='ব্যাকআপ (.json)';exp.onclick=exportAllBackup;
+    const imp=document.createElement('button');imp.type='button';imp.className='btn light';imp.textContent='রিস্টোর';
+    const inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.style.display='none';inp.onchange=e=>importAllBackup(e.target.files[0]);
+    imp.onclick=()=>inp.click();
+    box.prepend(exp,imp,inp);
+  }
+
+  ensureBoardUI();injectBackupControls();renderDock('RSG Home');
+  document.getElementById('openBoardEntry').onclick=()=>openBoardModal('sale','c1');
+  document.getElementById('boardTransferBtn').onclick=()=>openBoardModal('transfer','mainBank');
+  document.getElementById('boardPersonalBtn').onclick=()=>typeof selectPage==='function'&&selectPage('সংসার খরচ');
+  document.getElementById('toggleBoardPrivacy').onclick=()=>{boardState.privacyLocked=!boardState.privacyLocked;writeJSON(BOARD_KEY,boardState);renderBoard()};
+  document.getElementById('boardToday').onclick=()=>{document.getElementById('boardDate').value=isoToday();renderBoard()};
+  document.getElementById('boardYesterday').onclick=()=>{document.getElementById('boardDate').value=isoShift(-1);renderBoard()};
+  document.getElementById('boardDate').onchange=()=>{document.getElementById('boardMonth').value=document.getElementById('boardDate').value.slice(0,7);renderBoard()};
+  document.getElementById('boardMonth').onchange=renderBoard;
+  document.getElementById('saveBoardEntry').onclick=()=>{
+    const mode=document.getElementById('boardMode').value,acc=document.getElementById('boardAccount').value,ch=document.getElementById('boardChannel').value;
+    const amt=Number(document.getElementById('boardAmount').value||0),note=document.getElementById('boardNote').value.trim(),date=document.getElementById('boardDate').value||isoToday();
+    if(amt<=0)return;
+    if(boardState.counters[acc]){boardState.counters[acc][ch==='upi'?'upi':'cash']=Number(boardState.counters[acc][ch==='upi'?'upi':'cash']||0)+amt}
+    else if(boardState.vault[acc]){boardState.vault[acc].bal=Number(boardState.vault[acc].bal||0)+amt}
+    boardState.entries.push({type:mode,account:acc,channel:ch,amount:amt,note,date});
+    writeJSON(BOARD_KEY,boardState);renderBoard();document.getElementById('boardEntryModal').classList.remove('open');
+  };
+
+  if(typeof selectPage==='function'){
+    const prev=selectPage;
+    selectPage=function(name){
+      prev(name);
+      const bp=document.getElementById('boardPage');
+      if(bp)bp.style.display=name==='বোর্ড'?'block':'none';
+      if(name==='বোর্ড')renderBoard();
+      renderDock(name);
+    };
+  }
+  window.RSG_Dock={add(page,label,icon='board'){dockItems.push({page,label,icon});writeJSON(DOCK_KEY,dockItems);renderDock()},reset(){dockItems=structuredClone(defaultDock);writeJSON(DOCK_KEY,dockItems);renderDock()}};
+})();
+</script>
+
 </body>
 </html>
