@@ -36,7 +36,6 @@ body{
 button,input,textarea,select{font:inherit;max-width:100%}
 button{cursor:pointer}
 
-/* Top bar */
 .top{height:66px;position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:10px;max-width:100%}
 .menu-toggle,.top-action{width:40px;height:40px;flex:0 0 40px;border:1px solid var(--line);border-radius:12px;background:#f8fafc;color:var(--ink);font-size:19px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
@@ -50,7 +49,6 @@ button{cursor:pointer}
 .date-time{text-align:right;font-size:12px;line-height:1.3;white-space:nowrap}
 .date-time small{display:block;color:var(--muted)}
 
-/* Layout: dock is always fixed full width so opening/closing sidebar never shifts dock */
 .shell{display:flex;min-height:calc(100vh - 66px);width:100%;max-width:100%;overflow-x:clip;position:relative}
 .sidebar{width:252px;flex:0 0 252px;background:var(--side);color:#cbd5e1;border-right:1px solid #1e293b;padding:17px 12px 104px;transition:width .22s ease,flex-basis .22s ease,padding .22s ease;overflow-y:auto}
 .sidebar.hide{width:0;flex-basis:0;padding-left:0;padding-right:0;border:0;overflow:hidden}
@@ -67,24 +65,25 @@ button{cursor:pointer}
 .page-heading h1{font-size:23px;margin:0}
 .page-heading p{font-size:13px;color:var(--muted);margin:1px 0 0}
 
-/* Banner */
 .banner{height:clamp(190px,22vw,280px);border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 22%,#fff),#f8fafc 55%,color-mix(in srgb,var(--brand) 14%,#fff));border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:center;margin-bottom:16px}
 .banner-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .banner.has-image .banner-image{display:block}
-.banner-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.74) 50%,rgba(255,255,255,.08));pointer-events:none}
+.banner-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,42,.82),rgba(15,23,42,.48) 55%,rgba(15,23,42,.12));pointer-events:none}
 .banner.no-image .banner-shade{display:none}
 .banner-copy{position:relative;z-index:2;padding:24px 30px;max-width:74%;pointer-events:none}
-.banner-copy h2{font-size:clamp(24px,3.6vw,38px);line-height:1.12;margin:0 0 6px;color:var(--ink);font-weight:800}
-.banner-copy p{margin:3px 0;color:var(--muted);font-size:15px}
-.banner-copy .banner-tagline{font-weight:700;color:var(--accent)}
+.banner-copy h2{font-size:clamp(24px,3.6vw,38px);line-height:1.12;margin:0 0 6px;color:#fff;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.banner.no-image .banner-copy h2{color:var(--ink);text-shadow:none}
+.banner-copy p{margin:3px 0;color:rgba(255,255,255,.9);font-size:15px}
+.banner.no-image .banner-copy p{color:var(--muted)}
+.banner-copy .banner-tagline{font-weight:700;color:#c7d2fe}
+.banner.no-image .banner-copy .banner-tagline{color:var(--accent)}
 .banner-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--muted);text-align:center;padding:12px}
 .banner.no-image .banner-empty{display:flex}
 
-/* Grids aligned strictly from top */
-.mobile-app-grid{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:16px;align-items:start}
-.mobile-app-tile{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink);box-shadow:0 4px 12px rgba(15,23,42,.05)}
-.mobile-app-tile span[data-icon]{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:color-mix(in srgb,var(--icon-tint) 14%,#fff);border:1px solid var(--line)}
-.mobile-app-tile svg{width:22px;height:22px}
+.mobile-app-grid{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px;align-items:start}
+.mobile-app-tile{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 3px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:700;color:var(--ink);box-shadow:0 4px 12px rgba(15,23,42,.05)}
+.mobile-app-tile span[data-icon]{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--icon-tint) 14%,#fff);border:1px solid var(--line)}
+.mobile-app-tile svg{width:20px;height:20px}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px;gap:12px;flex-wrap:wrap}
 .section-head h2{font-size:18px;margin:0}
 .section-head p{font-size:12px;color:var(--muted);margin:2px 0 0}
@@ -95,14 +94,12 @@ button{cursor:pointer}
 .shortcut-photo img{width:100%;height:100%;object-fit:cover}
 .shortcut-name{height:43px;display:flex;align-items:center;justify-content:center;padding:4px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--ink)}
 
-/* Dock — ALWAYS locked to bottom full width */
-.dock{position:fixed;z-index:25;bottom:0;left:0;right:0;width:100%;min-height:72px;background:color-mix(in srgb,var(--dock) 96%,transparent);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));overflow-x:auto}
+.dock{position:fixed;z-index:25;bottom:0;left:0;right:0;width:100%;min-height:72px;background:#0f172a;backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));overflow-x:auto}
 .dock button{flex:0 0 82px;min-width:82px;border:0;background:transparent;border-radius:10px;padding:5px 3px;color:#cbd5e1;font-size:12px;font-weight:700;line-height:1.2}
 .dock button span[data-icon]{width:32px;height:32px;margin:0 auto 3px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
 .dock button span[data-icon] svg{width:21px;height:21px}
 .dock button.active,.dock button:hover{background:color-mix(in srgb,var(--accent) 42%,transparent);color:#fff}
 
-/* Modals */
 .modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(2,6,23,.55);display:none;align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.open{display:flex}
 .modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:19px;padding:20px;box-shadow:0 25px 80px rgba(2,6,23,.45)}
@@ -120,8 +117,11 @@ button{cursor:pointer}
 .btn.light{background:#f1f5f9;color:var(--ink)}
 .btn.danger{background:#fef2f2;color:#b91c1c}
 .hint{font-size:11px;color:var(--muted);font-weight:500}
-.toast{position:fixed;right:18px;top:80px;z-index:120;background:#0f172a;color:#fff;border-radius:11px;padding:11px 15px;font-size:13px;display:none;box-shadow:var(--shadow)}
+
+/* Toast moved to bottom-left above dock so it never covers memo text */
+.toast{position:fixed;left:16px;bottom:86px;z-index:120;background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:9px 14px;font-size:12px;display:none;box-shadow:var(--shadow);max-width:min(360px,92vw)}
 .toast.show{display:block}
+
 .settings-section{border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0;background:#f8fafc}
 .settings-section h3{font-size:14px;margin:0 0 9px;color:var(--ink)}
 .settings-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -145,7 +145,6 @@ button{cursor:pointer}
 .color-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .color-grid input[type=color]{width:100%;height:38px;border:1px solid var(--line);border-radius:9px}
 
-/* Pages & Panels */
 .page-view{display:none;min-height:55vh}
 .page-view.active{display:block}
 .rsg-board-wrap{display:flex;flex-direction:column;gap:14px}
@@ -160,7 +159,7 @@ button{cursor:pointer}
 .rsg-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
 .rsg-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 .rsg-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.bill-3col{display:grid;grid-template-columns:minmax(270px,1.08fr) minmax(260px,1.12fr) minmax(260px,1fr);gap:14px;align-items:start}
+.bill-3col{display:grid;grid-template-columns:minmax(280px,1.1fr) minmax(260px,1.1fr) minmax(260px,1fr);gap:14px;align-items:start}
 .rsg-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:13px;cursor:pointer;box-shadow:0 4px 14px rgba(15,23,42,.05);min-width:0}
 .rsg-card small{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:6px}
 .rsg-card b{display:block;font-size:20px;color:var(--ink)}
@@ -181,20 +180,29 @@ button{cursor:pointer}
 .cat-chip{border:1px solid #cbd5e1;background:#f8fafc;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--ink)}
 .cat-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 
-/* Professional Invoice / Cash Memo */
-.memo-box.pro-memo{background:linear-gradient(180deg,#ffffff,#f8fafc);border:2px solid var(--brand);border-radius:14px;padding:15px;box-shadow:0 10px 26px rgba(15,23,42,.08);position:relative}
-.pro-memo-top{display:flex;align-items:center;gap:11px;border-bottom:2px solid var(--brand);padding-bottom:10px;margin-bottom:10px}
-.pro-memo-logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:0 0 48px;overflow:hidden}
+/* Premium Invoice + Watermark Stamp */
+.memo-box.pro-memo{background:linear-gradient(160deg,#ffffff,#f8fafc 60%,#eef2ff);border:2px solid var(--brand);border-radius:16px;padding:16px;box-shadow:0 12px 28px rgba(15,23,42,.09);position:relative;overflow:hidden}
+.memo-stamp{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%) rotate(-20deg);font-size:46px;font-weight:900;letter-spacing:4px;padding:4px 18px;border:5px solid;border-radius:12px;opacity:.16;pointer-events:none;z-index:2;user-select:none}
+.memo-stamp.paid{color:#059669;border-color:#059669}
+.memo-stamp.due{color:#dc2626;border-color:#dc2626}
+.pro-memo-top{display:flex;align-items:center;gap:11px;border-bottom:2px solid var(--brand);padding-bottom:10px;margin-bottom:10px;position:relative;z-index:3}
+.pro-memo-logo{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:0 0 50px;overflow:hidden}
 .pro-memo-logo img{width:100%;height:100%;object-fit:cover}
 .pro-memo-title h2{margin:0;font-size:19px;color:var(--ink)}
 .pro-memo-title small{display:block;color:var(--muted);font-size:11px;font-weight:700}
-.memo-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;border-bottom:1px dashed #94a3b8;padding-bottom:6px;margin-bottom:8px}
-.memo-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;background:#fff;border:1px solid #cbd5e1}
+.memo-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;border-bottom:1px dashed #94a3b8;padding-bottom:6px;margin-bottom:8px;position:relative;z-index:3}
+.memo-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;background:rgba(255,255,255,.92);border:1px solid #cbd5e1;position:relative;z-index:3}
 .memo-table th,.memo-table td{border:1px solid #cbd5e1;padding:6px 5px;text-align:left}
 .memo-table th{background:#f1f5f9;font-size:12px}
-.memo-sign{display:flex;justify-content:space-between;margin-top:16px;padding-top:10px;border-top:1px dashed #64748b;font-size:11px;font-weight:700;color:#334155}
+.memo-sign{display:flex;justify-content:space-between;margin-top:16px;padding-top:10px;border-top:1px dashed #64748b;font-size:11px;font-weight:700;color:#334155;position:relative;z-index:3}
 
-/* Ledger card grid */
+/* Carbon copy card grid (clean, no clutter) */
+.carbon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+.carbon-card{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;background:#fff;padding:11px;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.05);display:flex;flex-direction:column;gap:4px}
+.carbon-card:hover{border-color:var(--accent)}
+.carbon-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:800}
+.carbon-amt{font-size:17px;font-weight:800;color:var(--ink)}
+
 .ledger-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px;align-items:start}
 .ledger-card{border:1px solid #cbd5e1;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,.05);display:flex;flex-direction:column}
 .ledger-card img{width:100%;height:120px;object-fit:cover;background:#eef2ff}
@@ -208,14 +216,17 @@ button{cursor:pointer}
 .rsg-dock-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700}
 .rsg-modal{position:fixed;inset:0;background:rgba(2,6,23,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:99999}
 .rsg-modal.open{display:flex}
-.rsg-modal-box{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.rsg-modal-box{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .rsg-field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;font-size:13px;font-weight:700}
 .rsg-field input,.rsg-field select,.rsg-field textarea{border:1px solid #cbd5e1;border-radius:10px;padding:9px 11px;font-size:14px;width:100%}
+
+/* Strict Lock Screen */
 .lock-screen{position:fixed;inset:0;z-index:200000;background:linear-gradient(145deg,#020617,#0f172a 55%,#1e1b4b);display:flex;align-items:center;justify-content:center;padding:18px;color:#fff}
 .lock-screen.unlocked{display:none}
 .lock-box{width:min(420px,100%);background:rgba(255,255,255,.98);color:#0f172a;border-radius:24px;padding:24px;box-shadow:0 28px 80px rgba(0,0,0,.45);text-align:center}
 .lock-badge{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(135deg,#0f172a,#4f46e5);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800}
 .lock-actions{display:grid;gap:10px;margin-top:14px}
+
 .camera-box{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#020617;display:none}
 .camera-box.open{display:block}
 .camera-box video{width:100%;max-height:240px;object-fit:cover;display:block}
@@ -224,8 +235,9 @@ button{cursor:pointer}
 .bc-label.small{font-size:10px;padding:5px}.bc-label.medium{font-size:12px;padding:8px}.bc-label.large{font-size:14px;padding:12px}
 .bc-bars{height:28px;margin:4px 0;background:repeating-linear-gradient(90deg,#0f172a 0 2px,#fff 2px 4px,#0f172a 4px 5px,#fff 5px 8px)}
 
+.mobile-bill-tabs{display:none;gap:6px;margin-bottom:10px}
 @media print{
-  .top,.sidebar,.dock,.rsg-toolbar,.rsg-actions,.modal-backdrop,.rsg-modal,.lock-screen,#homePage,#boardPage,#stockEntryPage,#radiumPage,#onlineStockPage,#ledgerPage,#expensePage,#profitPage,#rsgAppControlPanel,#billCatalogWrap,#billControlWrap,.no-print{display:none!important}
+  .top,.sidebar,.dock,.rsg-toolbar,.rsg-actions,.modal-backdrop,.rsg-modal,.lock-screen,#homePage,#boardPage,#stockEntryPage,#radiumPage,#onlineStockPage,#ledgerPage,#expensePage,#profitPage,#rsgAppControlPanel,#billCatalogWrap,#billControlWrap,#carbonPanel,.no-print{display:none!important}
   .main{padding:0!important;max-width:100%!important}
   .bill-3col{display:block!important}
   body.printing-barcode #billingPage{display:none!important}
@@ -242,9 +254,14 @@ button{cursor:pointer}
   .menu-toggle,.top-action{width:34px;height:34px;flex:0 0 34px;font-size:17px}
   .date-time{font-size:10px}.sidebar{top:58px}
   .main{padding:12px 10px 96px}
-  .banner{height:165px!important;border-radius:16px;margin-bottom:14px}
+  .page-heading .actions-right{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .banner{height:158px!important;border-radius:16px;margin-bottom:14px}
   .banner-copy{padding:14px;max-width:96%}.banner-copy h2{font-size:21px}
   .mobile-app-grid{display:grid}
+  .mobile-bill-tabs{display:flex}
+  .bill-3col.m-memo #billCatalogWrap,.bill-3col.m-memo #billControlWrap{display:none}
+  .bill-3col.m-cat #billMemoCol,.bill-3col.m-cat #billControlWrap{display:none}
+  .bill-3col.m-ctrl #billMemoCol,.bill-3col.m-ctrl #billCatalogWrap{display:none}
   .dock{min-height:66px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));justify-content:space-around;overflow-x:hidden}
   .dock button{flex:1 1 0;min-width:0;font-size:10px;padding:4px 2px}
   .dock button.mobile-hide{display:none}
@@ -258,13 +275,13 @@ button{cursor:pointer}
  <div class="lock-box">
   <div class="lock-badge">RSG</div>
   <h2 style="margin:0 0 4px">রকি স্টিকার ঘর লক</h2>
-  <p class="hint" style="margin:0 0 12px">ফিঙ্গারপ্রিন্ট / বায়োমেট্রিক অথবা পাসওয়ার্ড দিয়ে খুলুন</p>
+  <p class="hint" id="rsgLockHint" style="margin:0 0 12px">লক খুললে তবেই এন্ট্রি ও হিসাব দেখা যাবে</p>
   <div class="lock-actions">
    <button type="button" class="btn" id="rsgBioUnlockBtn">👆 ফিঙ্গারপ্রিন্ট / বায়োমেট্রিক দিয়ে খুলুন</button>
-   <button type="button" class="btn light" id="rsgBioEnrollBtn">🔐 এই ফোনে ফিঙ্গারপ্রিন্ট সেট করুন</button>
+   <button type="button" class="btn light" id="rsgBioEnrollBtn">🔐 এই ডিভাইসে ফিঙ্গারপ্রিন্ট সেট করুন</button>
   </div>
   <label class="field" style="text-align:left;margin-top:14px">পাসওয়ার্ড / PIN
-   <input type="password" id="rsgLockPassInput" placeholder="পাসওয়ার্ড লিখুন">
+   <input type="password" id="rsgLockPassInput" placeholder="কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড লিখুন">
   </label>
   <div class="actions-right" style="justify-content:center">
    <button type="button" class="btn" id="rsgPassUnlockBtn">পাসওয়ার্ডে খুলুন</button>
@@ -283,7 +300,7 @@ button{cursor:pointer}
  <div class="topfill"></div>
  <div class="top-status"><i class="green-dot"></i> <span id="syncBadgeText">সিস্টেম প্রস্তুত</span></div>
  <div class="date-time"><b id="clock">--:--</b><small id="date">তারিখ</small></div>
- <button class="top-action" id="openSettings" title="ড্যাশবোর্ড সাজান ও সেটিংস">⚙</button>
+ <button class="top-action" id="openSettings" title="সেটিংস">⚙</button>
 </header>
 
 <div class="shell">
@@ -335,21 +352,21 @@ button{cursor:pointer}
      <label>মাস: <input type="month" id="rsgMonth"></label>
     </div>
     <div class="rsg-actions">
-     <button type="button" class="rsg-btn" id="rsgPrivacyBtn">👁 ব্যালেন্স দেখুন</button>
-     <button type="button" class="rsg-btn warn" id="rsgBlurBtn">🌫 ব্লার: চালু</button>
+     <button type="button" class="rsg-btn" id="rsgPrivacyBtn" title="হাইড / শো">👁</button>
+     <button type="button" class="rsg-btn warn" id="rsgBlurBtn" title="ব্লার">🌫</button>
     </div>
    </div>
    <div class="rsg-grid-4" id="rsgSummaryGrid"></div>
    <div class="rsg-panel">
-    <div class="rsg-panel-head"><h3>৫টি ক্যাশ কাউন্টার ও কাউন্টার-ভিত্তিক অনলাইন (UPI)</h3><button type="button" class="rsg-btn primary" id="rsgTransferBtn">⇄ অ্যাকাউন্ট ট্রান্সফার (মাইনাস / প্লাস)</button></div>
+    <div class="rsg-panel-head"><h3>৫টি ক্যাশ কাউন্টার ও কাউন্টার-ভিত্তিক অনলাইন (UPI)</h3><button type="button" class="rsg-btn primary" id="rsgTransferBtn">⇄ অ্যাকাউন্ট ট্রান্সফার</button></div>
     <div class="rsg-grid-4" id="rsgCountersGrid"></div>
    </div>
    <div class="rsg-panel">
-    <div class="rsg-panel-head"><h3>ব্যাংক ও ঘরের জমা (প্রাইভেসি লকড)</h3><button type="button" class="rsg-btn warn" id="rsgPersonalBtn">পার্সোনাল খাতা খুলুন</button></div>
+    <div class="rsg-panel-head"><h3>ব্যাংক ও ঘরের জমা</h3><button type="button" class="rsg-btn warn" id="rsgPersonalBtn">পার্সোনাল খাতা</button></div>
     <div class="rsg-grid-4" id="rsgVaultGrid"></div>
    </div>
    <details class="rsg-panel" id="boardHistoryDetails">
-    <summary class="rsg-panel-head" style="cursor:pointer;margin-bottom:0"><h3>বোর্ড লেনদেনের হিস্ট্রি (ক্লিক করে দেখুন)</h3><span class="hint" id="rsgEntryCount">০টি এন্ট্রি</span></summary>
+    <summary class="rsg-panel-head" style="cursor:pointer;margin-bottom:0"><h3>বোর্ড লেনদেনের হিস্ট্রি</h3><span class="hint" id="rsgEntryCount">০</span></summary>
     <div class="table-wrap" style="margin-top:10px"><table class="memo-table"><thead><tr><th>তারিখ</th><th>ধরন</th><th>উৎস → গন্তব্য</th><th>মাধ্যম</th><th>টাকা</th><th>নোট</th><th></th></tr></thead><tbody id="rsgEntriesBody"></tbody></table></div>
    </details>
   </div>
@@ -360,9 +377,9 @@ button{cursor:pointer}
    <div class="rsg-panel-head">
     <h3 id="stockSectionTitle">নরমাল স্টক এন্ট্রি</h3>
     <div class="actions-right">
-     <button type="button" class="rsg-btn warn" id="toggleBuyPriceBtn">👁 কেনা দাম দেখুন</button>
+     <button type="button" class="rsg-btn warn" id="toggleBuyPriceBtn" title="কেনা দাম">👁</button>
      <button type="button" class="rsg-btn" id="manageCatBtn">＋ ক্যাটাগরি</button>
-     <button type="button" class="rsg-btn" id="pushAllOnlineBtn">↑ অনলাইন স্টকে পুশ</button>
+     <button type="button" class="rsg-btn" id="pushAllOnlineBtn">↑ অনলাইন পুশ</button>
     </div>
    </div>
    <div class="cat-chips" id="stockCatChips"></div>
@@ -383,8 +400,8 @@ button{cursor:pointer}
     <div class="rsg-grid-4">
      <label class="rsg-field">কেনা দাম (₹)<input type="number" id="stBuy" min="0" value="0"></label>
      <label class="rsg-field">বিক্রি দাম (₹)<input type="number" id="stSell" min="0" value="0"></label>
-     <label class="rsg-field">অটো ইউনিক বারকোড (চাইলে বদলান)<input type="text" id="stCode" placeholder="অটো জেনারেট হবে"></label>
-     <label class="rsg-field">ছবি (গ্যালারি/ক্যামেরা)<input type="file" id="stFile" accept="image/*" capture="environment"></label>
+     <label class="rsg-field">অটো ইউনিক বারকোড<input type="text" id="stCode" placeholder="অটো জেনারেট হবে"></label>
+     <label class="rsg-field">ছবি<input type="file" id="stFile" accept="image/*" capture="environment"></label>
     </div>
     <div class="actions-right">
      <button type="button" class="rsg-btn primary" id="saveStockBtn">স্টক সংরক্ষণ</button>
@@ -397,7 +414,7 @@ button{cursor:pointer}
 
  <section class="page-view" id="radiumPage">
   <div class="rsg-panel">
-   <div class="rsg-panel-head"><h3>রেডিয়াম স্টক এন্ট্রি (রোল ও কালার ম্যাচিং)</h3><span class="badge">রোল ছবি • বিক্রি বিলিং-এ</span></div>
+   <div class="rsg-panel-head"><h3>রেডিয়াম স্টক এন্ট্রি (রোল ও কালার ম্যাচিং)</h3><span class="badge">রোল ছবি</span></div>
    <div class="rsg-grid-4">
     <label class="rsg-field">রোল / কালার নাম<input type="text" id="radName" placeholder="R01 লাল রেডিয়াম"></label>
     <label class="rsg-field">চওড়া (ft)<input type="number" id="radW" min="0" step="0.5" value="2"></label>
@@ -406,7 +423,7 @@ button{cursor:pointer}
    </div>
    <div class="rsg-grid-3">
     <label class="rsg-field">বিক্রি রেট / sq.in (₹)<input type="number" id="radSell" min="0" step="0.1" value="3.5"></label>
-    <label class="rsg-field">ছবি / কালার স্যাম্পল (ক্যামেরা)<input type="file" id="radFile" accept="image/*" capture="environment"></label>
+    <label class="rsg-field">ছবি / কালার স্যাম্পল<input type="file" id="radFile" accept="image/*" capture="environment"></label>
     <div class="hint" id="radAreaPreview" style="align-self:center;font-weight:700">মোট: 2880 sq.in</div>
    </div>
    <button type="button" class="rsg-btn primary" id="saveRadBtn">রেডিয়াম রোল সেভ</button>
@@ -415,80 +432,79 @@ button{cursor:pointer}
  </section>
 
  <section class="page-view" id="billingPage">
-  <div class="bill-3col">
-   <!-- Left: Professional Invoice (Name/logo controlled only via Settings) -->
-   <div class="rsg-panel">
+  <div class="mobile-bill-tabs no-print">
+   <button type="button" class="cat-chip active" id="mTabMemo" onclick="setMobileBillView('memo')">মেমো</button>
+   <button type="button" class="cat-chip" id="mTabCat" onclick="setMobileBillView('cat')">ক্যাটালগ</button>
+   <button type="button" class="cat-chip" id="mTabCtrl" onclick="setMobileBillView('ctrl')">স্ক্যান ও পেমেন্ট</button>
+  </div>
+  <div class="bill-3col m-memo" id="billGridWrap">
+   <div class="rsg-panel" id="billMemoCol">
     <div class="memo-box pro-memo">
+     <div class="memo-stamp due" id="memoWatermark">DUE</div>
      <div class="pro-memo-top">
       <div class="pro-memo-logo" id="memoLogoBox">RSG</div>
       <div class="pro-memo-title">
        <h2 id="memoShopName">রকি স্টিকার ঘর (RSG)</h2>
-       <small id="memoShopSub">শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ • GST/Tax Invoice</small>
+       <small id="memoShopSub">শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ</small>
       </div>
      </div>
      <div class="memo-meta">
       <span id="billLiveNo">বিল নং: #NEW</span>
       <span id="billLiveDate">তারিখ: --</span>
      </div>
-     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;font-weight:700">
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;font-weight:700;position:relative;z-index:3">
       <span id="billLiveCust">কাস্টমার / গাড়ি: —</span>
       <span class="badge" id="billStatusBadge">DUE</span>
      </div>
-     <div id="billPlatePreview" style="margin-bottom:6px"></div>
+     <div id="billPlatePreview" style="margin-bottom:6px;position:relative;z-index:3"></div>
      <div class="table-wrap">
       <table class="memo-table">
-       <thead><tr><th>বিবরণ (স্টক / রেডিয়াম)</th><th>Qty</th><th>Rate</th><th>টাকা</th><th></th></tr></thead>
+       <thead><tr><th>বিবরণ</th><th>Qty</th><th>Rate</th><th>টাকা</th><th></th></tr></thead>
        <tbody id="billItemsBody"></tbody>
       </table>
      </div>
-     <div style="margin-top:8px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-size:14px;font-weight:800;text-align:right" id="billSummaryText">মোট ₹0 • জমা ₹0 • বাকি ₹0</div>
+     <div style="margin-top:8px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:rgba(248,250,252,.94);font-size:14px;font-weight:800;text-align:right;position:relative;z-index:3" id="billSummaryText">মোট ₹0 • জমা ₹0 • বাকি ₹0</div>
      <div class="memo-sign"><span>ক্রেতার স্বাক্ষর</span><span>অথরাইজড স্বাক্ষর</span></div>
-     <div class="actions-right no-print" style="margin-top:12px;justify-content:center">
+     <div class="actions-right no-print" style="margin-top:12px;justify-content:center;position:relative;z-index:3">
       <button type="button" class="rsg-btn ok" id="saveBillBtn">পেইড ও সেভ</button>
       <button type="button" class="rsg-btn" id="printBillBtn">🖨 প্রিন্ট</button>
       <button type="button" class="rsg-btn light" id="clearBillBtn">খালি</button>
      </div>
     </div>
-    <div class="rsg-panel no-print" style="margin-top:12px;margin-bottom:0">
-     <h4 style="margin:0 0 8px">সাম্প্রতিক বিল হিস্ট্রি</h4>
-     <div id="billHistoryList"></div>
-    </div>
    </div>
 
-   <!-- Center: Catalog -->
    <div class="rsg-panel" id="billCatalogWrap">
     <div class="rsg-panel-head"><h3>স্টক ও রেডিয়াম ক্যাটালগ</h3></div>
-    <input type="text" id="billSearch" class="rsg-field" placeholder="মালের নাম বা বারকোড কোড লিখে সার্চ / Enter দিন..." style="margin-bottom:10px;border:1.5px solid var(--accent);padding:9px 12px;border-radius:10px;width:100%">
+    <input type="text" id="billSearch" class="rsg-field" placeholder="নাম বা বারকোড লিখে সার্চ / Enter..." style="margin-bottom:10px;border:1.5px solid var(--accent);padding:9px 12px;border-radius:10px;width:100%">
     <div class="cat-chips">
      <button type="button" class="cat-chip active" id="billTabNormal" onclick="setBillTab('normal')">নরমাল স্টক</button>
-     <button type="button" class="cat-chip" id="billTabRadium" onclick="setBillTab('radium')">রেডিয়াম বিক্রি (sq.in)</button>
+     <button type="button" class="cat-chip" id="billTabRadium" onclick="setBillTab('radium')">রেডিয়াম (sq.in)</button>
     </div>
     <div id="billNormalWrap"><div class="stock-grid" id="billCatalogGrid"></div></div>
     <div id="billRadiumWrap" style="display:none">
-     <label class="rsg-field">রেডিয়াম রোল বেছে নিন<select id="billRadSelect"></select></label>
+     <label class="rsg-field">রেডিয়াম রোল<select id="billRadSelect"></select></label>
      <div class="rsg-grid-3">
       <label class="rsg-field">চওড়া (inch)<input type="number" id="billRadW" min="0" value="12"></label>
       <label class="rsg-field">লম্বা (inch)<input type="number" id="billRadH" min="0" value="6"></label>
       <label class="rsg-field">রেট / sq.in<input type="number" id="billRadRate" min="0" step="0.1" value="3.5"></label>
      </div>
-     <div class="actions-right"><button type="button" class="rsg-btn primary" id="addRadToBillBtn" style="width:100%">+ বিলে রেডিয়াম যোগ করুন</button></div>
+     <button type="button" class="rsg-btn primary" id="addRadToBillBtn" style="width:100%">+ বিলে রেডিয়াম যোগ</button>
     </div>
    </div>
 
-   <!-- Right: Scanner & Payment -->
    <div class="rsg-panel" id="billControlWrap">
-    <h3 style="margin:0 0 10px">স্ক্যানার ও বিল কন্ট্রোল</h3>
+    <h3 style="margin:0 0 10px">স্ক্যানার ও পেমেন্ট</h3>
     <div class="actions-right" style="margin-bottom:10px">
-     <button type="button" class="rsg-btn primary" id="billScanBtn" style="flex:1">📷 বারকোড স্ক্যান</button>
+     <button type="button" class="rsg-btn primary" id="billScanBtn" style="flex:1">📷 স্ক্যান</button>
      <input type="file" id="billGalleryScan" accept="image/*" style="display:none">
      <button type="button" class="rsg-btn" id="billGalleryBtn" style="flex:1">🖼 গ্যালারি</button>
     </div>
     <div class="camera-box" id="billCamBox" style="margin-bottom:10px">
      <video id="billCamVideo" playsinline autoplay muted></video>
-     <button type="button" class="rsg-btn danger" id="billCamStopBtn" style="width:100%;border-radius:0">ক্যামেরা বন্ধ করুন</button>
+     <button type="button" class="rsg-btn danger" id="billCamStopBtn" style="width:100%;border-radius:0">বন্ধ করুন</button>
     </div>
-    <label class="rsg-field">কাস্টমার নাম / গাড়ি নম্বর<input type="text" id="billCust" placeholder="WB-57 বা নাম"></label>
-    <label class="rsg-field">নম্বর প্লেট ছবি তুলুন (সেভ থাকবে)<input type="file" id="billPlateFile" accept="image/*" capture="environment"></label>
+    <label class="rsg-field">কাস্টমার / গাড়ি নম্বর<input type="text" id="billCust" placeholder="WB-57 বা নাম"></label>
+    <label class="rsg-field">নম্বর প্লেট ছবি<input type="file" id="billPlateFile" accept="image/*" capture="environment"></label>
     <label class="rsg-field">পেমেন্ট মাধ্যম<select id="billPayMode"><option value="cash">নগদ (Cash)</option><option value="upi">অনলাইন (UPI)</option><option value="split">নগদ + UPI ভাগ</option></select></label>
     <div id="billSinglePaidWrap"><label class="rsg-field">জমা টাকা (₹)<input type="number" id="billPaid" min="0" value="0"></label></div>
     <div id="billSplitWrap" style="display:none">
@@ -501,40 +517,44 @@ button{cursor:pointer}
     </div>
    </div>
   </div>
+
+  <!-- Carbon Copy Archive Cards -->
+  <div class="rsg-panel no-print" id="carbonPanel">
+   <div class="rsg-panel-head"><h3>কার্বন কপি (ক্লিক করে বিল দেখুন / এডিট / রিটার্ন)</h3></div>
+   <div class="carbon-grid" id="billHistoryList"></div>
+  </div>
  </section>
 
  <section class="page-view" id="barcodePage">
   <div class="rsg-panel no-print">
    <div class="rsg-panel-head"><h3>বারকোড লেবেল প্রিন্ট</h3>
     <div class="actions-right">
-     <select id="bcSizeSelect" class="rsg-btn"><option value="small">ছোট লেবেল</option><option value="medium" selected>মাঝারি লেবেল</option><option value="large">বড় লেবেল</option></select>
-     <button type="button" class="rsg-btn primary" id="printBarcodeBtn">🖨 প্রিন্ট বারকোড</button>
+     <select id="bcSizeSelect" class="rsg-btn"><option value="small">ছোট</option><option value="medium" selected>মাঝারি</option><option value="large">বড়</option></select>
+     <button type="button" class="rsg-btn primary" id="printBarcodeBtn">🖨 প্রিন্ট</button>
     </div>
    </div>
-   <div class="hint">স্টকের প্রতিটি আইটেমের ইউনিক বারকোড প্রিন্ট করতে সাইজ বেছে নিন এবং প্রিন্ট বাটনে চাপুন।</div>
   </div>
   <div class="barcode-sheet" id="barcodeSheet"></div>
  </section>
 
  <section class="page-view" id="onlineStockPage">
   <div class="rsg-panel">
-   <div class="rsg-panel-head"><h3>অনলাইন স্টক (দাম গোপন • স্টক ০ হলে অটো আউট)</h3><div class="actions-right"><button type="button" class="rsg-btn primary" id="syncOnlineNowBtn">Firebase সিঙ্ক</button><button type="button" class="rsg-btn danger" id="clearOnlineBtn">সব মুছুন</button></div></div>
-   <div class="hint" style="margin-bottom:8px">কাস্টমার অ্যাপে শুধু নাম, ছবি ও বারকোড যায়। বুকিং ২–৩ দিনের মধ্যে না নিলে অটো ক্যানসেল হবে।</div>
+   <div class="rsg-panel-head"><h3>অনলাইন স্টক</h3><div class="actions-right"><button type="button" class="rsg-btn primary" id="syncOnlineNowBtn">সিঙ্ক</button><button type="button" class="rsg-btn danger" id="clearOnlineBtn">মুছুন</button></div></div>
    <div class="stock-grid" id="onlineStockGrid"></div>
   </div>
  </section>
 
  <section class="page-view" id="ledgerPage">
   <div class="rsg-panel">
-   <h3>কেনা খাতা (হোলসেল মহাজন — মেইন স্টকে ডাবল যোগ হবে না)</h3>
+   <h3>কেনা খাতা (মহাজন)</h3>
    <div class="rsg-grid-4">
-    <label class="rsg-field">মহাজনের নাম<input type="text" id="ldName" placeholder="যেমন: রহমান হোলসেল"></label>
-    <label class="rsg-field">ফোন নম্বর<input type="text" id="ldPhone" placeholder="98xxxxxxxx"></label>
-    <label class="rsg-field">দোকান / শহর<input type="text" id="ldShop" placeholder="বহরমপুর / কলকাতা"></label>
+    <label class="rsg-field">মহাজনের নাম<input type="text" id="ldName"></label>
+    <label class="rsg-field">ফোন নম্বর<input type="text" id="ldPhone"></label>
+    <label class="rsg-field">দোকান / শহর<input type="text" id="ldShop"></label>
     <label class="rsg-field">মোট বিলের টাকা (₹)<input type="number" id="ldDue" min="0"></label>
    </div>
    <div class="rsg-grid-2">
-    <label class="rsg-field">মহাজন / দোকানের ব্যানার ছবি<input type="file" id="ldFile" accept="image/*" capture="environment"></label>
+    <label class="rsg-field">ছবি<input type="file" id="ldFile" accept="image/*" capture="environment"></label>
     <div style="align-self:end"><button type="button" class="rsg-btn primary" id="saveLedgerBtn">মহাজন বিল যোগ</button></div>
    </div>
    <div class="rsg-grid-3" id="ledgerSummaryGrid" style="margin-top:12px"></div>
@@ -546,17 +566,14 @@ button{cursor:pointer}
   <div class="rsg-panel">
    <div class="rsg-panel-head"><h3 id="expTitle">খরচের খাতা</h3><button type="button" class="rsg-btn" id="editFamilyNamesBtn" style="display:none">৪ জনের নাম এডিট</button></div>
    <div class="rsg-grid-4">
-    <label class="rsg-field" id="expWhoWrap">কে / মেশিন / ধরন<select id="expWho"></select></label>
-    <label class="rsg-field">কোন অ্যাকাউন্ট থেকে খরচ?<select id="expAccount"></select></label>
-    <label class="rsg-field">বিবরণ (নিচে ক্লিক করুন বা লিখুন)
-     <input type="text" id="expNote" placeholder="কালি, পেপার, চা বা বাজার">
-     <div class="cat-chips" id="expQuickChips" style="margin-top:6px;margin-bottom:0"></div>
-    </label>
+    <label class="rsg-field" id="expWhoWrap">কে / মেশিন<select id="expWho"></select></label>
+    <label class="rsg-field">অ্যাকাউন্ট<select id="expAccount"></select></label>
+    <label class="rsg-field">বিবরণ<input type="text" id="expNote"><div class="cat-chips" id="expQuickChips" style="margin-top:6px;margin-bottom:0"></div></label>
     <label class="rsg-field">টাকা (₹)<input type="number" id="expAmt" min="0"></label>
    </div>
    <div class="rsg-grid-2">
-    <label class="rsg-field">ছবি (ক্যামেরা/গ্যালারি)<input type="file" id="expFile" accept="image/*" capture="environment"></label>
-    <div style="align-self:end"><button type="button" class="rsg-btn primary" id="saveExpBtn">খরচ যোগ ও অ্যাকাউন্ট মাইনাস</button></div>
+    <label class="rsg-field">ছবি<input type="file" id="expFile" accept="image/*" capture="environment"></label>
+    <div style="align-self:end"><button type="button" class="rsg-btn primary" id="saveExpBtn">খরচ যোগ</button></div>
    </div>
    <div class="rsg-grid-4" id="expSummaryGrid" style="margin-top:12px"></div>
    <div id="expList" style="margin-top:12px"></div>
@@ -565,16 +582,13 @@ button{cursor:pointer}
 
  <section class="page-view" id="profitPage">
   <div class="rsg-grid-4" id="profitSummaryGrid"></div>
-  <div class="rsg-panel" style="margin-top:14px">
-   <h3>মাসিক লাভ-ক্ষতি ও স্টক মূল্যায়ন</h3>
-   <div id="profitBreakdown" class="hint" style="font-size:14px;line-height:1.7"></div>
-  </div>
+  <div class="rsg-panel" style="margin-top:14px"><h3>মাসিক লাভ-ক্ষতি ও স্টক মূল্যায়ন</h3><div id="profitBreakdown" class="hint" style="font-size:14px;line-height:1.7"></div></div>
  </section>
 
  <section class="page-view" id="rsgAppControlPanel">
   <div class="rsg-panel">
    <div class="rsg-panel-head">
-    <h3>RSG APP কন্ট্রোল — স্টোরি / পোস্ট / অফার / শপ সিঙ্ক</h3>
+    <h3>RSG APP কন্ট্রোল</h3>
     <div class="rsg-actions">
      <button type="button" class="rsg-btn" id="rsgCamOpenBtn">📷 ক্যামেরা</button>
      <button type="button" class="rsg-btn" id="rsgCamSnapBtn" style="display:none">📸 তুলুন</button>
@@ -585,12 +599,12 @@ button{cursor:pointer}
    </div>
    <div class="camera-box" id="rsgCamBox"><video id="rsgCamVideo" playsinline autoplay muted></video></div>
    <div class="rsg-grid-4" style="margin-top:10px">
-    <label class="rsg-field">ধরন<select id="rsgItemMode"><option value="story">স্টোরি (২৪ ঘন্টা)</option><option value="feed">সোশ্যাল পোস্ট</option><option value="shop">শপ প্রোডাক্ট</option><option value="offer">দোকানের অফার ব্যানার</option></select></label>
-    <label class="rsg-field">শিরোনাম<input type="text" id="rsgItemTitle" placeholder="যেমন: নতুন রেডিয়াম স্টিকার"></label>
-    <label class="rsg-field">ক্যাপশন<input type="text" id="rsgItemCaption" placeholder="রকি স্টিকার ঘর"></label>
+    <label class="rsg-field">ধরন<select id="rsgItemMode"><option value="story">স্টোরি</option><option value="feed">পোস্ট</option><option value="shop">শপ</option><option value="offer">অফার</option></select></label>
+    <label class="rsg-field">শিরোনাম<input type="text" id="rsgItemTitle"></label>
+    <label class="rsg-field">ক্যাপশন<input type="text" id="rsgItemCaption"></label>
     <label class="rsg-field">ছবি<input type="file" id="rsgItemFile" accept="image/*" capture="environment"></label>
    </div>
-   <button type="button" class="rsg-btn primary" id="rsgPublishBtn">RSG APP-এ পাবলিশ ও সিঙ্ক করুন</button>
+   <button type="button" class="rsg-btn primary" id="rsgPublishBtn">পাবলিশ ও সিঙ্ক</button>
    <div class="stock-grid" id="rsgFeedPreview" style="margin-top:12px"></div>
   </div>
  </section>
@@ -599,105 +613,120 @@ button{cursor:pointer}
 
 <nav class="dock" id="dock"></nav>
 
-<!-- Modals -->
+<!-- Carbon Copy View / Edit / Return Modal -->
+<div class="rsg-modal" id="billDetailModal"><div class="rsg-modal-box">
+ <div class="rsg-panel-head"><h3 id="bdTitle">কার্বন কপি</h3><button type="button" class="rsg-btn" onclick="closeModal('billDetailModal')">×</button></div>
+ <div id="bdMeta" class="hint" style="margin-bottom:8px"></div>
+ <div class="table-wrap"><table class="memo-table"><thead><tr><th>আইটেম</th><th>Qty</th><th>Rate</th><th>রিটার্ন</th></tr></thead><tbody id="bdItemsBody"></tbody></table></div>
+ <div class="rsg-grid-2" style="margin-top:8px">
+  <label class="rsg-field">ছাড় (₹)<input type="number" id="bdDisc" min="0"></label>
+  <label class="rsg-field">জমা টাকা (₹)<input type="number" id="bdPaid" min="0"></label>
+ </div>
+ <div class="actions-right" style="justify-content:flex-end">
+  <button type="button" class="rsg-btn warn" id="bdReturnBtn">↩ রিটার্ন নিন</button>
+  <button type="button" class="rsg-btn ok" id="bdSaveEditBtn">এডিট সেভ</button>
+ </div>
+</div></div>
+
+<!-- Existing Modals -->
 <div class="modal-backdrop" id="bannerModal"><div class="modal">
- <div class="modal-head"><h2>ব্যানার নিজের মতো সাজান</h2><button class="close" data-close="bannerModal">×</button></div>
- <label class="field">ব্যানারের ছবি আপলোড করুন <div class="upload-box"><input type="file" id="bannerFile" accept="image/*"><div class="preview" id="bannerPreview">ছবির নমুনা এখানে দেখা যাবে</div></div></label>
- <label class="field">প্রধান শিরোনাম<input type="text" id="bannerTitleInput"></label>
+ <div class="modal-head"><h2>ব্যানার সাজান</h2><button class="close" data-close="bannerModal">×</button></div>
+ <label class="field">ছবি <div class="upload-box"><input type="file" id="bannerFile" accept="image/*"><div class="preview" id="bannerPreview">নমুনা</div></div></label>
+ <label class="field">শিরোনাম<input type="text" id="bannerTitleInput"></label>
  <label class="field">দ্বিতীয় লাইন<input type="text" id="bannerSubtitleInput"></label>
  <label class="field">প্রচারের লেখা<input type="text" id="bannerTaglineInput"></label>
- <div class="modal-actions"><button class="btn danger" id="deleteBanner">ব্যানার মুছুন</button><div class="actions-right"><button class="btn light" data-close="bannerModal">বাতিল</button><button class="btn" id="saveBanner">সংরক্ষণ</button></div></div>
+ <div class="modal-actions"><button class="btn danger" id="deleteBanner">মুছুন</button><div class="actions-right"><button class="btn light" data-close="bannerModal">বাতিল</button><button class="btn" id="saveBanner">সংরক্ষণ</button></div></div>
 </div></div>
 
 <div class="modal-backdrop" id="shortcutModal"><div class="modal">
- <div class="modal-head"><h2 id="shortcutModalTitle">নতুন শর্টকাট যোগ করুন</h2><button class="close" data-close="shortcutModal">×</button></div>
+ <div class="modal-head"><h2 id="shortcutModalTitle">শর্টকাট</h2><button class="close" data-close="shortcutModal">×</button></div>
  <input type="hidden" id="shortcutId">
- <label class="field">শর্টকাটের নাম<input type="text" id="shortcutName"></label>
- <label class="field">ছবি আপলোড করুন <div class="upload-box"><input type="file" id="shortcutFile" accept="image/*"><div class="preview" id="shortcutPreview">ছবির নমুনা</div></div></label>
- <label class="field">ছবি না থাকলে আইকন<input type="text" id="shortcutEmoji" value="🖼️"></label>
+ <label class="field">নাম<input type="text" id="shortcutName"></label>
+ <label class="field">ছবি <div class="upload-box"><input type="file" id="shortcutFile" accept="image/*"><div class="preview" id="shortcutPreview">নমুনা</div></div></label>
+ <label class="field">আইকন<input type="text" id="shortcutEmoji" value="🖼️"></label>
  <div class="modal-actions"><button class="btn danger" id="deleteShortcut" style="display:none">মুছুন</button><div class="actions-right"><button class="btn light" data-close="shortcutModal">বাতিল</button><button class="btn" id="saveShortcut">সংরক্ষণ</button></div></div>
 </div></div>
 
 <div class="modal-backdrop settings-backdrop" id="settingsModal"><div class="modal">
- <div class="modal-head"><h2>সেটিংস নিয়ন্ত্রণ</h2><div class="settings-move"><button type="button" id="settingsLeft">← বামে</button><button type="button" id="settingsRight" class="active">ডানে →</button></div><button class="close" data-close="settingsModal">×</button></div>
+ <div class="modal-head"><h2>সেটিংস</h2><div class="settings-move"><button type="button" id="settingsLeft">←</button><button type="button" id="settingsRight" class="active">→</button></div><button class="close" data-close="settingsModal">×</button></div>
  <div class="settings-section">
-  <h3>১. দোকান ব্র্যান্ডিং ও বিল লোগো (শুধু সেটিংস থেকে)</h3>
+  <h3>১. দোকান ব্র্যান্ডিং ও বিল লোগো</h3>
   <div class="rsg-grid-2">
    <label class="field">দোকানের নাম<input type="text" id="setShopName"></label>
-   <label class="field">ঠিকানা / সাবটাইটেল<input type="text" id="setShopAddr"></label>
+   <label class="field">ঠিকানা<input type="text" id="setShopAddr"></label>
   </div>
-  <label class="field">কাস্টম লোগো / মনোগ্রাম আপলোড<input type="file" id="setLogoFile" accept="image/*"></label>
-  <div class="preview" id="setLogoPreview">লোগোর নমুনা</div>
-  <div class="actions-right" style="margin-top:8px"><button class="btn" type="button" id="saveBrandBtn">ব্র্যান্ডিং সেভ</button><button class="btn danger" type="button" id="clearLogoBtn">লোগো মুছুন</button></div>
+  <label class="field">লোগো আপলোড<input type="file" id="setLogoFile" accept="image/*"></label>
+  <div class="preview" id="setLogoPreview">নমুনা</div>
+  <div class="actions-right" style="margin-top:8px"><button class="btn" type="button" id="saveBrandBtn">সেভ</button><button class="btn danger" type="button" id="clearLogoBtn">মুছুন</button></div>
  </div>
  <div class="settings-section">
-  <h3>২. নিরাপত্তা, ডকবার ও ক্লাউড সিঙ্ক</h3>
+  <h3>২. লক, ডকবার ও ক্লাউড সিঙ্ক</h3>
   <div class="actions-right">
-   <button class="btn danger" type="button" id="rsgLockNowBtn">🔒 এখনই সফটওয়্যার লক করুন</button>
-   <button class="btn light" type="button" id="rsgDockMgrBtn">⚙ ডকবার কাস্টমাইজ</button>
-   <button class="btn" type="button" id="rsgCloudPushBtn">☁️ সব ডেটা ক্লাউডে সেভ</button>
+   <button class="btn danger" type="button" id="rsgLockNowBtn">🔒 লক করুন</button>
+   <button class="btn light" type="button" id="rsgDockMgrBtn">⚙ ডকবার</button>
+   <button class="btn" type="button" id="rsgCloudPushBtn">☁️ ক্লাউডে সেভ</button>
    <button class="btn light" type="button" id="rsgCloudPullBtn">⬇️ ক্লাউড থেকে আনুন</button>
   </div>
   <div class="actions-right" style="margin-top:8px">
-   <button class="btn light" type="button" id="rsgExportBtn">ব্যাকআপ ডাউনলোড</button>
-   <button class="btn light" type="button" id="rsgImportBtn">ব্যাকআপ রিস্টোর</button>
+   <button class="btn light" type="button" id="rsgExportBtn">ব্যাকআপ</button>
+   <button class="btn light" type="button" id="rsgImportBtn">রিস্টোর</button>
    <input type="file" id="rsgImportInput" accept=".json" style="display:none">
   </div>
  </div>
  <div class="settings-section">
-  <h3>৩. প্রধান প্রচারমূলক ব্যানার</h3>
-  <label class="field">ব্যানারের ছবি পরিবর্তন <input type="file" id="settingsBannerFile" accept="image/*"></label>
-  <div class="preview" id="settingsBannerPreview">বর্তমান ব্যানারের ছবি</div>
-  <label class="field">প্রধান শিরোনাম<input type="text" id="settingsBannerTitle"></label>
+  <h3>৩. ব্যানার</h3>
+  <label class="field">ছবি <input type="file" id="settingsBannerFile" accept="image/*"></label>
+  <div class="preview" id="settingsBannerPreview">নমুনা</div>
+  <label class="field">শিরোনাম<input type="text" id="settingsBannerTitle"></label>
   <label class="field">দ্বিতীয় লাইন<input type="text" id="settingsBannerSubtitle"></label>
   <label class="field">প্রচারের লেখা<input type="text" id="settingsBannerTagline"></label>
-  <div class="actions-right"><button class="btn" type="button" id="saveSettingsBanner">ব্যানার সংরক্ষণ</button><button class="btn danger" type="button" id="settingsDeleteBanner">ছবি মুছুন</button></div>
+  <div class="actions-right"><button class="btn" type="button" id="saveSettingsBanner">সেভ</button><button class="btn danger" type="button" id="settingsDeleteBanner">মুছুন</button></div>
  </div>
- <div class="settings-section"><div class="settings-row"><h3>৪. মেশিন ও পরিষেবার ছবি</h3><button class="btn" type="button" id="settingsAddShortcut">＋ যোগ</button></div><div id="shortcutManager" class="manager-list"></div></div>
+ <div class="settings-section"><div class="settings-row"><h3>৪. শর্টকাট</h3><button class="btn" type="button" id="settingsAddShortcut">＋</button></div><div id="shortcutManager" class="manager-list"></div></div>
  <div class="settings-section">
-  <h3>৫. থিম প্রিসেট, পিসি-স্টাইল ওয়ালপেপার ও আইকন রঙ</h3>
+  <h3>৫. থিম, ওয়ালপেপার ও রঙ</h3>
   <div class="theme-presets" id="themePresets"></div>
-  <label class="field">নিজের ব্যাকগ্রাউন্ড ওয়ালপেপার আপলোড করুন<input type="file" id="wallpaperFile" accept="image/*"></label>
-  <div class="preview" id="wallpaperPreview">ওয়ালপেপারের নমুনা</div>
-  <div class="actions-right" style="margin-bottom:8px"><button class="btn light" type="button" id="clearWallpaperBtn">ওয়ালপেপার মুছুন</button></div>
+  <label class="field">ওয়ালপেপার আপলোড<input type="file" id="wallpaperFile" accept="image/*"></label>
+  <div class="preview" id="wallpaperPreview">নমুনা</div>
+  <div class="actions-right" style="margin-bottom:8px"><button class="btn light" type="button" id="clearWallpaperBtn">মুছুন</button></div>
   <div class="color-grid">
-   <label class="field">ব্যাকগ্রাউন্ড<input type="color" id="pageColor" value="#eef2ff"></label>
-   <label class="field">কার্ড<input type="color" id="cardColor" value="#ffffff"></label>
-   <label class="field">লেখা<input type="color" id="textColor" value="#0f172a"></label>
-   <label class="field">প্রধান ব্র্যান্ড<input type="color" id="brandColor" value="#0f172a"></label>
-   <label class="field">দ্বিতীয় / অ্যাকসেন্ট<input type="color" id="accentColor" value="#4f46e5"></label>
-   <label class="field">আইকন কালার<input type="color" id="iconColor" value="#4f46e5"></label>
-   <label class="field">ডকবার<input type="color" id="dockColor" value="#0f172a"></label>
-   <label class="field">সাইড মেনু<input type="color" id="sideColor" value="#0f172a"></label>
-   <label class="field">বর্ডার<input type="color" id="lineColor" value="#cbd5e1"></label>
+   <label class="field">ব্যাকগ্রাউন্ড<input type="color" id="pageColor"></label>
+   <label class="field">কার্ড<input type="color" id="cardColor"></label>
+   <label class="field">লেখা<input type="color" id="textColor"></label>
+   <label class="field">ব্র্যান্ড<input type="color" id="brandColor"></label>
+   <label class="field">অ্যাকসেন্ট<input type="color" id="accentColor"></label>
+   <label class="field">আইকন<input type="color" id="iconColor"></label>
+   <label class="field">ডকবার<input type="color" id="dockColor"></label>
+   <label class="field">সাইড মেনু<input type="color" id="sideColor"></label>
+   <label class="field">বর্ডার<input type="color" id="lineColor"></label>
   </div>
-  <label class="field">ব্যানার উচ্চতা <input type="range" id="bannerHeight" min="150" max="440" step="10" value="240"><span class="hint" id="bannerHeightValue">240 px</span></label>
-  <label class="field">কার্ড প্রস্থ <input type="range" id="tileWidth" min="110" max="280" step="5" value="150"><span class="hint" id="tileWidthValue">150 px</span></label>
+  <label class="field">ব্যানার উচ্চতা <input type="range" id="bannerHeight" min="150" max="440" step="10"><span class="hint" id="bannerHeightValue"></span></label>
+  <label class="field">কার্ড প্রস্থ <input type="range" id="tileWidth" min="110" max="280" step="5"><span class="hint" id="tileWidthValue"></span></label>
  </div>
- <div class="modal-actions"><button class="btn light" id="resetDesign">ডিফল্ট থিম</button><button class="btn" id="saveDesign">সেটিংস সংরক্ষণ</button></div>
+ <div class="modal-actions"><button class="btn light" id="resetDesign">ডিফল্ট</button><button class="btn" id="saveDesign">সংরক্ষণ</button></div>
 </div></div>
 
 <div class="rsg-modal" id="rsgEntryModal"><div class="rsg-modal-box">
- <div class="rsg-panel-head"><h3>অ্যাকাউন্ট ট্রান্সফার / এন্ট্রি</h3><button type="button" class="rsg-btn" id="rsgCloseEntry">×</button></div>
- <label class="rsg-field">ধরন <select id="rsgEntryType"><option value="transfer">ট্রান্সফার (উৎস থেকে - ও গন্তব্যে +)</option><option value="sale">বিক্রি (ক্যাশ / UPI)</option></select></label>
- <label class="rsg-field" id="rsgFromWrap">উৎস (যেখান থেকে মাইনাস হবে) <select id="rsgFromAcc"></select></label>
- <label class="rsg-field">গন্তব্য (যেখানে প্লাস হবে) <select id="rsgToAcc"></select></label>
- <label class="rsg-field">মাধ্যম <select id="rsgChannel"><option value="cash">নগদ (Cash)</option><option value="upi">অনলাইন (UPI)</option></select></label>
+ <div class="rsg-panel-head"><h3>ট্রান্সফার / এন্ট্রি</h3><button type="button" class="rsg-btn" id="rsgCloseEntry">×</button></div>
+ <label class="rsg-field">ধরন <select id="rsgEntryType"><option value="transfer">ট্রান্সফার</option><option value="sale">বিক্রি</option></select></label>
+ <label class="rsg-field" id="rsgFromWrap">উৎস <select id="rsgFromAcc"></select></label>
+ <label class="rsg-field">গন্তব্য <select id="rsgToAcc"></select></label>
+ <label class="rsg-field">মাধ্যম <select id="rsgChannel"><option value="cash">নগদ</option><option value="upi">UPI</option></select></label>
  <label class="rsg-field">টাকা (₹) <input type="number" id="rsgAmount" min="0"></label>
  <label class="rsg-field">নোট <input type="text" id="rsgNote"></label>
  <div class="rsg-actions" style="justify-content:flex-end"><button type="button" class="rsg-btn primary" id="rsgSaveEntry">সংরক্ষণ</button></div>
 </div></div>
 
 <div class="rsg-modal" id="rsgDockModal"><div class="rsg-modal-box">
- <div class="rsg-panel-head"><h3>ডকবার কাস্টমাইজ</h3><button type="button" class="rsg-btn" id="rsgCloseDock">×</button></div>
+ <div class="rsg-panel-head"><h3>ডকবার</h3><button type="button" class="rsg-btn" id="rsgCloseDock">×</button></div>
  <div class="rsg-grid-3"><input type="text" id="rsgNewDockLabel" placeholder="নাম"><input type="text" id="rsgNewDockPage" placeholder="পেজ"><button type="button" class="rsg-btn primary" id="rsgAddDockBtn">যোগ</button></div>
  <div class="rsg-dock-list" id="rsgDockList"></div>
  <div class="rsg-actions" style="justify-content:space-between"><button type="button" class="rsg-btn warn" id="rsgResetDockBtn">ডিফল্ট</button><button type="button" class="rsg-btn" id="rsgDoneDockBtn">সম্পন্ন</button></div>
 </div></div>
 
 <div class="rsg-modal" id="catModal"><div class="rsg-modal-box">
- <div class="rsg-panel-head"><h3>কাস্টম ক্যাটাগরি</h3><button type="button" class="rsg-btn" onclick="closeModal('catModal')">×</button></div>
- <div class="actions-right" style="margin-bottom:10px"><input type="text" id="newCatInput" placeholder="নতুন ক্যাটাগরির নাম" style="flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:8px"><button type="button" class="rsg-btn primary" id="addCatBtn">যোগ</button></div>
+ <div class="rsg-panel-head"><h3>ক্যাটাগরি</h3><button type="button" class="rsg-btn" onclick="closeModal('catModal')">×</button></div>
+ <div class="actions-right" style="margin-bottom:10px"><input type="text" id="newCatInput" placeholder="নতুন ক্যাটাগরি" style="flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:8px"><button type="button" class="rsg-btn primary" id="addCatBtn">যোগ</button></div>
  <div class="rsg-dock-list" id="catListBox"></div>
 </div></div>
 
@@ -767,7 +796,7 @@ const DEFAULT_BOARD={
 };
 
 const readJSON=(k,fb)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??fb}catch(_){return fb}};
-const writeJSON=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){toast('স্টোরেজ পূর্ণ; ছোট ছবি দিন')}};
+const writeJSON=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){toast('স্টোরেজ পূর্ণ')}}
 const isoToday=()=>new Date().toISOString().slice(0,10);
 const isoShift=d=>{const t=new Date();t.setDate(t.getDate()+d);return t.toISOString().slice(0,10)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -789,8 +818,9 @@ let expenseList=readJSON(KEYS.expense,[]);
 let billHistory=readJSON(KEYS.bills,[]);
 let feedItems=readJSON(KEYS.feed,[]);
 let pushQueue=readJSON(KEYS.queue,[]);
-let billCart=[],editStockId=null,editLedgerIndex=-1,currentExpenseType='সংসার খরচ',stockViewMode='entry',showBuyPrice=false,activeCatFilter='all',billPlateImage='';
+let billCart=[],editStockId=null,editLedgerIndex=-1,currentExpenseType='সংসার খরচ',stockViewMode='entry',showBuyPrice=false,activeCatFilter='all',billPlateImage='',activeBillIndex=-1;
 let pendingBannerImage=null,pendingShortcutImage=null,pendingLogoImage=null,pendingWallpaperImage=null,camStream=null,billCamStream=null,fbRuntime={ready:false,mode:'none'};
+let autoSyncTimer=null;
 
 function loadState(){
   try{
@@ -798,10 +828,11 @@ function loadState(){
     return v?{...structuredClone(defaultState),...v,brand:{...defaultState.brand,...(v.brand||{})},banner:{...defaultState.banner,...(v.banner||{})},design:{...defaultState.design,...(v.design||{})},shortcuts:Array.isArray(v.shortcuts)?v.shortcuts:defaultState.shortcuts}:structuredClone(defaultState);
   }catch(_){return structuredClone(defaultState)}
 }
-function persist(){writeJSON(KEYS.dash,state)}
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600)}
+function persist(){writeJSON(KEYS.dash,state);scheduleCloudPush()}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200)}
 function openModal(id){$('#'+id).classList.add('open')}
 function closeModal(id){$('#'+id).classList.remove('open')}
+window.closeModal=closeModal;
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
 $$('.modal-backdrop,.rsg-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 
@@ -839,19 +870,33 @@ function paintIcons(){
 }
 function readImage(file,cb,max=900,q=.76){if(!file)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width||max,img.height||max));const c=document.createElement('canvas');c.width=Math.max(1,Math.round((img.width||max)*s));c.height=Math.max(1,Math.round((img.height||max)*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',q))};img.src=r.result};r.readAsDataURL(file)}
 
-/* Lock */
+/* Strict Lock */
 async function sha256(str){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
-function applyLockSession(){const u=localStorage.getItem(KEYS.unlockPersist)==='1';const h=!!localStorage.getItem(KEYS.passHash);$('#rsgLockScreen').classList.toggle('unlocked',u||!h)}
+function applyLockSession(){
+  const hasPass=!!localStorage.getItem(KEYS.passHash);
+  const unlocked=localStorage.getItem(KEYS.unlockPersist)==='1';
+  $('#rsgLockHint').textContent=hasPass?'লক খুলুন (ল্যাপটপ ও ফোন উভয়েই বাধ্যতামূলক)':'প্রথমে নতুন পাসওয়ার্ড/PIN সেট করুন, তারপর লক খুলবে';
+  $('#rsgLockScreen').classList.toggle('unlocked',hasPass&&unlocked);
+}
 function lockApp(){localStorage.removeItem(KEYS.unlockPersist);$('#rsgLockScreen').classList.remove('unlocked');$('#rsgLockPassInput').value='';closeModal('settingsModal')}
 function unlockApp(msg){localStorage.setItem(KEYS.unlockPersist,'1');$('#rsgLockScreen').classList.add('unlocked');if(msg)toast(msg)}
 $('#rsgLockNowBtn').onclick=lockApp;
-$('#rsgSetPassBtn').onclick=async()=>{const p=$('#rsgLockPassInput').value.trim();if(p.length<4){toast('কমপক্ষে ৪ অক্ষর দিন');return}localStorage.setItem(KEYS.passHash,await sha256(p));unlockApp('নতুন পাসওয়ার্ড সেভ হয়েছে')};
-$('#rsgPassUnlockBtn').onclick=async()=>{const s=localStorage.getItem(KEYS.passHash);const p=$('#rsgLockPassInput').value.trim();if(!s){if(p.length>=4){localStorage.setItem(KEYS.passHash,await sha256(p));unlockApp('আনলক হয়েছে')}else $('#rsgLockStatus').textContent='আগে পাসওয়ার্ড সেট করুন';return}if(await sha256(p)===s)unlockApp('স্বাগতম রকি ভাই');else $('#rsgLockStatus').textContent='ভুল পাসওয়ার্ড!'};
-$('#rsgBioEnrollBtn').onclick=async()=>{const ok=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';if(!window.PublicKeyCredential||!ok){$('#rsgLockStatus').textContent='HTTPS লিংকে ফিঙ্গারপ্রিন্ট কাজ করে; পাসওয়ার্ড দিন';return}try{const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Rocky Sticker Ghar'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'rocky@rsg',displayName:'Rocky Sticker Ghar'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'}}});localStorage.setItem(KEYS.bioCred,btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));unlockApp('ফিঙ্গারপ্রিন্ট সেট হয়েছে')}catch(_){$('#rsgLockStatus').textContent='ফিঙ্গারপ্রিন্ট বাতিল'}};
-$('#rsgBioUnlockBtn').onclick=async()=>{const id=localStorage.getItem(KEYS.bioCred);if(!id||!window.PublicKeyCredential){$('#rsgLockStatus').textContent='পাসওয়ার্ড দিয়ে খুলুন';return}try{const rawId=Uint8Array.from(atob(id),c=>c.charCodeAt(0));await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:rawId,transports:['internal']}],userVerification:'required'}});unlockApp('ফিঙ্গারপ্রিন্টে আনলক হয়েছে')}catch(_){$('#rsgLockStatus').textContent='বায়োমেট্রিক ব্যর্থ'}};
+$('#rsgSetPassBtn').onclick=async()=>{const p=$('#rsgLockPassInput').value.trim();if(p.length<4){toast('কমপক্ষে ৪ অক্ষর দিন');return}localStorage.setItem(KEYS.passHash,await sha256(p));unlockApp('পাসওয়ার্ড সেট ও আনলক হয়েছে')};
+$('#rsgPassUnlockBtn').onclick=async()=>{const s=localStorage.getItem(KEYS.passHash);const p=$('#rsgLockPassInput').value.trim();if(!s){$('#rsgLockStatus').textContent='আগে নতুন পাসওয়ার্ড সেট করুন';return}if(await sha256(p)===s)unlockApp('আনলক হয়েছে');else $('#rsgLockStatus').textContent='ভুল পাসওয়ার্ড!'};
+$('#rsgBioEnrollBtn').onclick=async()=>{
+  const s=localStorage.getItem(KEYS.passHash);
+  if(!s){$('#rsgLockStatus').textContent='নিরাপত্তার জন্য আগে পাসওয়ার্ড সেট করুন';return}
+  const ok=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+  if(!window.PublicKeyCredential||!ok){$('#rsgLockStatus').textContent='HTTPS লিংকে ফিঙ্গারপ্রিন্ট কাজ করে; পাসওয়ার্ড দিন';return}
+  try{const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Rocky Sticker Ghar'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'rocky@rsg',displayName:'Rocky Sticker Ghar'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'}}});localStorage.setItem(KEYS.bioCred,btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));unlockApp('ফিঙ্গারপ্রিন্ট সেট হয়েছে')}catch(_){$('#rsgLockStatus').textContent='ফিঙ্গারপ্রিন্ট বাতিল'}
+};
+$('#rsgBioUnlockBtn').onclick=async()=>{
+  const id=localStorage.getItem(KEYS.bioCred);if(!id||!window.PublicKeyCredential){$('#rsgLockStatus').textContent='পাসওয়ার্ড দিয়ে খুলুন';return}
+  try{const rawId=Uint8Array.from(atob(id),c=>c.charCodeAt(0));await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:rawId,transports:['internal']}],userVerification:'required'}});unlockApp('ফিঙ্গারপ্রিন্টে আনলক হয়েছে')}catch(_){$('#rsgLockStatus').textContent='বায়োমেট্রিক ব্যর্থ'}
+};
 
-/* Firebase */
-function updateSyncBadge(){const q=pushQueue.length;$('#syncBadgeText').textContent=q?`অফলাইন কিউ: ${q}`:(fbRuntime.ready?'Firebase যুক্ত':'সিস্টেম প্রস্তুত')}
+/* Firebase + Auto Sync */
+function updateSyncBadge(){const q=pushQueue.length;$('#syncBadgeText').textContent=q?`কিউ: ${q}`:(fbRuntime.ready?'লাইভ সিঙ্ক':'প্রস্তুত')}
 async function initFirebaseBridge(){
   const cfg=window.__RSG_FIREBASE_CONFIG__||readJSON(KEYS.fbCfg,null)||window.firebaseConfig||null;
   if(cfg&&cfg.projectId){
@@ -864,48 +909,77 @@ async function initFirebaseBridge(){
       ]);
       const app=getApps().length?getApps()[0]:initializeApp(cfg);
       fbRuntime={ready:true,mode:'modular',app,db:fs.getFirestore(app),rtdb:cfg.databaseURL?rt.getDatabase(app):null,storage:cfg.storageBucket?st.getStorage(app):null,fs,rt,st};
+      subscribeRemoteState();
     }catch(_){}
   }
   updateSyncBadge();return fbRuntime;
 }
-async function syncToFirebase(item,file){
-  const fb=await initFirebaseBridge();let url=item.imageData||'';
-  try{
-    if(fb.mode==='modular'&&fb.storage&&file){const ref=fb.st.ref(fb.storage,`${SHARED_COLLECTION}/${item.id}.jpg`);await fb.st.uploadBytes(ref,file);url=await fb.st.getDownloadURL(ref);item.imageUrl=url}
-    if(fb.mode==='modular'&&fb.db){const clean={...item,imageData:url.startsWith('http')?'':url};await fb.fs.setDoc(fb.fs.doc(fb.db,SHARED_COLLECTION,item.id),clean);if(fb.rtdb)await fb.rt.set(fb.rt.ref(fb.rtdb,`${SHARED_COLLECTION}/${item.id}`),clean);return 'firebase'}
-  }catch(_){if(!pushQueue.some(x=>x.id===item.id)){pushQueue.unshift(item);writeJSON(KEYS.queue,pushQueue);updateSyncBadge()}return 'queued'}
-  return 'local';
+function broadcastLocalSnapshot(){
+  if(bc)bc.postMessage({type:'MASTER_SYNC',payload:{dashboard:state,dock:dockItems,board:boardState,stock:stockList,radium:radList,online:onlineList,ledger:ledgerList,expense:expenseList,bills:billHistory,feed:feedItems,cats:categories,family:familyNames}});
 }
-async function syncAllStateToFirebase(){
+async function syncAllStateToFirebase(silent=false){
+  broadcastLocalSnapshot();
   const fb=await initFirebaseBridge();
-  if(fb.mode!=='modular'||!fb.db){toast('আগে RSG APP বা সেটিংস থেকে Firebase Config বসান');return}
+  if(fb.mode!=='modular'||!fb.db){if(!silent)toast('Firebase Config দিন');return}
   try{
-    await fb.fs.setDoc(fb.fs.doc(fb.db,'rsg_master_state','latest'),{updatedAt:new Date().toISOString(),dashboard:state,dock:dockItems,board:boardState,stock:stockList,radium:radList,online:onlineList,ledger:ledgerList,expense:expenseList,bills:billHistory,cats:categories,family:familyNames});
-    toast('সব ডেটা ও ব্যানার ক্লাউডে সেভ হয়েছে');
-  }catch(_){toast('ক্লাউড সিঙ্ক ব্যর্থ')}
+    const docData={updatedAt:new Date().toISOString(),dashboard:state,dock:dockItems,board:boardState,stock:stockList,radium:radList,online:onlineList,ledger:ledgerList,expense:expenseList,bills:billHistory,cats:categories,family:familyNames};
+    await fb.fs.setDoc(fb.fs.doc(fb.db,'rsg_master_state','latest'),docData);
+    if(!silent)toast('ক্লাউডে সিঙ্ক হয়েছে');
+  }catch(_){if(!silent)toast('ক্লাউড সিঙ্ক ব্যর্থ')}
+}
+function scheduleCloudPush(){clearTimeout(autoSyncTimer);autoSyncTimer=setTimeout(()=>syncAllStateToFirebase(true),900)}
+let remoteSubscribed=false;
+function subscribeRemoteState(){
+  if(remoteSubscribed||fbRuntime.mode!=='modular'||!fbRuntime.db)return;
+  remoteSubscribed=true;
+  fbRuntime.fs.onSnapshot(fbRuntime.fs.doc(fbRuntime.db,'rsg_master_state','latest'),snap=>{
+    if(!snap.exists())return;
+    const p=snap.data();
+    applyRemotePayload(p,false);
+  });
+}
+function applyRemotePayload(p,reload=true){
+  if(!p)return;
+  if(p.dashboard){state=p.dashboard;writeJSON(KEYS.dash,p.dashboard)}
+  if(p.dock){dockItems=p.dock;writeJSON(KEYS.dock,p.dock)}
+  if(p.board){boardState=p.board;writeJSON(KEYS.board,p.board)}
+  if(p.stock){stockList=p.stock;writeJSON(KEYS.stock,p.stock)}
+  if(p.radium){radList=p.radium;writeJSON(KEYS.radium,p.radium)}
+  if(p.online){onlineList=p.online;writeJSON(KEYS.online,p.online)}
+  if(p.ledger){ledgerList=p.ledger;writeJSON(KEYS.ledger,p.ledger)}
+  if(p.expense){expenseList=p.expense;writeJSON(KEYS.expense,p.expense)}
+  if(p.bills){billHistory=p.bills;writeJSON(KEYS.bills,p.bills)}
+  if(p.cats){categories=p.cats;writeJSON(KEYS.cats,p.cats)}
+  if(p.family){familyNames=p.family;writeJSON(KEYS.family,p.family)}
+  if(reload)location.reload(); else render();
 }
 async function pullAllStateFromFirebase(){
   const fb=await initFirebaseBridge();
-  if(fb.mode!=='modular'||!fb.db){toast('আগে Firebase Config বসান');return}
+  if(fb.mode!=='modular'||!fb.db){toast('Firebase Config দিন');return}
   try{
     const snap=await fb.fs.getDoc(fb.fs.doc(fb.db,'rsg_master_state','latest'));
-    if(!snap.exists()){toast('ক্লাউডে কোনো ব্যাকআপ নেই');return}
-    const p=snap.data();
-    if(p.dashboard)writeJSON(KEYS.dash,p.dashboard);if(p.dock)writeJSON(KEYS.dock,p.dock);if(p.board)writeJSON(KEYS.board,p.board);
-    if(p.stock)writeJSON(KEYS.stock,p.stock);if(p.radium)writeJSON(KEYS.radium,p.radium);if(p.online)writeJSON(KEYS.online,p.online);
-    if(p.ledger)writeJSON(KEYS.ledger,p.ledger);if(p.expense)writeJSON(KEYS.expense,p.expense);if(p.bills)writeJSON(KEYS.bills,p.bills);
-    if(p.cats)writeJSON(KEYS.cats,p.cats);if(p.family)writeJSON(KEYS.family,p.family);
-    toast('ক্লাউড থেকে সব ডেটা আনা হয়েছে');setTimeout(()=>location.reload(),600);
-  }catch(_){toast('ক্লাউড থেকে আনা যায়নি')}
+    if(!snap.exists()){toast('ক্লাউডে ডেটা নেই');return}
+    applyRemotePayload(snap.data(),true);
+  }catch(_){toast('আনা যায়নি')}
 }
-$('#rsgCloudPushBtn').onclick=syncAllStateToFirebase;
+$('#rsgCloudPushBtn').onclick=()=>syncAllStateToFirebase(false);
 $('#rsgCloudPullBtn').onclick=pullAllStateFromFirebase;
+
+async function syncToFirebase(item,file){
+  scheduleCloudPush();
+  const fb=await initFirebaseBridge();let url=item.imageData||'';
+  try{
+    if(fb.mode==='modular'&&fb.storage&&file){const ref=fb.st.ref(fb.storage,`${SHARED_COLLECTION}/${item.id}.jpg`);await fb.st.uploadBytes(ref,file);url=await fb.st.getDownloadURL(ref);item.imageUrl=url}
+    if(fb.mode==='modular'&&fb.db){const clean={...item,imageData:url.startsWith('http')?'':url};await fb.fs.setDoc(fb.fs.doc(fb.db,SHARED_COLLECTION,item.id),clean);return 'firebase'}
+  }catch(_){if(!pushQueue.some(x=>x.id===item.id)){pushQueue.unshift(item);writeJSON(KEYS.queue,pushQueue);updateSyncBadge()}return 'queued'}
+  return 'local';
+}
 async function pullFirebaseFeed(){const fb=await initFirebaseBridge();if(fb.mode==='modular'&&fb.db){const snap=await fb.fs.getDocs(fb.fs.query(fb.fs.collection(fb.db,SHARED_COLLECTION),fb.fs.orderBy('createdAt','desc')));const list=[];snap.forEach(d=>list.push(d.data()));if(list.length){feedItems=list;writeJSON(KEYS.feed,feedItems);if(bc)bc.postMessage({type:'FEED_SYNC',items:feedItems})}}renderFeedPreview()}
 
 function getAccountOptionsHTML(){return [...Object.entries(boardState.counters),...Object.entries(boardState.vault)].map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('')}
 function adjustAccount(key,delta,channel='cash'){if(boardState.counters[key]){const f=channel==='upi'?'upi':'cash';boardState.counters[key][f]=Math.max(0,Number(boardState.counters[key][f]||0)+delta)}else if(boardState.vault[key])boardState.vault[key].bal=Math.max(0,Number(boardState.vault[key].bal||0)+delta)}
 
-/* Navigation */
+/* Navigation + Auto Scroll Top */
 function renderDock(active='RSG Home'){
   const dock=$('#dock');dock.innerHTML='';
   const mobileCore=['RSG Home','বোর্ড','স্টক চেক','বিলিং','RSG APP'];
@@ -918,12 +992,13 @@ function selectPage(name){
   if(name==='JOON ব্যাকআপ'){exportAll();return}
   const map={'RSG Home':'homePage','বোর্ড':'boardPage','RSG APP':'rsgAppControlPanel','স্টক চেক':'stockEntryPage','স্টক এন্ট্রি':'stockEntryPage','রেডিয়াম এন্ট্রি':'radiumPage','বিলিং':'billingPage','বারকোড':'barcodePage','অনলাইন স্টক':'onlineStockPage','কেনা খাতা':'ledgerPage','সংসার খরচ':'expensePage','দোকান খরচ':'expensePage','লাভ-ক্ষতি':'profitPage'};
   $$('.page-view').forEach(p=>p.classList.toggle('active',p.id===(map[name]||'homePage')));
-  if(name==='স্টক চেক'){stockViewMode='check';showBuyPrice=false;$('#stockSectionTitle').textContent='স্টক চেক (কেনা দাম গোপন)';$('#stockFormFields').style.display='none';renderStock()}
+  if(name==='স্টক চেক'){stockViewMode='check';showBuyPrice=false;$('#stockSectionTitle').textContent='স্টক চেক';$('#stockFormFields').style.display='none';renderStock()}
   if(name==='স্টক এন্ট্রি'){stockViewMode='entry';showBuyPrice=false;$('#stockSectionTitle').textContent='নরমাল স্টক এন্ট্রি';$('#stockFormFields').style.display='block';ensureBarcodeInput();renderStock()}
   if(name==='সংসার খরচ'||name==='দোকান খরচ'){currentExpenseType=name;$('#expTitle').textContent=name;$('#editFamilyNamesBtn').style.display=name==='সংসার খরচ'?'inline-block':'none';renderExpense()}
   if(name==='বোর্ড')renderBoard();if(name==='রেডিয়াম এন্ট্রি')renderRadium();if(name==='বিলিং')renderBilling();if(name==='বারকোড')renderBarcodes();if(name==='অনলাইন স্টক')renderOnlineStock();if(name==='কেনা খাতা')renderLedger();if(name==='লাভ-ক্ষতি')renderProfit();if(name==='RSG APP')renderFeedPreview();
   $$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
   renderDock(name);
+  window.scrollTo({top:0,behavior:'instant'});
   if(window.matchMedia('(max-width:1050px)').matches&&!$('#sidebar').classList.contains('hide'))toggleSidebar();
 }
 window.selectPage=selectPage;
@@ -931,7 +1006,7 @@ function toggleSidebar(){const c=$('#sidebar').classList.toggle('hide');$('#menu
 $('#menuToggle').onclick=toggleSidebar;
 $$('#sideMenu [data-page]').forEach(b=>b.onclick=()=>selectPage(b.dataset.page));
 $('#quickBannerEditBtn').onclick=()=>openModal('bannerModal');
-$('#quickShortcutAddBtn').onclick=()=>{$('#shortcutId').value='';$('#shortcutName').value='';$('#shortcutEmoji').value='🖼️';pendingShortcutImage=null;$('#shortcutPreview').textContent='ছবির নমুনা';$('#deleteShortcut').style.display='none';openModal('shortcutModal')};
+$('#quickShortcutAddBtn').onclick=()=>{$('#shortcutId').value='';$('#shortcutName').value='';$('#shortcutEmoji').value='🖼️';pendingShortcutImage=null;$('#shortcutPreview').textContent='নমুনা';$('#deleteShortcut').style.display='none';openModal('shortcutModal')};
 
 /* Categories */
 function renderCatUI(){
@@ -940,9 +1015,9 @@ function renderCatUI(){
   $('#catListBox').innerHTML=categories.map((c,i)=>`<div class="rsg-dock-row"><span>${esc(c)}</span><button type="button" class="rsg-btn danger" onclick="delCat(${i})">মুছুন</button></div>`).join('');
 }
 window.setCatFilter=c=>{activeCatFilter=c;renderStock()};
-window.delCat=i=>{categories.splice(i,1);writeJSON(KEYS.cats,categories);renderCatUI();renderStock()};
+window.delCat=i=>{categories.splice(i,1);writeJSON(KEYS.cats,categories);scheduleCloudPush();renderCatUI();renderStock()};
 $('#manageCatBtn').onclick=()=>{renderCatUI();openModal('catModal')};
-$('#addCatBtn').onclick=()=>{const v=$('#newCatInput').value.trim();if(!v)return;if(!categories.includes(v)){categories.push(v);writeJSON(KEYS.cats,categories)}$('#newCatInput').value='';renderCatUI();toast('ক্যাটাগরি যোগ হয়েছে')};
+$('#addCatBtn').onclick=()=>{const v=$('#newCatInput').value.trim();if(!v)return;if(!categories.includes(v)){categories.push(v);writeJSON(KEYS.cats,categories);scheduleCloudPush()}$('#newCatInput').value='';renderCatUI();toast('যোগ হয়েছে')};
 
 /* Board */
 const fmtMoney=n=>boardState.privacyLocked?'••••':'₹'+Number(n||0).toLocaleString('en-IN');
@@ -963,24 +1038,22 @@ function renderBoard(){
   const monSale=sales.filter(e=>(e.date||'').startsWith(selM)).reduce((s,e)=>s+Number(e.amount||0),0);
   const yrSale=sales.filter(e=>(e.date||'').startsWith(selY)).reduce((s,e)=>s+Number(e.amount||0),0);
   $('#rsgSummaryGrid').innerHTML=[
-    ['মোট নগদ (৫ কাউন্টার)',cashSum,'#059669'],['কমন অনলাইন (UPI)',upiSum,'#4f46e5'],
-    ['দিনের বিক্রি',daySale,'#d97706'],['সপ্তাহের বিক্রি (৭ দিন)',weekSale,'#7c3aed'],
-    ['মাসের বিক্রি',monSale,'#ea580c'],['সারা বছরের বিক্রি',yrSale,'#0f766e'],
-    ['স্টক ভ্যালু (বিক্রি)',boardState.stockSell,'#16a34a'],['মাসের নিট লাভ',boardState.monthProfit,'#dc2626','profit']
+    ['মোট নগদ',cashSum,'#059669'],['কমন UPI',upiSum,'#4f46e5'],
+    ['দিনের বিক্রি',daySale,'#d97706'],['সপ্তাহের বিক্রি',weekSale,'#7c3aed'],
+    ['মাসের বিক্রি',monSale,'#ea580c'],['বছরের বিক্রি',yrSale,'#0f766e'],
+    ['স্টক ভ্যালু',boardState.stockSell,'#16a34a'],['মাসের লাভ',boardState.monthProfit,'#dc2626','profit']
   ].map(([l,v,c,act])=>`<div class="rsg-card" style="border-left-color:${c}" onclick="${act==="profit"?"editProfit()":""}"><small>${l}</small><b class="${valClass()}">${fmtMoney(v)}</b></div>`).join('');
   $('#rsgCountersGrid').innerHTML=Object.entries(boardState.counters).map(([k,c])=>`<div class="rsg-card" style="border-left-color:${c.color}" onclick="openEntryModal('transfer','${k}')"><small>${esc(c.name)}</small><b class="${valClass()}">${fmtMoney(c.cash)}</b><div class="sub">UPI: <span class="${valClass()}">${fmtMoney(c.upi)}</span></div></div>`).join('');
   $('#rsgVaultGrid').innerHTML=Object.entries(boardState.vault).map(([k,v])=>`<div class="rsg-card" style="border-left-color:${v.color}" onclick="openEntryModal('transfer','${k}')"><small>${esc(v.name)}</small><b class="${valClass()}">${fmtMoney(v.bal)}</b></div>`).join('');
-  $('#rsgPrivacyBtn').textContent=boardState.privacyLocked?'👁 ব্যালেন্স দেখুন':'🙈 ব্যালেন্স লুকান';
-  $('#rsgBlurBtn').textContent=boardState.blurLocked?'🌫 ব্লার: চালু':'✨ ব্লার: বন্ধ';
-  $('#rsgEntryCount').textContent=`${boardState.entries.length}টি এন্ট্রি`;
+  $('#rsgEntryCount').textContent=`${boardState.entries.length}`;
   $('#rsgEntriesBody').innerHTML=boardState.entries.slice(0,40).map((e,i)=>{
     const fn=boardState.counters[e.from]?.name||boardState.vault[e.from]?.name||e.from||'';
     const tn=boardState.counters[e.to]?.name||boardState.vault[e.to]?.name||e.to||'';
     return `<tr><td>${esc(e.date||'')}</td><td>${e.type==='transfer'?'ট্রান্সফার':e.type==='expense'?'খরচ':'বিক্রি'}</td><td>${fn?esc(fn)+' → ':''}${esc(tn)}</td><td>${e.channel==='upi'?'UPI':'নগদ'}</td><td class="${valClass()}">${fmtMoney(e.amount)}</td><td>${esc(e.note||'')}</td><td><button class="rsg-btn" onclick="delBoardEntry(${i})">✕</button></td></tr>`;
-  }).join('')||'<tr><td colspan="7" class="hint">কোনো এন্ট্রি নেই</td></tr>';
+  }).join('')||'<tr><td colspan="7" class="hint">খালি</td></tr>';
 }
-window.delBoardEntry=i=>{boardState.entries.splice(i,1);writeJSON(KEYS.board,boardState);renderBoard()};
-window.editProfit=()=>{if(boardState.privacyLocked||boardState.blurLocked){toast('আগে হাইড ও ব্লার বন্ধ করুন');return}const v=prompt('মাসের নিট লাভ (₹):',boardState.monthProfit);if(v===null)return;boardState.monthProfit=Number(v)||0;writeJSON(KEYS.board,boardState);renderBoard()};
+window.delBoardEntry=i=>{boardState.entries.splice(i,1);writeJSON(KEYS.board,boardState);scheduleCloudPush();renderBoard()};
+window.editProfit=()=>{if(boardState.privacyLocked||boardState.blurLocked){toast('লক খুলুন');return}const v=prompt('মাসের নিট লাভ (₹):',boardState.monthProfit);if(v===null)return;boardState.monthProfit=Number(v)||0;writeJSON(KEYS.board,boardState);scheduleCloudPush();renderBoard()};
 function openEntryModal(type='transfer',fromAcc='c1'){
   const opts=getAccountOptionsHTML();$('#rsgFromAcc').innerHTML=opts;$('#rsgToAcc').innerHTML=opts;
   $('#rsgEntryType').value=type;$('#rsgFromAcc').value=fromAcc;$('#rsgToAcc').value='wallet';
@@ -999,10 +1072,10 @@ $('#rsgCloseEntry').onclick=()=>$('#rsgEntryModal').classList.remove('open');
 $('#rsgEntryType').onchange=e=>{$('#rsgFromWrap').style.display=e.target.value==='transfer'?'flex':'none'};
 $('#rsgSaveEntry').onclick=()=>{
   const type=$('#rsgEntryType').value,fromAcc=$('#rsgFromAcc').value,toAcc=$('#rsgToAcc').value,ch=$('#rsgChannel').value,amt=Number($('#rsgAmount').value||0),note=$('#rsgNote').value.trim(),date=$('#rsgDate').value||isoToday();
-  if(amt<=0){toast('সঠিক টাকা লিখুন');return}
+  if(amt<=0){toast('টাকা দিন');return}
   if(type==='transfer'){adjustAccount(fromAcc,-amt,ch);adjustAccount(toAcc,amt,ch)}else adjustAccount(toAcc,amt,ch);
   boardState.entries.unshift({type,from:type==='transfer'?fromAcc:'',to:toAcc,channel:ch,amount:amt,note,date});
-  writeJSON(KEYS.board,boardState);$('#rsgEntryModal').classList.remove('open');renderBoard();toast('হিসাব আপডেট হয়েছে');
+  writeJSON(KEYS.board,boardState);scheduleCloudPush();$('#rsgEntryModal').classList.remove('open');renderBoard();toast('সেভ হয়েছে');
 };
 
 /* Stock */
@@ -1013,7 +1086,7 @@ function pushToOnlineStock(item){
   writeJSON(KEYS.online,onlineList);
   syncToFirebase({id:'online_'+item.id,shop:state.brand.memoName,mode:'online_stock',title:item.name,code:item.code||'',imageData:item.image||'',outOfStock:false,createdAt:new Date().toISOString()},null);
 }
-$('#toggleBuyPriceBtn').onclick=()=>{showBuyPrice=!showBuyPrice;$('#toggleBuyPriceBtn').textContent=showBuyPrice?'🙈 কেনা দাম লুকান':'👁 কেনা দাম দেখুন';renderStock()};
+$('#toggleBuyPriceBtn').onclick=()=>{showBuyPrice=!showBuyPrice;renderStock()};
 $('#saveStockBtn').onclick=()=>{
   const name=$('#stName').value.trim();if(!name){toast('নাম দিন');return}
   const f=$('#stFile').files[0];
@@ -1022,7 +1095,7 @@ $('#saveStockBtn').onclick=()=>{
     const code=$('#stCode').value.trim()||(prev?.code||genUniqueBarcode());
     const item={id:editStockId||('st_'+Date.now()),name,category:$('#stCategory').value||'অন্যান্য',counter:$('#stCounter').value,buy:Number($('#stBuy').value||0),sell:Number($('#stSell').value||0),qty:Number($('#stQty').value||0),code,image:img||(prev?.image||'')};
     if(editStockId){const i=stockList.findIndex(x=>x.id===editStockId);if(i>=0)stockList[i]=item}else stockList.unshift(item);
-    editStockId=null;$('#stFile').value='';$('#stCode').value=genUniqueBarcode();writeJSON(KEYS.stock,stockList);pushToOnlineStock(item);renderStock();toast('স্টক সেভ ও ইউনিক বারকোড তৈরি হয়েছে');
+    editStockId=null;$('#stFile').value='';$('#stCode').value=genUniqueBarcode();writeJSON(KEYS.stock,stockList);pushToOnlineStock(item);renderStock();toast('স্টক সেভ হয়েছে');
   };
   if(f)readImage(f,save,700,.75);else save(null);
 };
@@ -1032,29 +1105,52 @@ function renderStock(){
   renderCatUI();
   const q=($('#stockSearchInput').value||'').trim().toLowerCase(),cf=$('#stockCounterFilter').value;
   const rows=stockList.filter(it=>(!q||(it.name||'').toLowerCase().includes(q)||(it.code||'').toLowerCase().includes(q))&&(cf==='all'||it.counter===cf)&&(activeCatFilter==='all'||it.category===activeCatFilter));
-  $('#stockCardsGrid').innerHTML=rows.map(it=>`<div class="stock-card">${it.image?`<img src="${it.image}" alt="">`:'<div style="height:112px;display:grid;place-items:center;background:#eef2ff;font-size:30px">📦</div>'}<div class="stock-body"><b>${esc(it.name)}</b><span class="badge">${esc(it.category||'অন্যান্য')}</span><div class="hint">${esc(boardState.counters[it.counter]?.name||'ক্যাশ')} • <b>${it.qty} PCS</b></div><div class="hint"><b>বিক্রি ₹${it.sell}</b>${showBuyPrice?` • কেনা ₹${it.buy}`:''} • ${esc(it.code)}</div><div class="stock-ops"><button style="background:#fef3c7" onclick="editStock('${it.id}')">✏️ এডিট</button><button style="background:#dcfce7" onclick="bumpStock('${it.id}',1)">+1</button><button style="background:#fee2e2;color:#b91c1c" onclick="delStock('${it.id}')">✕</button></div></div></div>`).join('')||'<div class="hint">কোনো স্টক নেই</div>';
+  $('#stockCardsGrid').innerHTML=rows.map(it=>`<div class="stock-card">${it.image?`<img src="${it.image}" alt="">`:'<div style="height:112px;display:grid;place-items:center;background:#eef2ff;font-size:30px">📦</div>'}<div class="stock-body"><b>${esc(it.name)}</b><span class="badge">${esc(it.category||'অন্যান্য')}</span><div class="hint">${esc(boardState.counters[it.counter]?.name||'ক্যাশ')} • <b>${it.qty} PCS</b></div><div class="hint"><b>₹${it.sell}</b>${showBuyPrice?` • ₹${it.buy}`:''} • ${esc(it.code)}</div><div class="stock-ops"><button style="background:#fef3c7" onclick="editStock('${it.id}')">✏️</button><button style="background:#dcfce7" onclick="bumpStock('${it.id}',1)">+1</button><button style="background:#fee2e2;color:#b91c1c" onclick="delStock('${it.id}')">✕</button></div></div></div>`).join('')||'<div class="hint">খালি</div>';
 }
 window.editStock=id=>{const it=stockList.find(x=>x.id===id);if(!it)return;editStockId=id;$('#stName').value=it.name;$('#stCategory').value=it.category||categories[0];$('#stCounter').value=it.counter;$('#stBuy').value=it.buy;$('#stSell').value=it.sell;$('#stQty').value=it.qty;$('#stCode').value=it.code;selectPage('স্টক এন্ট্রি')};
 window.bumpStock=(id,d)=>{const it=stockList.find(x=>x.id===id);if(!it)return;it.qty=Math.max(0,Number(it.qty||0)+d);writeJSON(KEYS.stock,stockList);pushToOnlineStock(it);renderStock()};
-window.delStock=id=>{if(!confirm('এই স্টক মুছে দেবেন?'))return;stockList=stockList.filter(x=>x.id!==id);onlineList=onlineList.filter(x=>x.id!==id);writeJSON(KEYS.stock,stockList);writeJSON(KEYS.online,onlineList);renderStock()};
-$('#pushAllOnlineBtn').onclick=()=>{stockList.forEach(pushToOnlineStock);renderOnlineStock();toast('সব স্টক অনলাইনে সিঙ্ক হয়েছে')};
+window.delStock=id=>{if(!confirm('মুছে দেবেন?'))return;stockList=stockList.filter(x=>x.id!==id);onlineList=onlineList.filter(x=>x.id!==id);writeJSON(KEYS.stock,stockList);writeJSON(KEYS.online,onlineList);scheduleCloudPush();renderStock()};
+$('#pushAllOnlineBtn').onclick=()=>{stockList.forEach(pushToOnlineStock);renderOnlineStock();toast('সিঙ্ক হয়েছে')};
 
 /* Radium */
 function calcRadArea(){const sqIn=Math.round((Number($('#radW').value||0)*12)*(Number($('#radH').value||0)*12));$('#radAreaPreview').textContent=`মোট: ${sqIn} sq.in`;return sqIn}
 $('#radW').oninput=calcRadArea;$('#radH').oninput=calcRadArea;
-$('#saveRadBtn').onclick=()=>{const name=$('#radName').value.trim();if(!name){toast('রোল নাম দিন');return}const sqIn=calcRadArea(),buyRate=Number($('#radBuy').value||1.5),sellRate=Number($('#radSell').value||3.5),f=$('#radFile').files[0];const save=(img)=>{radList.unshift({id:'r_'+Date.now(),name,sqIn,buyRate,sellRate,image:img||''});$('#radFile').value='';writeJSON(KEYS.radium,radList);renderRadium();toast('রেডিয়াম রোল সেভ হয়েছে')};if(f)readImage(f,save,700,.75);else save(null)};
-function renderRadium(){calcRadArea();$('#radStockGrid').innerHTML=radList.map(r=>`<div class="stock-card">${r.image?`<img src="${r.image}" alt="">`:'<div style="height:112px;display:grid;place-items:center;background:#e0e7ff;font-size:30px">🧻</div>'}<div class="stock-body"><b>${esc(r.name)}</b><div class="hint">${r.sqIn} sq.in • বিক্রি ₹${r.sellRate||3.5}/sq.in</div><div class="stock-ops"><button style="background:#fee2e2;color:#b91c1c" onclick="delRad('${r.id}')">মুছুন</button></div></div></div>`).join('')}
-window.delRad=id=>{radList=radList.filter(r=>r.id!==id);writeJSON(KEYS.radium,radList);renderRadium()};
+$('#saveRadBtn').onclick=()=>{const name=$('#radName').value.trim();if(!name){toast('নাম দিন');return}const sqIn=calcRadArea(),buyRate=Number($('#radBuy').value||1.5),sellRate=Number($('#radSell').value||3.5),f=$('#radFile').files[0];const save=(img)=>{radList.unshift({id:'r_'+Date.now(),name,sqIn,buyRate,sellRate,image:img||''});$('#radFile').value='';writeJSON(KEYS.radium,radList);scheduleCloudPush();renderRadium();toast('সেভ হয়েছে')};if(f)readImage(f,save,700,.75);else save(null)};
+function renderRadium(){calcRadArea();$('#radStockGrid').innerHTML=radList.map(r=>`<div class="stock-card">${r.image?`<img src="${r.image}" alt="">`:'<div style="height:112px;display:grid;place-items:center;background:#e0e7ff;font-size:30px">🧻</div>'}<div class="stock-body"><b>${esc(r.name)}</b><div class="hint">${r.sqIn} sq.in • ₹${r.sellRate||3.5}</div><div class="stock-ops"><button style="background:#fee2e2;color:#b91c1c" onclick="delRad('${r.id}')">✕</button></div></div></div>`).join('')}
+window.delRad=id=>{radList=radList.filter(r=>r.id!==id);writeJSON(KEYS.radium,radList);scheduleCloudPush();renderRadium()};
 
-/* Billing */
+/* Billing + Auto Total/Discount + Watermark + Carbon Copy + Edit + Return */
+window.setMobileBillView=v=>{
+  const w=$('#billGridWrap');
+  w.classList.remove('m-memo','m-cat','m-ctrl');
+  w.classList.add('m-'+v);
+  $('#mTabMemo').classList.toggle('active',v==='memo');
+  $('#mTabCat').classList.toggle('active',v==='cat');
+  $('#mTabCtrl').classList.toggle('active',v==='ctrl');
+};
 window.setBillTab=t=>{
   $('#billTabNormal').classList.toggle('active',t==='normal');
   $('#billTabRadium').classList.toggle('active',t==='radium');
   $('#billNormalWrap').style.display=t==='normal'?'block':'none';
   $('#billRadiumWrap').style.display=t==='radium'?'block':'none';
 };
-$('#billPlateFile').onchange=e=>readImage(e.target.files[0],d=>{billPlateImage=d;$('#billPlatePreview').innerHTML=`<img src="${d}" style="max-height:70px;border-radius:8px;border:1px solid #cbd5e1">`;toast('নম্বর প্লেট ছবি যুক্ত হয়েছে')},600,.72);
+$('#billPlateFile').onchange=e=>readImage(e.target.files[0],d=>{billPlateImage=d;$('#billPlatePreview').innerHTML=`<img src="${d}" style="max-height:70px;border-radius:8px;border:1px solid #cbd5e1">`},600,.72);
 $('#billCust').oninput=()=>{$('#billLiveCust').textContent='কাস্টমার / গাড়ি: '+($('#billCust').value.trim()||'—')};
+
+let paidTouched=false;
+function computeBillNet(){
+  const sub=Math.round(billCart.reduce((s,c)=>s+c.qty*c.rate,0));
+  const disc=Number($('#billDisc').value||0),labor=Number($('#billLabor').value||0);
+  return Math.max(0,sub-disc+labor);
+}
+function syncAutoPaid(){
+  const net=computeBillNet();
+  const mode=$('#billPayMode').value;
+  if(!paidTouched){
+    if(mode==='split'){$('#billPaidCash').value=net;$('#billPaidUpi').value=0}
+    else $('#billPaid').value=net;
+  }
+}
 function renderBilling(){
   const q=($('#billSearch').value||'').toLowerCase();
   const list=stockList.filter(x=>!q||(x.name||'').toLowerCase().includes(q)||(x.code||'').toLowerCase().includes(q));
@@ -1063,37 +1159,44 @@ function renderBilling(){
   renderBillMemo();renderBillHistory();
 }
 $('#addRadToBillBtn').onclick=()=>{
-  const id=$('#billRadSelect').value,r=radList.find(x=>x.id===id);if(!r){toast('রেডিয়াম রোল নেই');return}
+  const id=$('#billRadSelect').value,r=radList.find(x=>x.id===id);if(!r){toast('রোল নেই');return}
   const w=Number($('#billRadW').value||0),h=Number($('#billRadH').value||0),rate=Number($('#billRadRate').value||r.sellRate||3.5),area=Math.round(w*h);
-  if(area<=0){toast('সঠিক সাইজ (inch) দিন');return}
+  if(area<=0){toast('সাইজ দিন');return}
   billCart.push({name:`রেডিয়াম: ${r.name} (${w}x${h}")`,qty:area,rate,radId:r.id,counter:'c1',isRadium:true});
-  renderBillMemo();toast('রেডিয়াম বিলে যোগ হয়েছে');
+  paidTouched=false;renderBillMemo();
 };
-window.addStockToBill=id=>{const it=stockList.find(x=>x.id===id);if(!it)return;const ex=billCart.find(c=>c.stockId===id);if(ex)ex.qty+=1;else billCart.push({name:it.name,qty:1,rate:Number(it.sell||0),stockId:it.id,counter:it.counter||'c1'});renderBillMemo()};
+window.addStockToBill=id=>{const it=stockList.find(x=>x.id===id);if(!it)return;const ex=billCart.find(c=>c.stockId===id);if(ex)ex.qty+=1;else billCart.push({name:it.name,qty:1,rate:Number(it.sell||0),stockId:it.id,counter:it.counter||'c1'});paidTouched=false;renderBillMemo()};
 function renderBillMemo(){
   $('#billLiveNo').textContent='বিল নং: #'+(billHistory.length+101);
   $('#billLiveDate').textContent='তারিখ: '+isoToday();
   $('#billItemsBody').innerHTML=billCart.map((c,i)=>`<tr><td>${esc(c.name)}</td><td>${c.qty}</td><td>${c.rate}</td><td>${Math.round(c.qty*c.rate)}</td><td><button onclick="remBillItem(${i})">✕</button></td></tr>`).join('');
-  const sub=Math.round(billCart.reduce((s,c)=>s+c.qty*c.rate,0)),disc=Number($('#billDisc').value||0),labor=Number($('#billLabor').value||0);
+  syncAutoPaid();
+  const net=computeBillNet();
   const mode=$('#billPayMode').value;
   const paid=mode==='split'?(Number($('#billPaidCash').value||0)+Number($('#billPaidUpi').value||0)):Number($('#billPaid').value||0);
-  const net=Math.max(0,sub-disc+labor),due=Math.max(0,net-paid);
-  $('#billSummaryText').textContent=`মোট ₹${net} • জমা ₹${paid} • বাকি ₹${due}`;$('#billStatusBadge').textContent=due===0&&net>0?'PAID':'DUE';
+  const due=Math.max(0,net-paid);
+  const isPaid=net>0&&due===0;
+  $('#billSummaryText').textContent=`মোট ₹${net} • জমা ₹${paid} • বাকি ₹${due}`;
+  $('#billStatusBadge').textContent=isPaid?'PAID':'DUE';
+  const wm=$('#memoWatermark');
+  wm.textContent=isPaid?'PAID':'DUE';
+  wm.className='memo-stamp '+(isPaid?'paid':'due');
 }
-window.remBillItem=i=>{billCart.splice(i,1);renderBillMemo()};
-$('#billPayMode').onchange=e=>{const sp=e.target.value==='split';$('#billSplitWrap').style.display=sp?'block':'none';$('#billSinglePaidWrap').style.display=sp?'none':'block';renderBillMemo()};
-['billDisc','billLabor','billPaid','billPaidCash','billPaidUpi'].forEach(id=>$('#'+id).oninput=renderBillMemo);
+window.remBillItem=i=>{billCart.splice(i,1);paidTouched=false;renderBillMemo()};
+$('#billPayMode').onchange=e=>{const sp=e.target.value==='split';$('#billSplitWrap').style.display=sp?'block':'none';$('#billSinglePaidWrap').style.display=sp?'none':'block';paidTouched=false;renderBillMemo()};
+['billDisc','billLabor'].forEach(id=>$('#'+id).oninput=()=>{paidTouched=false;renderBillMemo()});
+['billPaid','billPaidCash','billPaidUpi'].forEach(id=>$('#'+id).oninput=()=>{paidTouched=true;renderBillMemo()});
 $('#billSearch').oninput=renderBilling;
-$('#billSearch').onkeydown=e=>{if(e.key==='Enter'){const code=$('#billSearch').value.trim().toLowerCase();const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);if(hit){addStockToBill(hit.id);$('#billSearch').value='';renderBilling();toast('বারকোড থেকে যোগ হয়েছে')}}};
-$('#clearBillBtn').onclick=()=>{billCart=[];billPlateImage='';$('#billPlatePreview').innerHTML='';$('#billDisc').value='0';$('#billLabor').value='0';$('#billPaid').value='0';$('#billPaidCash').value='0';$('#billPaidUpi').value='0';renderBillMemo()};
+$('#billSearch').onkeydown=e=>{if(e.key==='Enter'){const code=$('#billSearch').value.trim().toLowerCase();const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);if(hit){addStockToBill(hit.id);$('#billSearch').value='';renderBilling()}}};
+$('#clearBillBtn').onclick=()=>{billCart=[];billPlateImage='';paidTouched=false;$('#billPlatePreview').innerHTML='';$('#billDisc').value='0';$('#billLabor').value='0';$('#billPaid').value='0';$('#billPaidCash').value='0';$('#billPaidUpi').value='0';renderBillMemo()};
 $('#printBillBtn').onclick=()=>{document.body.classList.remove('printing-barcode');window.print()};
 $('#saveBillBtn').onclick=()=>{
-  if(!billCart.length){toast('বিলে আইটেম যোগ করুন');return}
-  const sub=Math.round(billCart.reduce((s,c)=>s+c.qty*c.rate,0)),disc=Number($('#billDisc').value||0),labor=Number($('#billLabor').value||0);
+  if(!billCart.length){toast('আইটেম যোগ করুন');return}
+  const disc=Number($('#billDisc').value||0),labor=Number($('#billLabor').value||0),net=computeBillNet();
   const mode=$('#billPayMode').value,cust=$('#billCust').value.trim()||'কাস্টমার';
   const paidCash=mode==='split'?Number($('#billPaidCash').value||0):(mode==='cash'?Number($('#billPaid').value||0):0);
   const paidUpi=mode==='split'?Number($('#billPaidUpi').value||0):(mode==='upi'?Number($('#billPaid').value||0):0);
-  const paid=paidCash+paidUpi,net=Math.max(0,sub-disc+labor),due=Math.max(0,net-paid);
+  const paid=paidCash+paidUpi,due=Math.max(0,net-paid);
   const perCounter={};
   billCart.forEach(c=>{
     if(c.isRadium&&c.radId){const r=radList.find(x=>x.id===c.radId);if(r)r.sqIn=Math.max(0,r.sqIn-c.qty)}
@@ -1104,11 +1207,59 @@ $('#saveBillBtn').onclick=()=>{
   const totalItems=Object.values(perCounter).reduce((a,b)=>a+b,0)||1;
   Object.entries(perCounter).forEach(([cid,amt])=>{const ratio=amt/totalItems,cCash=Math.round(paidCash*ratio),cUpi=Math.round(paidUpi*ratio);if(boardState.counters[cid]){boardState.counters[cid].cash+=cCash;boardState.counters[cid].upi+=cUpi;if(cCash>0)boardState.entries.unshift({type:'sale',to:cid,channel:'cash',amount:cCash,note:`বিল: ${cust}`,date:isoToday()});if(cUpi>0)boardState.entries.unshift({type:'sale',to:cid,channel:'upi',amount:cUpi,note:`বিল: ${cust}`,date:isoToday()})}});
   writeJSON(KEYS.board,boardState);
-  billHistory.unshift({id:'B'+Date.now().toString().slice(-5),cust,net,paid,due,mode,plate:billPlateImage,date:isoToday()});
-  writeJSON(KEYS.bills,billHistory);
-  $('#clearBillBtn').click();renderBilling();toast('বিল সেভ ও সব কাউন্টারে অটো ভাগ হয়েছে');
+  billHistory.unshift({id:'B'+(billHistory.length+101),cust,items:structuredClone(billCart),disc,labor,net,paid,due,mode,counterKey:Object.keys(perCounter)[0]||'c1',plate:billPlateImage,date:isoToday()});
+  writeJSON(KEYS.bills,billHistory);scheduleCloudPush();
+  $('#clearBillBtn').click();renderBilling();toast('বিল সেভ হয়েছে');
 };
-function renderBillHistory(){$('#billHistoryList').innerHTML=billHistory.slice(0,10).map(b=>`<div class="list-row">${b.plate?`<img src="${b.plate}" alt="">`:''}<div><b>${esc(b.id)} • ${esc(b.cust)}</b><div class="hint">${esc(b.date)} • মোট ₹${b.net} • জমা ₹${b.paid} • বাকি ₹${b.due}</div></div><span class="badge">${b.due===0?'PAID':'DUE'}</span></div>`).join('')||'<div class="hint">কোনো বিল নেই</div>'}
+function renderBillHistory(){
+  $('#billHistoryList').innerHTML=billHistory.slice(0,24).map((b,i)=>`<div class="carbon-card" onclick="openBillDetail(${i})"><div class="carbon-top"><span>#${esc(b.id)}</span><span class="badge ${b.due===0?'green':''}">${b.due===0?'PAID':'DUE'}</span></div><div class="hint">${esc(b.date)} • ${esc(b.cust)}</div><div class="carbon-amt">₹${b.net}</div></div>`).join('')||'<div class="hint">কোনো কার্বন কপি নেই</div>';
+}
+window.openBillDetail=i=>{
+  const b=billHistory[i];if(!b)return;
+  activeBillIndex=i;
+  $('#bdTitle').textContent=`কার্বন কপি #${b.id}`;
+  $('#bdMeta').textContent=`${b.date} • ${b.cust} • মোট ₹${b.net} • বাকি ₹${b.due}`;
+  $('#bdDisc').value=b.disc||0;$('#bdPaid').value=b.paid||0;
+  const items=Array.isArray(b.items)?b.items:[];
+  $('#bdItemsBody').innerHTML=items.map((it,idx)=>`<tr><td>${esc(it.name)}</td><td>${it.qty}</td><td>${it.rate}</td><td><input type="number" min="0" max="${it.qty}" value="0" data-ret-idx="${idx}" style="width:68px"></td></tr>`).join('')||'<tr><td colspan="4" class="hint">আইটেম লগ নেই</td></tr>';
+  openModal('billDetailModal');
+};
+$('#bdReturnBtn').onclick=()=>{
+  const b=billHistory[activeBillIndex];if(!b||!Array.isArray(b.items))return;
+  let returnedAmt=0;
+  $$('#bdItemsBody input[data-ret-idx]').forEach(inp=>{
+    const idx=Number(inp.dataset.retIdx),qty=Math.min(b.items[idx].qty,Math.max(0,Number(inp.value||0)));
+    if(qty>0){
+      const it=b.items[idx];
+      returnedAmt+=qty*Number(it.rate||0);
+      if(it.isRadium&&it.radId){const r=radList.find(x=>x.id===it.radId);if(r)r.sqIn+=qty}
+      else if(it.stockId){const s=stockList.find(x=>x.id===it.stockId);if(s){s.qty+=qty;pushToOnlineStock(s)}}
+      it.qty-=qty;
+    }
+  });
+  b.items=b.items.filter(x=>x.qty>0);
+  b.net=Math.max(0,Math.round(b.items.reduce((s,x)=>s+x.qty*x.rate,0)-(b.disc||0)+(b.labor||0)));
+  b.paid=Math.max(0,Number(b.paid||0)-returnedAmt);
+  b.due=Math.max(0,b.net-b.paid);
+  if(returnedAmt>0){
+    const ck=b.counterKey||'c1';
+    adjustAccount(ck,-returnedAmt,b.mode==='upi'?'upi':'cash');
+    boardState.entries.unshift({type:'expense',from:ck,to:ck,channel:b.mode==='upi'?'upi':'cash',amount:returnedAmt,note:`রিটার্ন #${b.id}`,date:isoToday()});
+    writeJSON(KEYS.board,boardState);
+  }
+  writeJSON(KEYS.stock,stockList);writeJSON(KEYS.radium,radList);writeJSON(KEYS.bills,billHistory);scheduleCloudPush();
+  closeModal('billDetailModal');renderBilling();toast(`রিটার্ন ₹${returnedAmt} সমন্বয় হয়েছে`);
+};
+$('#bdSaveEditBtn').onclick=()=>{
+  const b=billHistory[activeBillIndex];if(!b)return;
+  b.disc=Number($('#bdDisc').value||0);
+  b.paid=Number($('#bdPaid').value||0);
+  const sub=Array.isArray(b.items)?b.items.reduce((s,x)=>s+x.qty*x.rate,0):b.net;
+  b.net=Math.max(0,Math.round(sub-b.disc+(b.labor||0)));
+  b.due=Math.max(0,b.net-b.paid);
+  writeJSON(KEYS.bills,billHistory);scheduleCloudPush();
+  closeModal('billDetailModal');renderBilling();toast('বিল এডিট সেভ হয়েছে');
+};
 
 /* Barcode Scan */
 function stopBillCam(){if(billCamStream){billCamStream.getTracks().forEach(t=>t.stop());billCamStream=null}$('#billCamBox').classList.remove('open')}
@@ -1119,66 +1270,52 @@ $('#billScanBtn').onclick=async()=>{
     $('#billCamVideo').srcObject=billCamStream;$('#billCamBox').classList.add('open');
     if('BarcodeDetector' in window){
       const det=new BarcodeDetector();
-      const loop=setInterval(async()=>{if(!billCamStream){clearInterval(loop);return}try{const res=await det.detect($('#billCamVideo'));if(res.length){const code=res[0].rawValue.toLowerCase();const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);if(hit){addStockToBill(hit.id);toast('স্ক্যান সফল: '+hit.name)}else toast('কোড: '+code);stopBillCam();clearInterval(loop)}}catch(_){}},500);
-    }else toast('ক্যামেরা চালু হয়েছে; কোড লিখে Enter দিন');
-  }catch(_){toast('ক্যামেরা পারমিশন দিন অথবা HTTPS লিংক ব্যবহার করুন')}
+      const loop=setInterval(async()=>{if(!billCamStream){clearInterval(loop);return}try{const res=await det.detect($('#billCamVideo'));if(res.length){const code=res[0].rawValue.toLowerCase();const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);if(hit){addStockToBill(hit.id);toast('স্ক্যান: '+hit.name)}stopBillCam();clearInterval(loop)}}catch(_){}},500);
+    }
+  }catch(_){$('#billSearch').focus();toast('ক্যামেরা অনুপলব্ধ; কোড লিখে Enter দিন')}
 };
 $('#billGalleryBtn').onclick=()=>$('#billGalleryScan').click();
-$('#billGalleryScan').onchange=async e=>{const f=e.target.files[0];if(!f)return;if('BarcodeDetector' in window){try{const bmp=await createImageBitmap(f);const res=await new BarcodeDetector().detect(bmp);if(res.length){const code=res[0].rawValue.toLowerCase();const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);if(hit){addStockToBill(hit.id);toast('গ্যালারি থেকে যোগ: '+hit.name)}else toast('কোড পাওয়া যায়নি: '+code)}}catch(_){toast('ছবি থেকে বারকোড পড়া যায়নি')}}else toast('কোড লিখে সার্চ করুন')};
+$('#billGalleryScan').onchange=async e=>{const f=e.target.files[0];if(!f)return;if('BarcodeDetector' in window){try{const bmp=await createImageBitmap(f);const res=await new BarcodeDetector().detect(bmp);if(res.length){const code=res[0].rawValue.toLowerCase();const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);if(hit){addStockToBill(hit.id);toast('যোগ: '+hit.name)}}}catch(_){toast('পড়া যায়নি')}}}
 
-function renderBarcodes(){const sz=$('#bcSizeSelect').value;$('#barcodeSheet').innerHTML=stockList.map(x=>`<div class="bc-label ${sz}"><b>${esc(x.name)}</b><div class="bc-bars"></div><div>${esc(x.code)}</div></div>`).join('')||'<div class="hint">কোনো স্টক নেই</div>'}
+function renderBarcodes(){const sz=$('#bcSizeSelect').value;$('#barcodeSheet').innerHTML=stockList.map(x=>`<div class="bc-label ${sz}"><b>${esc(x.name)}</b><div class="bc-bars"></div><div>${esc(x.code)}</div></div>`).join('')||'<div class="hint">খালি</div>'}
 $('#bcSizeSelect').onchange=renderBarcodes;
 $('#printBarcodeBtn').onclick=()=>{document.body.classList.add('printing-barcode');window.print()};
 
 /* Online Stock */
-function renderOnlineStock(){$('#onlineStockGrid').innerHTML=onlineList.length?onlineList.map(o=>`<div class="stock-card">${o.image?`<img src="${o.image}" alt="">`:'<div style="height:112px;display:grid;place-items:center;background:#eef2ff">🌐</div>'}<div class="stock-body"><b>${esc(o.name)}</b><span class="badge green">LIVE • ৩ দিন হোল্ড</span><div class="hint">${esc(o.code||'')}</div></div></div>`).join(''):'<div class="hint">কোনো অনলাইন স্টক নেই</div>'}
+function renderOnlineStock(){$('#onlineStockGrid').innerHTML=onlineList.length?onlineList.map(o=>`<div class="stock-card">${o.image?`<img src="${o.image}" alt="">`:'<div style="height:112px;display:grid;place-items:center;background:#eef2ff">🌐</div>'}<div class="stock-body"><b>${esc(o.name)}</b><span class="badge green">LIVE</span><div class="hint">${esc(o.code||'')}</div></div></div>`).join(''):'<div class="hint">খালি</div>'}
 $('#syncOnlineNowBtn').onclick=()=>{stockList.forEach(pushToOnlineStock);renderOnlineStock();toast('সিঙ্ক সম্পন্ন')};
-$('#clearOnlineBtn').onclick=()=>{if(!confirm('সব মুছবেন?'))return;onlineList=[];writeJSON(KEYS.online,onlineList);renderOnlineStock()};
+$('#clearOnlineBtn').onclick=()=>{if(!confirm('সব মুছবেন?'))return;onlineList=[];writeJSON(KEYS.online,onlineList);scheduleCloudPush();renderOnlineStock()};
 
 /* Ledger */
 $('#saveLedgerBtn').onclick=()=>{
   const name=$('#ldName').value.trim(),phone=$('#ldPhone').value.trim(),shop=$('#ldShop').value.trim(),due=Number($('#ldDue').value||0),f=$('#ldFile').files[0];
-  if(!name||due<=0){toast('মহাজনের নাম ও বিল দিন');return}
+  if(!name||due<=0){toast('নাম ও বিল দিন');return}
   const save=(img)=>{
-    if(editLedgerIndex>=0&&ledgerList[editLedgerIndex]){
-      const prev=ledgerList[editLedgerIndex];
-      ledgerList[editLedgerIndex]={...prev,name,phone,shop,due,image:img||prev.image||''};
-      editLedgerIndex=-1;
-      $('#saveLedgerBtn').textContent='মহাজন বিল যোগ';
-      toast('মহাজনের তথ্য আপডেট হয়েছে');
-    }else{
-      ledgerList.unshift({id:Date.now(),name,phone,shop,due,paid:0,image:img||'',date:isoToday()});
-      toast('মহাজন বিল শুধু কেনা খাতায় সেভ হয়েছে');
-    }
+    if(editLedgerIndex>=0&&ledgerList[editLedgerIndex]){const prev=ledgerList[editLedgerIndex];ledgerList[editLedgerIndex]={...prev,name,phone,shop,due,image:img||prev.image||''};editLedgerIndex=-1;$('#saveLedgerBtn').textContent='মহাজন বিল যোগ'}
+    else ledgerList.unshift({id:Date.now(),name,phone,shop,due,paid:0,image:img||'',date:isoToday()});
     $('#ldName').value='';$('#ldPhone').value='';$('#ldShop').value='';$('#ldDue').value='';$('#ldFile').value='';
-    writeJSON(KEYS.ledger,ledgerList);renderLedger();
+    writeJSON(KEYS.ledger,ledgerList);scheduleCloudPush();renderLedger();toast('সেভ হয়েছে');
   };
   if(f)readImage(f,save,500,.7);else save(null);
 };
 function renderLedger(){
   const totDue=ledgerList.reduce((s,x)=>s+Number(x.due||0),0),totPaid=ledgerList.reduce((s,x)=>s+Number(x.paid||0),0);
-  $('#ledgerSummaryGrid').innerHTML=[['মোট বকেয়া (মহাজন পাবে)',totDue,'#dc2626'],['মোট পরিশোধ করা হয়েছে',totPaid,'#059669'],['মোট মহাজন বিল',totDue+totPaid,'#4f46e5']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${v.toLocaleString('en-IN')}</b></div>`).join('');
+  $('#ledgerSummaryGrid').innerHTML=[['বকেয়া',totDue,'#dc2626'],['পরিশোধ',totPaid,'#059669'],['মোট',totDue+totPaid,'#4f46e5']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${v.toLocaleString('en-IN')}</b></div>`).join('');
   $('#ledgerList').className='ledger-grid';
-  $('#ledgerList').innerHTML=ledgerList.map((x,i)=>`<div class="ledger-card">${x.image?`<img src="${x.image}" alt="">`:'<div style="height:100px;display:grid;place-items:center;background:#e0e7ff;font-size:32px">🏪</div>'}<div class="ledger-card-body"><b>${esc(x.name)}</b><div class="hint">${x.phone?`📞 ${esc(x.phone)} • `:''}${esc(x.shop||'-')}</div><div class="hint">তারিখ: ${esc(x.date||'')}</div><div style="font-size:13px;font-weight:700;color:#b91c1c">বাকি: ₹${x.due} <span style="color:#059669">• পরিশোধ: ₹${x.paid||0}</span></div><div class="ledger-card-actions"><button class="rsg-btn ok" onclick="payMahajan(${i})">পেমেন্ট</button><button class="rsg-btn warn" onclick="editLedger(${i})">✏️ এডিট</button><button class="rsg-btn danger" onclick="delLedger(${i})">🗑 মুছুন</button></div></div></div>`).join('')||'<div class="hint">কোনো মহাজন বিল নেই</div>';
+  $('#ledgerList').innerHTML=ledgerList.map((x,i)=>`<div class="ledger-card">${x.image?`<img src="${x.image}" alt="">`:'<div style="height:100px;display:grid;place-items:center;background:#e0e7ff;font-size:32px">🏪</div>'}<div class="ledger-card-body"><b>${esc(x.name)}</b><div class="hint">${esc(x.phone||'-')} • ${esc(x.shop||'-')}</div><div style="font-size:13px;font-weight:700;color:#b91c1c">বাকি: ₹${x.due}</div><div class="ledger-card-actions"><button class="rsg-btn ok" onclick="payMahajan(${i})">পে</button><button class="rsg-btn warn" onclick="editLedger(${i})">✏️</button><button class="rsg-btn danger" onclick="delLedger(${i})">🗑</button></div></div></div>`).join('')||'<div class="hint">খালি</div>';
 }
-window.editLedger=i=>{const x=ledgerList[i];if(!x)return;editLedgerIndex=i;$('#ldName').value=x.name||'';$('#ldPhone').value=x.phone||'';$('#ldShop').value=x.shop||'';$('#ldDue').value=x.due||0;$('#saveLedgerBtn').textContent='আপডেট সংরক্ষণ করুন';toast('মহাজনের তথ্য উপরে এসেছে')};
-window.payMahajan=i=>{const x=ledgerList[i];if(!x)return;const pay=Number(prompt(`পেমেন্ট টাকা (বাকি ₹${x.due}):`,x.due)??0);if(pay<=0)return;const from=prompt('কোন অ্যাকাউন্ট থেকে কাটবে? (c1, c2, c3, c4, c5, wallet, mainBank)','wallet')||'wallet';adjustAccount(from,-pay,'cash');x.due=Math.max(0,x.due-pay);x.paid=(x.paid||0)+pay;boardState.entries.unshift({type:'expense',from,to:from,channel:'cash',amount:pay,note:`মহাজন পেমেন্ট: ${x.name}`,date:isoToday()});writeJSON(KEYS.board,boardState);writeJSON(KEYS.ledger,ledgerList);renderLedger();toast('পেমেন্ট সেভ হয়েছে')};
-window.delLedger=i=>{const x=ledgerList[i];if(!x)return;if(!confirm(`আপনি কি নিশ্চিতভাবে "${x.name}"-এর হিসাব মুছে ফেলতে চান?`))return;ledgerList.splice(i,1);writeJSON(KEYS.ledger,ledgerList);renderLedger();toast('মহাজন বিল মুছে ফেলা হয়েছে')};
+window.editLedger=i=>{const x=ledgerList[i];if(!x)return;editLedgerIndex=i;$('#ldName').value=x.name||'';$('#ldPhone').value=x.phone||'';$('#ldShop').value=x.shop||'';$('#ldDue').value=x.due||0;$('#saveLedgerBtn').textContent='আপডেট'};
+window.payMahajan=i=>{const x=ledgerList[i];if(!x)return;const pay=Number(prompt(`পেমেন্ট (বাকি ₹${x.due}):`,x.due)??0);if(pay<=0)return;const from=prompt('অ্যাকাউন্ট (c1..c5, wallet, mainBank):','wallet')||'wallet';adjustAccount(from,-pay,'cash');x.due=Math.max(0,x.due-pay);x.paid=(x.paid||0)+pay;boardState.entries.unshift({type:'expense',from,to:from,channel:'cash',amount:pay,note:`মহাজন: ${x.name}`,date:isoToday()});writeJSON(KEYS.board,boardState);writeJSON(KEYS.ledger,ledgerList);scheduleCloudPush();renderLedger()};
+window.delLedger=i=>{const x=ledgerList[i];if(!x||!confirm(`"${x.name}" মুছবেন?`))return;ledgerList.splice(i,1);writeJSON(KEYS.ledger,ledgerList);scheduleCloudPush();renderLedger()};
 
 /* Expenses */
 const SHOP_EXP_OPTS=['বাইক স্টিকার মেশিন','চাবি কাটিং মেশিন','জেরক্স / প্রিন্ট মেশিন','লেমিনেশন মেশিন','পাঞ্চিং নাম্বার প্লেট','চা / নাস্তা','বিদ্যুৎ বিল','দোকান ভাড়া','অন্যান্য'];
 const HOME_QUICK_CHIPS=['বাজার','রেশন','ওষুধ','বিদ্যুৎ বিল','গ্যাস','যাতায়াত','স্কুল/টিউশন'];
-$('#editFamilyNamesBtn').onclick=()=>{const n=prompt('৪ জনের নাম কমা দিয়ে লিখুন:',familyNames.join(', '));if(!n)return;familyNames=n.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);while(familyNames.length<4)familyNames.push('সদস্য '+(familyNames.length+1));writeJSON(KEYS.family,familyNames);renderExpense()};
+$('#editFamilyNamesBtn').onclick=()=>{const n=prompt('৪ জনের নাম:',familyNames.join(', '));if(!n)return;familyNames=n.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);while(familyNames.length<4)familyNames.push('সদস্য '+(familyNames.length+1));writeJSON(KEYS.family,familyNames);scheduleCloudPush();renderExpense()};
 $('#saveExpBtn').onclick=()=>{
   const note=$('#expNote').value.trim(),amt=Number($('#expAmt').value||0),who=$('#expWho').value,acc=$('#expAccount').value||'wallet',f=$('#expFile').files[0];
   if(!note||amt<=0){toast('বিবরণ ও টাকা দিন');return}
-  const save=(img)=>{
-    adjustAccount(acc,-amt,'cash');
-    boardState.entries.unshift({type:'expense',from:acc,to:acc,channel:'cash',amount:amt,note:`${currentExpenseType}: ${note} (${who})`,date:isoToday()});
-    writeJSON(KEYS.board,boardState);
-    expenseList.unshift({id:Date.now(),type:currentExpenseType,who,acc,note,amt,image:img||'',date:isoToday(),time:new Date().toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'})});
-    $('#expNote').value='';$('#expAmt').value='';$('#expFile').value='';writeJSON(KEYS.expense,expenseList);renderExpense();toast('খরচ সেভ ও অ্যাকাউন্ট থেকে মাইনাস হয়েছে');
-  };
+  const save=(img)=>{adjustAccount(acc,-amt,'cash');boardState.entries.unshift({type:'expense',from:acc,to:acc,channel:'cash',amount:amt,note:`${currentExpenseType}: ${note} (${who})`,date:isoToday()});writeJSON(KEYS.board,boardState);expenseList.unshift({id:Date.now(),type:currentExpenseType,who,acc,note,amt,image:img||'',date:isoToday(),time:new Date().toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'})});$('#expNote').value='';$('#expAmt').value='';$('#expFile').value='';writeJSON(KEYS.expense,expenseList);scheduleCloudPush();renderExpense();toast('সেভ হয়েছে')};
   if(f)readImage(f,save,500,.7);else save(null);
 };
 function renderExpense(){
@@ -1188,11 +1325,10 @@ function renderExpense(){
   $('#expQuickChips').innerHTML=currentExpenseType==='সংসার খরচ'?HOME_QUICK_CHIPS.map(c=>`<button type="button" class="cat-chip" onclick="$('#expNote').value='${c}'">${c}</button>`).join(''):'';
   const rows=expenseList.filter(x=>x.type===currentExpenseType);
   const t=isoToday(),w=isoShift(-6),m=t.slice(0,7);
-  const dSum=rows.filter(x=>x.date===t).reduce((s,x)=>s+x.amt,0),wSum=rows.filter(x=>x.date>=w).reduce((s,x)=>s+x.amt,0),mSum=rows.filter(x=>(x.date||'').startsWith(m)).reduce((s,x)=>s+x.amt,0),tot=rows.reduce((s,x)=>s+x.amt,0);
-  $('#expSummaryGrid').innerHTML=[['আজকের খরচ',dSum,'#059669'],['সপ্তাহের খরচ',wSum,'#4f46e5'],['মাসের খরচ',mSum,'#d97706'],['মোট খরচ',tot,'#dc2626']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${v.toLocaleString('en-IN')}</b></div>`).join('');
-  $('#expList').innerHTML=rows.map(x=>`<div class="list-row">${x.image?`<img src="${x.image}" alt="">`:''}<div style="flex:1"><b>${esc(x.note)}</b> <span class="badge">${esc(x.who||'')}</span><div class="hint">₹${x.amt} • ${esc(boardState.counters[x.acc]?.name||boardState.vault[x.acc]?.name||x.acc||'')} • ${esc(x.date)} ${esc(x.time||'')}</div></div><button class="rsg-btn danger" onclick="delExpense(${x.id})">মুছুন</button></div>`).join('')||'<div class="hint">কোনো খরচ নেই</div>';
+  $('#expSummaryGrid').innerHTML=[['আজ',rows.filter(x=>x.date===t).reduce((s,x)=>s+x.amt,0),'#059669'],['৭ দিন',rows.filter(x=>x.date>=w).reduce((s,x)=>s+x.amt,0),'#4f46e5'],['মাস',rows.filter(x=>(x.date||'').startsWith(m)).reduce((s,x)=>s+x.amt,0),'#d97706'],['মোট',rows.reduce((s,x)=>s+x.amt,0),'#dc2626']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${v.toLocaleString('en-IN')}</b></div>`).join('');
+  $('#expList').innerHTML=rows.map(x=>`<div class="list-row">${x.image?`<img src="${x.image}" alt="">`:''}<div style="flex:1"><b>${esc(x.note)}</b> <span class="badge">${esc(x.who||'')}</span><div class="hint">₹${x.amt} • ${esc(x.date)}</div></div><button class="rsg-btn danger" onclick="delExpense(${x.id})">✕</button></div>`).join('')||'<div class="hint">খালি</div>';
 }
-window.delExpense=id=>{expenseList=expenseList.filter(x=>x.id!==id);writeJSON(KEYS.expense,expenseList);renderExpense()};
+window.delExpense=id=>{expenseList=expenseList.filter(x=>x.id!==id);writeJSON(KEYS.expense,expenseList);scheduleCloudPush();renderExpense()};
 
 /* Profit */
 function renderProfit(){
@@ -1200,32 +1336,32 @@ function renderProfit(){
   const totalSales=boardState.entries.filter(e=>e.type==='sale').reduce((s,e)=>s+Number(e.amount||0),0);
   const shopExp=expenseList.filter(x=>x.type==='দোকান খরচ').reduce((s,x)=>s+Number(x.amt||0),0);
   const homeExp=expenseList.filter(x=>x.type==='সংসার খরচ').reduce((s,x)=>s+Number(x.amt||0),0);
-  $('#profitSummaryGrid').innerHTML=[['মোট বিক্রি',totalSales,'#059669'],['দোকান খরচ',shopExp,'#dc2626'],['দোকানের নিট লাভ',totalSales-shopExp,'#4f46e5'],['বিক্রি করলে স্টক ভ্যালু',boardState.stockSell,'#0f766e']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${Number(v||0).toLocaleString('en-IN')}</b></div>`).join('');
-  $('#profitBreakdown').innerHTML=`সংসার খরচ: <b>₹${homeExp.toLocaleString('en-IN')}</b> • মহাজন বকেয়া: <b>₹${ledgerList.reduce((s,x)=>s+Number(x.due||0),0).toLocaleString('en-IN')}</b> • স্টক কেনা মূল্য: <b>₹${boardState.stockBuy.toLocaleString('en-IN')}</b> • সম্ভাব্য স্টক লাভ: <b>₹${(boardState.stockSell-boardState.stockBuy).toLocaleString('en-IN')}</b>`;
+  $('#profitSummaryGrid').innerHTML=[['বিক্রি',totalSales,'#059669'],['দোকান খরচ',shopExp,'#dc2626'],['নিট লাভ',totalSales-shopExp,'#4f46e5'],['স্টক ভ্যালু',boardState.stockSell,'#0f766e']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${Number(v||0).toLocaleString('en-IN')}</b></div>`).join('');
+  $('#profitBreakdown').innerHTML=`সংসার খরচ: <b>₹${homeExp.toLocaleString('en-IN')}</b> • মহাজন বকেয়া: <b>₹${ledgerList.reduce((s,x)=>s+Number(x.due||0),0).toLocaleString('en-IN')}</b>`;
 }
 
 /* RSG APP */
-$('#rsgCamOpenBtn').onclick=async()=>{try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('#rsgCamVideo').srcObject=camStream;$('#rsgCamBox').classList.add('open');$('#rsgCamSnapBtn').style.display='inline-block';$('#rsgCamCloseBtn').style.display='inline-block'}catch(_){toast('ক্যামেরা চালু করা যায়নি')}};
+$('#rsgCamOpenBtn').onclick=async()=>{try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('#rsgCamVideo').srcObject=camStream;$('#rsgCamBox').classList.add('open');$('#rsgCamSnapBtn').style.display='inline-block';$('#rsgCamCloseBtn').style.display='inline-block'}catch(_){toast('ক্যামেরা চালু হয়নি')}};
 $('#rsgCamCloseBtn').onclick=()=>{if(camStream)camStream.getTracks().forEach(t=>t.stop());$('#rsgCamBox').classList.remove('open');$('#rsgCamSnapBtn').style.display='none';$('#rsgCamCloseBtn').style.display='none'};
-$('#rsgCamSnapBtn').onclick=()=>{const v=$('#rsgCamVideo');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>{const f=new File([b],`rsg_cam_${Date.now()}.jpg`,{type:'image/jpeg'});const dt=new DataTransfer();dt.items.add(f);$('#rsgItemFile').files=dt.files;$('#rsgCamCloseBtn').click();toast('ছবি নেওয়া হয়েছে')},'image/jpeg',.82)};
-$('#rsgPublishBtn').onclick=async()=>{const mode=$('#rsgItemMode').value,title=$('#rsgItemTitle').value.trim(),caption=$('#rsgItemCaption').value.trim(),f=$('#rsgItemFile').files[0];if(!title&&!f){toast('শিরোনাম বা ছবি দিন');return}let imageData='';if(f)imageData=await new Promise(res=>readImage(f,res,960,.78));const item={id:'rsg_'+Date.now(),shop:state.brand.memoName,mode,title,caption,imageData,createdAt:new Date().toISOString()};feedItems.unshift(item);writeJSON(KEYS.feed,feedItems);if(bc)bc.postMessage({type:'FEED_SYNC',items:feedItems});const m=await syncToFirebase(item,f);renderFeedPreview();toast('পাবলিশ হয়েছে ('+m+')')};
-function renderFeedPreview(){$('#rsgFeedPreview').innerHTML=feedItems.slice(0,12).map(it=>`<div class="stock-card">${(it.imageUrl||it.imageData)?`<img src="${it.imageUrl||it.imageData}" alt="">`:''}<div class="stock-body"><b>${esc(it.title||'আইটেম')}</b><span class="badge">${esc(it.mode)}</span><div class="hint">${esc(it.caption||'')}</div></div></div>`).join('')}
+$('#rsgCamSnapBtn').onclick=()=>{const v=$('#rsgCamVideo');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>{const f=new File([b],`rsg_cam_${Date.now()}.jpg`,{type:'image/jpeg'});const dt=new DataTransfer();dt.items.add(f);$('#rsgItemFile').files=dt.files;$('#rsgCamCloseBtn').click()},'image/jpeg',.82)};
+$('#rsgPublishBtn').onclick=async()=>{const mode=$('#rsgItemMode').value,title=$('#rsgItemTitle').value.trim(),caption=$('#rsgItemCaption').value.trim(),f=$('#rsgItemFile').files[0];if(!title&&!f){toast('শিরোনাম বা ছবি দিন');return}let imageData='';if(f)imageData=await new Promise(res=>readImage(f,res,960,.78));const item={id:'rsg_'+Date.now(),shop:state.brand.memoName,mode,title,caption,imageData,createdAt:new Date().toISOString()};feedItems.unshift(item);writeJSON(KEYS.feed,feedItems);if(bc)bc.postMessage({type:'FEED_SYNC',items:feedItems});const m=await syncToFirebase(item,f);renderFeedPreview();toast('পাবলিশ ('+m+')')};
+function renderFeedPreview(){$('#rsgFeedPreview').innerHTML=feedItems.slice(0,12).map(it=>`<div class="stock-card">${(it.imageUrl||it.imageData)?`<img src="${it.imageUrl||it.imageData}" alt="">`:''}<div class="stock-body"><b>${esc(it.title||'আইটেম')}</b><span class="badge">${esc(it.mode)}</span></div></div>`).join('')}
 $('#rsgPullFeedBtn').onclick=pullFirebaseFeed;
-$('#rsgFbCfgBtn').onclick=()=>{const cur=JSON.stringify(readJSON(KEYS.fbCfg,{apiKey:'',authDomain:'',projectId:'',storageBucket:'',databaseURL:'',appId:''}));const raw=prompt('Firebase JSON Config দিন:',cur);if(!raw)return;try{writeJSON(KEYS.fbCfg,JSON.parse(raw));initFirebaseBridge();toast('Firebase Config সেভ হয়েছে')}catch(_){toast('JSON সঠিক নয়')}};
+$('#rsgFbCfgBtn').onclick=()=>{const cur=JSON.stringify(readJSON(KEYS.fbCfg,{apiKey:'',authDomain:'',projectId:'',storageBucket:'',databaseURL:'',appId:''}));const raw=prompt('Firebase JSON:',cur);if(!raw)return;try{writeJSON(KEYS.fbCfg,JSON.parse(raw));initFirebaseBridge();toast('সেভ হয়েছে')}catch(_){toast('JSON ভুল')}};
 
 /* Backup */
-function exportAll(){const payload={app:'RSG – Rocky Sticker Ghar',exportedAt:new Date().toISOString(),dashboard:state,dock:dockItems,board:boardState,stock:stockList,radium:radList,online:onlineList,ledger:ledgerList,expense:expenseList,bills:billHistory,feed:feedItems,cats:categories,family:familyNames,firebaseCfg:readJSON(KEYS.fbCfg,null)};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download=`RSG_Master_Backup_${isoToday()}.json`;a.click();URL.revokeObjectURL(a.href);toast('ব্যাকআপ ডাউনলোড হয়েছে')}
-function importAll(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(p.dashboard)writeJSON(KEYS.dash,p.dashboard);if(p.dock)writeJSON(KEYS.dock,p.dock);if(p.board)writeJSON(KEYS.board,p.board);if(p.stock)writeJSON(KEYS.stock,p.stock);if(p.radium)writeJSON(KEYS.radium,p.radium);if(p.online)writeJSON(KEYS.online,p.online);if(p.ledger)writeJSON(KEYS.ledger,p.ledger);if(p.expense)writeJSON(KEYS.expense,p.expense);if(p.bills)writeJSON(KEYS.bills,p.bills);if(p.feed)writeJSON(KEYS.feed,p.feed);if(p.cats)writeJSON(KEYS.cats,p.cats);if(p.family)writeJSON(KEYS.family,p.family);if(p.firebaseCfg)writeJSON(KEYS.fbCfg,p.firebaseCfg);location.reload()}catch(_){toast('ফাইল সঠিক নয়')}};r.readAsText(file,'UTF-8')}
+function exportAll(){const payload={app:'RSG – Rocky Sticker Ghar',exportedAt:new Date().toISOString(),dashboard:state,dock:dockItems,board:boardState,stock:stockList,radium:radList,online:onlineList,ledger:ledgerList,expense:expenseList,bills:billHistory,feed:feedItems,cats:categories,family:familyNames,firebaseCfg:readJSON(KEYS.fbCfg,null)};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download=`RSG_Backup_${isoToday()}.json`;a.click();URL.revokeObjectURL(a.href)}
+function importAll(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{applyRemotePayload(JSON.parse(r.result),true)}catch(_){toast('ফাইল ভুল')}};r.readAsText(file,'UTF-8')}
 $('#rsgExportBtn').onclick=exportAll;$('#rsgImportBtn').onclick=()=>$('#rsgImportInput').click();$('#rsgImportInput').onchange=e=>importAll(e.target.files[0]);
 
 /* Dock & Settings */
-function renderDockList(){$('#rsgDockList').innerHTML=dockItems.map((it,i)=>`<div class="rsg-dock-row"><span>${i+1}. ${esc(it.label)} → ${esc(it.page)}</span><button type="button" class="rsg-btn" onclick="delDock(${i})">মুছুন</button></div>`).join('')}
-window.delDock=i=>{dockItems.splice(i,1);writeJSON(KEYS.dock,dockItems);renderDock();renderDockList()};
+function renderDockList(){$('#rsgDockList').innerHTML=dockItems.map((it,i)=>`<div class="rsg-dock-row"><span>${i+1}. ${esc(it.label)} → ${esc(it.page)}</span><button type="button" class="rsg-btn" onclick="delDock(${i})">✕</button></div>`).join('')}
+window.delDock=i=>{dockItems.splice(i,1);writeJSON(KEYS.dock,dockItems);scheduleCloudPush();renderDock();renderDockList()};
 $('#rsgDockMgrBtn').onclick=()=>{renderDockList();$('#rsgDockModal').classList.add('open')};
 $('#rsgCloseDock').onclick=()=>$('#rsgDockModal').classList.remove('open');
 $('#rsgDoneDockBtn').onclick=()=>$('#rsgDockModal').classList.remove('open');
-$('#rsgAddDockBtn').onclick=()=>{const l=$('#rsgNewDockLabel').value.trim(),p=$('#rsgNewDockPage').value.trim()||l;if(!l)return;dockItems.push({page:p,label:l,icon:'board'});writeJSON(KEYS.dock,dockItems);renderDock();renderDockList();$('#rsgNewDockLabel').value='';$('#rsgNewDockPage').value=''};
-$('#rsgResetDockBtn').onclick=()=>{dockItems=structuredClone(DEFAULT_DOCK);writeJSON(KEYS.dock,dockItems);renderDock();renderDockList()};
+$('#rsgAddDockBtn').onclick=()=>{const l=$('#rsgNewDockLabel').value.trim(),p=$('#rsgNewDockPage').value.trim()||l;if(!l)return;dockItems.push({page:p,label:l,icon:'board'});writeJSON(KEYS.dock,dockItems);scheduleCloudPush();renderDock();renderDockList();$('#rsgNewDockLabel').value='';$('#rsgNewDockPage').value=''};
+$('#rsgResetDockBtn').onclick=()=>{dockItems=structuredClone(DEFAULT_DOCK);writeJSON(KEYS.dock,dockItems);scheduleCloudPush();renderDock();renderDockList()};
 
 function renderBrand(){
   const br=state.brand||defaultState.brand;
@@ -1234,13 +1370,11 @@ function renderBrand(){
   $('#memoShopName').textContent=br.memoName||br.shopName||defaultState.brand.memoName;
   $('#memoShopSub').textContent=(br.address||defaultState.brand.address)+' • Invoice';
   const logoHTML=br.logo?`<img src="${br.logo}" alt="Logo">`:'RSG';
-  $('#topLogoBox').innerHTML=logoHTML;
-  $('#memoLogoBox').innerHTML=logoHTML;
-  $('#setShopName').value=br.memoName||br.shopName||'';
-  $('#setShopAddr').value=br.address||'';
-  $('#setLogoPreview').innerHTML=br.logo?`<img src="${br.logo}">`:'লোগোর নমুনা';
+  $('#topLogoBox').innerHTML=logoHTML;$('#memoLogoBox').innerHTML=logoHTML;
+  $('#setShopName').value=br.memoName||br.shopName||'';$('#setShopAddr').value=br.address||'';
+  $('#setLogoPreview').innerHTML=br.logo?`<img src="${br.logo}">`:'নমুনা';
 }
-function renderBanner(){const b=state.banner,el=$('#banner');$('#bannerTitle').textContent=b.title;$('#bannerSubtitle').textContent=b.subtitle;$('#bannerTagline').textContent=b.tagline;$('#bannerImage').src=b.image||'';el.classList.toggle('has-image',!!b.image);el.classList.toggle('no-image',!b.image);$('#bannerTitleInput').value=b.title;$('#bannerSubtitleInput').value=b.subtitle;$('#bannerTaglineInput').value=b.tagline;$('#bannerPreview').innerHTML=b.image?`<img src="${b.image}">`:'ছবির নমুনা'}
+function renderBanner(){const b=state.banner,el=$('#banner');$('#bannerTitle').textContent=b.title;$('#bannerSubtitle').textContent=b.subtitle;$('#bannerTagline').textContent=b.tagline;$('#bannerImage').src=b.image||'';el.classList.toggle('has-image',!!b.image);el.classList.toggle('no-image',!b.image);$('#bannerTitleInput').value=b.title;$('#bannerSubtitleInput').value=b.subtitle;$('#bannerTaglineInput').value=b.tagline;$('#bannerPreview').innerHTML=b.image?`<img src="${b.image}">`:'নমুনা'}
 function renderShortcuts(){const strip=$('#shortcutStrip');strip.innerHTML='';state.shortcuts.forEach(item=>{const card=document.createElement('article');card.className='shortcut-card';card.style.flexBasis=(item.size||state.design.tileWidth)+'px';card.style.minWidth=(item.size||state.design.tileWidth)+'px';card.style.height=(item.height||156)+'px';card.innerHTML=`<div class="shortcut-photo">${item.image?`<img src="${item.image}" alt="">`:esc(item.emoji||'🖼️')}</div><div class="shortcut-name">${esc(item.name)}</div>`;strip.append(card)})}
 function renderDesign(){
   const d=state.design,r=document.documentElement.style;
@@ -1254,43 +1388,28 @@ function renderDesign(){
   $('#bannerHeight').value=d.bannerHeight;$('#tileWidth').value=d.tileWidth;
   $('#bannerHeightValue').textContent=d.bannerHeight+' px';$('#tileWidthValue').textContent=d.tileWidth+' px';
   $('#banner').style.height=d.bannerHeight+'px';
-  $('#wallpaperPreview').innerHTML=state.wallpaper?`<img src="${state.wallpaper}">`:'ওয়ালপেপারের নমুনা';
+  $('#wallpaperPreview').innerHTML=state.wallpaper?`<img src="${state.wallpaper}">`:'নমুনা';
   paintIcons();
 }
-function renderThemePresets(){
-  $('#themePresets').innerHTML=THEME_PRESETS.map((t,i)=>`<button type="button" class="theme-preset" onclick="applyThemePreset(${i})"><i style="background:${t.grad}"></i>${esc(t.name)}</button>`).join('');
-}
-window.applyThemePreset=i=>{
-  const t=THEME_PRESETS[i];if(!t)return;
-  state.design={...state.design,page:t.page,card:t.card,text:t.text,brand:t.brand,accent:t.accent,icon:t.icon,dock:t.dock,side:t.side,line:t.line};
-  persist();renderDesign();toast(t.name+' থিম চালু হয়েছে');
-};
-function renderManager(){const box=$('#shortcutManager');box.innerHTML='';state.shortcuts.forEach((it)=>{const row=document.createElement('div');row.className='manager-item';row.innerHTML=`<div class="manager-thumb">${it.image?`<img src="${it.image}">`:esc(it.emoji||'🖼️')}</div><div><div class="manager-name">${esc(it.name)}</div></div><div class="manager-controls"><button onclick="editShortcut('${it.id}')">সম্পাদনা</button><button class="delete" onclick="delShortcut('${it.id}')">মুছুন</button></div>`;box.append(row)})}
+function renderThemePresets(){$('#themePresets').innerHTML=THEME_PRESETS.map((t,i)=>`<button type="button" class="theme-preset" onclick="applyThemePreset(${i})"><i style="background:${t.grad}"></i>${esc(t.name)}</button>`).join('')}
+window.applyThemePreset=i=>{const t=THEME_PRESETS[i];if(!t)return;state.design={...state.design,page:t.page,card:t.card,text:t.text,brand:t.brand,accent:t.accent,icon:t.icon,dock:t.dock,side:t.side,line:t.line};persist();renderDesign();toast(t.name)};
+function renderManager(){const box=$('#shortcutManager');box.innerHTML='';state.shortcuts.forEach(it=>{const row=document.createElement('div');row.className='manager-item';row.innerHTML=`<div class="manager-thumb">${it.image?`<img src="${it.image}">`:esc(it.emoji||'🖼️')}</div><div><div class="manager-name">${esc(it.name)}</div></div><div class="manager-controls"><button onclick="editShortcut('${it.id}')">✏️</button><button class="delete" onclick="delShortcut('${it.id}')">✕</button></div>`;box.append(row)})}
 function renderSettingsUI(){renderManager();renderBrand();renderBanner();renderDesign();renderThemePresets()}
-window.editShortcut=id=>{const item=state.shortcuts.find(x=>x.id===id);if(!item)return;$('#shortcutId').value=id;$('#shortcutName').value=item.name;$('#shortcutEmoji').value=item.emoji||'';pendingShortcutImage=item.image||null;$('#shortcutPreview').innerHTML=item.image?`<img src="${item.image}">`:'ছবির নমুনা';$('#deleteShortcut').style.display='inline-block';openModal('shortcutModal')};
+window.editShortcut=id=>{const item=state.shortcuts.find(x=>x.id===id);if(!item)return;$('#shortcutId').value=id;$('#shortcutName').value=item.name;$('#shortcutEmoji').value=item.emoji||'';pendingShortcutImage=item.image||null;$('#shortcutPreview').innerHTML=item.image?`<img src="${item.image}">`:'নমুনা';$('#deleteShortcut').style.display='inline-block';openModal('shortcutModal')};
 window.delShortcut=id=>{state.shortcuts=state.shortcuts.filter(x=>x.id!==id);persist();renderShortcuts();renderManager()};
 $('#openSettings').onclick=()=>{renderSettingsUI();openModal('settingsModal')};
 $('#setLogoFile').onchange=e=>readImage(e.target.files[0],d=>{pendingLogoImage=d;$('#setLogoPreview').innerHTML=`<img src="${d}">`},400,.8);
-$('#saveBrandBtn').onclick=()=>{
-  const n=$('#setShopName').value.trim()||defaultState.brand.memoName;
-  const a=$('#setShopAddr').value.trim()||defaultState.brand.address;
-  state.brand={shopName:n,memoName:n,address:a,logo:pendingLogoImage!==null?pendingLogoImage:(state.brand.logo||'')};
-  pendingLogoImage=null;persist();renderBrand();toast('দোকানের নাম ও লোগো সেভ হয়েছে');
-};
-$('#clearLogoBtn').onclick=()=>{state.brand.logo='';pendingLogoImage=null;persist();renderBrand();toast('লোগো মুছে ফেলা হয়েছে')};
+$('#saveBrandBtn').onclick=()=>{const n=$('#setShopName').value.trim()||defaultState.brand.memoName,a=$('#setShopAddr').value.trim()||defaultState.brand.address;state.brand={shopName:n,memoName:n,address:a,logo:pendingLogoImage!==null?pendingLogoImage:(state.brand.logo||'')};pendingLogoImage=null;persist();renderBrand();toast('সেভ হয়েছে')};
+$('#clearLogoBtn').onclick=()=>{state.brand.logo='';pendingLogoImage=null;persist();renderBrand()};
 $('#wallpaperFile').onchange=e=>readImage(e.target.files[0],d=>{pendingWallpaperImage=d;$('#wallpaperPreview').innerHTML=`<img src="${d}">`},1280,.72);
-$('#clearWallpaperBtn').onclick=()=>{state.wallpaper='';pendingWallpaperImage=null;persist();renderDesign();toast('ওয়ালপেপার মুছে ফেলা হয়েছে')};
+$('#clearWallpaperBtn').onclick=()=>{state.wallpaper='';pendingWallpaperImage=null;persist();renderDesign()};
 $('#bannerFile').onchange=e=>readImage(e.target.files[0],d=>{pendingBannerImage=d;$('#bannerPreview').innerHTML=`<img src="${d}">`});
 $('#saveBanner').onclick=()=>{state.banner.title=$('#bannerTitleInput').value.trim();state.banner.subtitle=$('#bannerSubtitleInput').value.trim();state.banner.tagline=$('#bannerTaglineInput').value.trim();if(pendingBannerImage!==null)state.banner.image=pendingBannerImage;persist();renderBanner();closeModal('bannerModal')};
 $('#deleteBanner').onclick=()=>{state.banner.image='';pendingBannerImage=null;persist();renderBanner();closeModal('bannerModal')};
 $('#shortcutFile').onchange=e=>readImage(e.target.files[0],d=>{pendingShortcutImage=d;$('#shortcutPreview').innerHTML=`<img src="${d}">`});
 $('#saveShortcut').onclick=()=>{const name=$('#shortcutName').value.trim();if(!name)return;const id=$('#shortcutId').value,item={id:id||'s'+Date.now(),name,emoji:$('#shortcutEmoji').value.trim()||'🖼️',image:pendingShortcutImage||'',size:state.design.tileWidth,height:156};if(id){const i=state.shortcuts.findIndex(x=>x.id===id);if(i>=0)state.shortcuts[i]=item}else state.shortcuts.push(item);persist();renderShortcuts();renderManager();closeModal('shortcutModal')};
 $('#deleteShortcut').onclick=()=>{delShortcut($('#shortcutId').value);closeModal('shortcutModal')};
-$('#saveDesign').onclick=()=>{
-  if(pendingWallpaperImage!==null){state.wallpaper=pendingWallpaperImage;pendingWallpaperImage=null}
-  state.design={page:$('#pageColor').value,card:$('#cardColor').value,text:$('#textColor').value,brand:$('#brandColor').value,accent:$('#accentColor').value,icon:$('#iconColor').value,dock:$('#dockColor').value,side:$('#sideColor').value,line:$('#lineColor').value,bannerHeight:Number($('#bannerHeight').value),tileWidth:Number($('#tileWidth').value)};
-  persist();renderDesign();closeModal('settingsModal');toast('থিম ও ওয়ালপেপার সেভ হয়েছে');
-};
+$('#saveDesign').onclick=()=>{if(pendingWallpaperImage!==null){state.wallpaper=pendingWallpaperImage;pendingWallpaperImage=null}state.design={page:$('#pageColor').value,card:$('#cardColor').value,text:$('#textColor').value,brand:$('#brandColor').value,accent:$('#accentColor').value,icon:$('#iconColor').value,dock:$('#dockColor').value,side:$('#sideColor').value,line:$('#lineColor').value,bannerHeight:Number($('#bannerHeight').value),tileWidth:Number($('#tileWidth').value)};persist();renderDesign();closeModal('settingsModal');toast('সেভ হয়েছে')};
 $('#resetDesign').onclick=()=>{state.design=structuredClone(defaultState.design);state.wallpaper='';pendingWallpaperImage=null;persist();renderDesign()};
 function setSettingsSide(s){$('#settingsModal').classList.toggle('left-side',s==='left');$('#settingsLeft').classList.toggle('active',s==='left');$('#settingsRight').classList.toggle('active',s!=='left');localStorage.setItem(KEYS.side,s)}
 $('#settingsLeft').onclick=()=>setSettingsSide('left');$('#settingsRight').onclick=()=>setSettingsSide('right');setSettingsSide(localStorage.getItem(KEYS.side)||'right');
@@ -1299,7 +1418,12 @@ $('#settingsDeleteBanner').onclick=()=>{state.banner.image='';pendingBannerImage
 $('#settingsAddShortcut').onclick=()=>{$('#shortcutId').value='';$('#shortcutName').value='';$('#shortcutEmoji').value='🖼️';pendingShortcutImage=null;$('#deleteShortcut').style.display='none';openModal('shortcutModal')};
 $('#saveSettingsBanner').onclick=()=>{state.banner.title=$('#settingsBannerTitle').value.trim();state.banner.subtitle=$('#settingsBannerSubtitle').value.trim();state.banner.tagline=$('#settingsBannerTagline').value.trim();if(pendingBannerImage!==null)state.banner.image=pendingBannerImage;persist();renderBanner();renderManager()};
 
-if(bc)bc.onmessage=e=>{if(!e.data)return;if(e.data.type==='FEED_SYNC'&&Array.isArray(e.data.items)){feedItems=e.data.items;writeJSON(KEYS.feed,feedItems);renderFeedPreview()}if(e.data.type==='ONLINE_STOCK_SYNC'&&Array.isArray(e.data.items)){onlineList=e.data.items;writeJSON(KEYS.online,onlineList);renderOnlineStock()}};
+if(bc)bc.onmessage=e=>{
+  if(!e.data)return;
+  if(e.data.type==='MASTER_SYNC'&&e.data.payload)applyRemotePayload(e.data.payload,false);
+  if(e.data.type==='FEED_SYNC'&&Array.isArray(e.data.items)){feedItems=e.data.items;writeJSON(KEYS.feed,feedItems);renderFeedPreview()}
+  if(e.data.type==='ONLINE_STOCK_SYNC'&&Array.isArray(e.data.items)){onlineList=e.data.items;writeJSON(KEYS.online,onlineList);renderOnlineStock()}
+};
 function updateClock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'})}
 updateClock();setInterval(updateClock,30000);
 function render(){renderDock('RSG Home');renderCatUI();renderBrand();renderBanner();renderShortcuts();renderDesign();renderManager();renderThemePresets();renderBoard();renderStock();renderRadium();renderBilling();renderBarcodes();renderOnlineStock();renderLedger();renderExpense();renderProfit();renderFeedPreview();ensureBarcodeInput();$('#settingsBannerTitle').value=state.banner.title;$('#settingsBannerSubtitle').value=state.banner.subtitle;$('#settingsBannerTagline').value=state.banner.tagline}
