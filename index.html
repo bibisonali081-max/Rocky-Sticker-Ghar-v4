@@ -627,7 +627,6 @@ button{cursor:pointer}
 
 <nav class="dock" id="dock"></nav>
 
-<!-- Carbon Copy View / Edit / Return Modal -->
 <div class="rsg-modal" id="billDetailModal"><div class="rsg-modal-box">
  <div class="rsg-panel-head"><h3 id="bdTitle">কার্বন কপি</h3><button type="button" class="rsg-btn" onclick="closeModal('billDetailModal')">×</button></div>
  <div id="bdMeta" class="hint" style="margin-bottom:8px"></div>
@@ -642,7 +641,6 @@ button{cursor:pointer}
  </div>
 </div></div>
 
-<!-- Safe Delete Confirmation Modal -->
 <div class="rsg-modal" id="safeDeleteModal"><div class="rsg-modal-box" style="max-width:400px;text-align:center">
  <h3 style="margin:0 0 8px;color:#b91c1c">নিরাপদ ডিলিট নিশ্চিত করুন</h3>
  <p class="hint" id="safeDeleteMsg" style="font-size:13px;margin:0 0 12px">ভুল টাচে ডিলিট ঠেকাতে নিচের কোডটি লিখুন</p>
@@ -654,7 +652,6 @@ button{cursor:pointer}
  </div>
 </div></div>
 
-<!-- Existing Modals -->
 <div class="modal-backdrop" id="bannerModal"><div class="modal">
  <div class="modal-head"><h2>ব্যানার সাজান</h2><button class="close" data-close="bannerModal">×</button></div>
  <label class="field">ছবি <div class="upload-box"><input type="file" id="bannerFile" accept="image/*"><div class="preview" id="bannerPreview">নমুনা</div></div></label>
@@ -762,6 +759,16 @@ button{cursor:pointer}
 <div class="toast" id="toast"></div>
 
 <script>
+window.__RSG_DEFAULT_FIREBASE_CFG__ = {
+  apiKey: "AIzaSyBZ5SAzqwrDQ-jiCxIeEf6VED6w_J4P9sM",
+  authDomain: "rocky-sticker-ghar.firebaseapp.com",
+  projectId: "rocky-sticker-ghar",
+  storageBucket: "rocky-sticker-ghar.firebasestorage.app",
+  messagingSenderId: "1043747984337",
+  appId: "1:1043747984337:web:dce27180252117dd9386f0",
+  measurementId: "G-RFTM8WP5JB"
+};
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEYS={
   dash:'rsg_custom_dashboard_v3',dock:'rsg_dock_v2',board:'rsg_board_v2',
@@ -769,8 +776,21 @@ const KEYS={
   ledger:'rsg_ledger_v1',expense:'rsg_expense_v1',bills:'rsg_bills_v1',
   feed:'rsg_social_shop_feed_v1',queue:'rsg_push_queue_v1',side:'rsg_settings_side',
   fbCfg:'rsg_firebase_cfg_v1',passHash:'rsg_lock_pass_hash_v1',bioCred:'rsg_bio_cred_id_v1',
-  cats:'rsg_cats_v1',family:'rsg_family_names_v1',unlockPersist:'rsg_persist_unlocked_v1'
+  cats:'rsg_cats_v1',family:'rsg_family_names_v1',unlockPersist:'rsg_session_unlocked_v1',
+  lastPage:'rsg_last_active_page_v1'
 };
+
+(function seedDefaultFirebaseConfig(){
+  try{
+    const cur = JSON.parse(localStorage.getItem(KEYS.fbCfg) || 'null');
+    if(!cur || !cur.projectId){
+      localStorage.setItem(KEYS.fbCfg, JSON.stringify(window.__RSG_DEFAULT_FIREBASE_CFG__));
+    }
+  }catch(_){
+    try{localStorage.setItem(KEYS.fbCfg, JSON.stringify(window.__RSG_DEFAULT_FIREBASE_CFG__))}catch(__){}
+  }
+})();
+
 const bc=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('rsg_master_sync_v3'):null;
 
 const THEME_PRESETS=[
@@ -941,12 +961,12 @@ function readImage(file,cb,max=900,q=.76){if(!file)return;const r=new FileReader
 async function sha256(str){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
 function applyLockSession(){
   const hasPass=!!localStorage.getItem(KEYS.passHash);
-  const unlocked=localStorage.getItem(KEYS.unlockPersist)==='1';
-  $('#rsgLockHint').textContent=hasPass?'লক খুলুন (ল্যাপটপ ও ফোন উভয়েই বাধ্যতামূলক)':'প্রথমে নতুন পাসওয়ার্ড/PIN সেট করুন, তারপর লক খুলবে';
+  const unlocked=sessionStorage.getItem(KEYS.unlockPersist)==='1';
+  $('#rsgLockHint').textContent=hasPass?'লক খুলুন (ট্যাব/ব্রাউজার কেটে নতুন করে খুললেই লক চাইবে)':'প্রথমে নতুন পাসওয়ার্ড/PIN সেট করুন, তারপর লক খুলবে';
   $('#rsgLockScreen').classList.toggle('unlocked',hasPass&&unlocked);
 }
-function lockApp(){localStorage.removeItem(KEYS.unlockPersist);$('#rsgLockScreen').classList.remove('unlocked');$('#rsgLockPassInput').value='';closeModal('settingsModal')}
-function unlockApp(msg){localStorage.setItem(KEYS.unlockPersist,'1');$('#rsgLockScreen').classList.add('unlocked');if(msg)toast(msg)}
+function lockApp(){sessionStorage.removeItem(KEYS.unlockPersist);$('#rsgLockScreen').classList.remove('unlocked');$('#rsgLockPassInput').value='';closeModal('settingsModal')}
+function unlockApp(msg){sessionStorage.setItem(KEYS.unlockPersist,'1');$('#rsgLockScreen').classList.add('unlocked');if(msg)toast(msg)}
 $('#rsgLockNowBtn').onclick=lockApp;
 $('#rsgSetPassBtn').onclick=async()=>{const p=$('#rsgLockPassInput').value.trim();if(p.length<4){toast('কমপক্ষে ৪ অক্ষর দিন');return}localStorage.setItem(KEYS.passHash,await sha256(p));unlockApp('পাসওয়ার্ড সেট ও আনলক হয়েছে')};
 $('#rsgPassUnlockBtn').onclick=async()=>{const s=localStorage.getItem(KEYS.passHash);const p=$('#rsgLockPassInput').value.trim();if(!s){$('#rsgLockStatus').textContent='আগে নতুন পাসওয়ার্ড সেট করুন';return}if(await sha256(p)===s)unlockApp('আনলক হয়েছে');else $('#rsgLockStatus').textContent='ভুল পাসওয়ার্ড!'};
@@ -995,6 +1015,7 @@ function renderDock(active='RSG Home'){
 function selectPage(name){
   if(name==='সেটিংস'){renderSettingsUI();openModal('settingsModal');return}
   if(name==='JOON ব্যাকআপ'){exportAll();return}
+  localStorage.setItem(KEYS.lastPage, name);
   const map={'RSG Home':'homePage','বোর্ড':'boardPage','RSG APP':'rsgAppControlPanel','স্টক চেক':'stockEntryPage','স্টক এন্ট্রি':'stockEntryPage','রেডিয়াম এন্ট্রি':'radiumPage','বিলিং':'billingPage','বারকোড':'barcodePage','অনলাইন স্টক':'onlineStockPage','কেনা খাতা':'ledgerPage','সংসার খরচ':'expensePage','দোকান খরচ':'expensePage','লাভ-ক্ষতি':'profitPage'};
   $$('.page-view').forEach(p=>p.classList.toggle('active',p.id===(map[name]||'homePage')));
   if(name==='স্টক চেক'){stockViewMode='check';showBuyPrice=false;$('#stockSectionTitle').textContent='স্টক চেক';$('#stockFormFields').style.display='none';renderStock()}
@@ -1336,9 +1357,9 @@ function renderFeedPreview(){
   }).join('')||'<div class="hint">কোনো লাইভ ফিড নেই</div>';
 }
 $('#rsgPullFeedBtn').onclick=()=>window.__RSG_CLOUD__?.pullOnce?.();
-$('#rsgFbCfgBtn').onclick=()=>{const cur=JSON.stringify(readJSON(KEYS.fbCfg,{apiKey:'',authDomain:'',projectId:'',storageBucket:'',databaseURL:'',appId:''}));const raw=prompt('Firebase JSON:',cur);if(!raw)return;try{writeJSON(KEYS.fbCfg,JSON.parse(raw));toast('সেভ হয়েছে; পেজ রিলোড করুন')}catch(_){toast('JSON ভুল')}};
+$('#rsgFbCfgBtn').onclick=()=>{const cur=JSON.stringify(readJSON(KEYS.fbCfg,window.__RSG_DEFAULT_FIREBASE_CFG__));const raw=prompt('Firebase JSON:',cur);if(!raw)return;try{writeJSON(KEYS.fbCfg,JSON.parse(raw));toast('সেভ হয়েছে; পেজ রিলোড করুন')}catch(_){toast('JSON ভুল')}};
 
-function exportAll(){const payload={app:'RSG – Rocky Sticker Ghar',exportedAt:new Date().toISOString(),dashboard:state,dock:dockItems,board:boardState,stock:stockList,radium:radList,online:onlineList,ledger:ledgerList,expense:expenseList,bills:billHistory,feed:feedItems,cats:categories,family:familyNames,firebaseCfg:readJSON(KEYS.fbCfg,null)};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download=`RSG_Backup_${isoToday()}.json`;a.click();URL.revokeObjectURL(a.href)}
+function exportAll(){const payload={app:'RSG – Rocky Sticker Ghar',exportedAt:new Date().toISOString(),dashboard:state,dock:dockItems,board:boardState,stock:stockList,radium:radList,online:onlineList,ledger:ledgerList,expense:expenseList,bills:billHistory,feed:feedItems,cats:categories,family:familyNames,firebaseCfg:readJSON(KEYS.fbCfg,window.__RSG_DEFAULT_FIREBASE_CFG__)};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download=`RSG_Backup_${isoToday()}.json`;a.click();URL.revokeObjectURL(a.href)}
 function importAll(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{window.applyRemotePayload(JSON.parse(r.result),true)}catch(_){toast('ফাইল ভুল')}};r.readAsText(file,'UTF-8')}
 $('#rsgExportBtn').onclick=exportAll;$('#rsgImportBtn').onclick=()=>$('#rsgImportInput').click();$('#rsgImportInput').onchange=e=>importAll(e.target.files[0]);
 
@@ -1418,7 +1439,18 @@ if(bc)bc.onmessage=e=>{
 };
 function updateClock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'})}
 updateClock();setInterval(updateClock,30000);
-function render(){renderDock('RSG Home');renderCatUI();renderBrand();renderBanner();renderShortcuts();renderDesign();renderManager();renderThemePresets();renderBoard();renderStock();renderRadium();renderBilling();renderBarcodes();renderOnlineStock();renderLedger();renderExpense();renderProfit();renderFeedPreview();ensureBarcodeInput();$('#settingsBannerTitle').value=state.banner.title;$('#settingsBannerSubtitle').value=state.banner.subtitle;$('#settingsBannerTagline').value=state.banner.tagline}
+
+function render(){
+  const activePage = localStorage.getItem(KEYS.lastPage) || 'RSG Home';
+  renderDock(activePage);
+  renderCatUI();renderBrand();renderBanner();renderShortcuts();renderDesign();renderManager();renderThemePresets();
+  renderBoard();renderStock();renderRadium();renderBilling();renderBarcodes();renderOnlineStock();renderLedger();renderExpense();renderProfit();renderFeedPreview();
+  ensureBarcodeInput();
+  $('#settingsBannerTitle').value=state.banner.title;
+  $('#settingsBannerSubtitle').value=state.banner.subtitle;
+  $('#settingsBannerTagline').value=state.banner.tagline;
+  if(activePage !== 'RSG Home') selectPage(activePage);
+}
 render();applyLockSession();
 </script>
 
@@ -1443,6 +1475,7 @@ render();applyLockSession();
   });
 
   const cloud = initCloudSync({
+    config: window.__RSG_DEFAULT_FIREBASE_CFG__,
     onStatusChange: (txt) => {
       const el = document.getElementById('syncBadgeText');
       if (el) el.textContent = txt;
