@@ -330,8 +330,7 @@ button{cursor:pointer}
 <main class="main">
  <section class="page-view active" id="homePage">
   <div class="page-heading">
-   <div><h1>RSG Home</h1><p>আপনার দোকানের প্রচার ও পরিষেবার পরিচিতি</p></div>
-   <div class="actions-right"><button type="button" class="btn light" id="quickBannerEditBtn">ব্যানার সাজান</button><button type="button" class="btn" id="quickShortcutAddBtn">＋ শর্টকাট যোগ</button></div>
+   <div><h1>RSG Home</h1><p>আপনার দোকানের প্রচার ও পরিষেবার পরিচিতি (ব্যানার ও শর্টকাট সেটিংসে আছে)</p></div>
   </div>
   <section class="banner no-image" id="banner">
    <img class="banner-image" id="bannerImage" alt="নিজস্ব ড্যাশবোর্ড ব্যানার">
@@ -778,36 +777,12 @@ const THEME_PRESETS=[
 
 function svgDataUrl(svg){return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg)}
 const SCENERY_PRESETS=[
-  {
-    id:'waterfall',
-    name:'সুন্দর ঝরনা',
-    url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="60%" stop-color="#0e7490"/><stop offset="100%" stop-color="#99f6e4"/></linearGradient><linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f2fe" stop-opacity=".95"/><stop offset="100%" stop-color="#ffffff" stop-opacity=".75"/></linearGradient></defs><rect width="800" height="500" fill="url(#sky)"/><path d="M0 240 L180 140 L340 250 L540 120 L800 260 L800 500 L0 500 Z" fill="#134e4a"/><rect x="360" y="130" width="95" height="270" rx="14" fill="url(#fall)"/><ellipse cx="408" cy="405" rx="160" ry="38" fill="#ccfbf1" opacity=".75"/><path d="M0 390 Q200 350 408 405 T800 385 L800 500 L0 500 Z" fill="#0f766e"/></svg>`)
-  },
-  {
-    id:'mountain_mist',
-    name:'পাহাড় ও কুয়াশা',
-    url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#6366f1"/><stop offset="100%" stop-color="#e0e7ff"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="620" cy="120" r="55" fill="#fef08a" opacity=".85"/><path d="M0 350 L210 170 L390 320 L590 155 L800 340 L800 500 L0 500 Z" fill="#312e81"/><rect y="330" width="800" height="75" fill="#eef2ff" opacity=".35"/><path d="M0 400 Q260 350 520 410 T800 395 L800 500 L0 500 Z" fill="#1e293b"/></svg>`)
-  },
-  {
-    id:'green_valley',
-    name:'সবুজ প্রকৃতি',
-    url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs><rect width="800" height="500" fill="url(#s)"/><circle cx="150" cy="110" r="46" fill="#fde047" opacity=".9"/><path d="M0 310 Q220 220 450 320 T800 290 L800 500 L0 500 Z" fill="#16a34a"/><path d="M0 370 Q320 310 620 380 T800 365 L800 500 L0 500 Z" fill="#14532d"/></svg>`)
-  },
-  {
-    id:'sunset_sea',
-    name:'সন্ধ্যার সাগর',
-    url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4c0519"/><stop offset="50%" stop-color="#ea580c"/><stop offset="100%" stop-color="#fde047"/></linearGradient></defs><rect width="800" height="500" fill="url(#ss)"/><circle cx="400" cy="270" r="85" fill="#fef08a" opacity=".8"/><rect y="315" width="800" height="185" fill="#0f172a" opacity=".68"/></svg>`)
-  },
-  {
-    id:'starry_night',
-    name:'রাতের আকাশ',
-    url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#020617"/><circle cx="120" cy="90" r="2" fill="#fff"/><circle cx="290" cy="140" r="3" fill="#bae6fd"/><circle cx="510" cy="80" r="2.5" fill="#fef08a"/><circle cx="690" cy="160" r="2" fill="#fff"/><circle cx="430" cy="200" r="1.8" fill="#fff"/><path d="M0 380 Q240 310 480 390 T800 360 L800 500 L0 500 Z" fill="#0f172a"/></svg>`)
-  },
-  {
-    id:'bamboo_river',
-    name:'নদী ও বাঁশবন',
-    url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#a7f3d0"/></linearGradient></defs><rect width="800" height="500" fill="url(#br)"/><path d="M180 500 Q310 350 520 260 L650 500 Z" fill="#38bdf8" opacity=".65"/><path d="M0 340 L800 300 L800 500 L0 500 Z" fill="#064e3b" opacity=".55"/></svg>`)
-  }
+  {id:'waterfall',name:'সুন্দর ঝরনা',url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="60%" stop-color="#0e7490"/><stop offset="100%" stop-color="#99f6e4"/></linearGradient><linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f2fe" stop-opacity=".95"/><stop offset="100%" stop-color="#ffffff" stop-opacity=".75"/></linearGradient></defs><rect width="800" height="500" fill="url(#sky)"/><path d="M0 240 L180 140 L340 250 L540 120 L800 260 L800 500 L0 500 Z" fill="#134e4a"/><rect x="360" y="130" width="95" height="270" rx="14" fill="url(#fall)"/><ellipse cx="408" cy="405" rx="160" ry="38" fill="#ccfbf1" opacity=".75"/><path d="M0 390 Q200 350 408 405 T800 385 L800 500 L0 500 Z" fill="#0f766e"/></svg>`)},
+  {id:'mountain_mist',name:'পাহাড় ও কুয়াশা',url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#6366f1"/><stop offset="100%" stop-color="#e0e7ff"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="620" cy="120" r="55" fill="#fef08a" opacity=".85"/><path d="M0 350 L210 170 L390 320 L590 155 L800 340 L800 500 L0 500 Z" fill="#312e81"/><rect y="330" width="800" height="75" fill="#eef2ff" opacity=".35"/><path d="M0 400 Q260 350 520 410 T800 395 L800 500 L0 500 Z" fill="#1e293b"/></svg>`)},
+  {id:'green_valley',name:'সবুজ প্রকৃতি',url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs><rect width="800" height="500" fill="url(#s)"/><circle cx="150" cy="110" r="46" fill="#fde047" opacity=".9"/><path d="M0 310 Q220 220 450 320 T800 290 L800 500 L0 500 Z" fill="#16a34a"/><path d="M0 370 Q320 310 620 380 T800 365 L800 500 L0 500 Z" fill="#14532d"/></svg>`)},
+  {id:'sunset_sea',name:'সন্ধ্যার সাগর',url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4c0519"/><stop offset="50%" stop-color="#ea580c"/><stop offset="100%" stop-color="#fde047"/></linearGradient></defs><rect width="800" height="500" fill="url(#ss)"/><circle cx="400" cy="270" r="85" fill="#fef08a" opacity=".8"/><rect y="315" width="800" height="185" fill="#0f172a" opacity=".68"/></svg>`)},
+  {id:'starry_night',name:'রাতের আকাশ',url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#020617"/><circle cx="120" cy="90" r="2" fill="#fff"/><circle cx="290" cy="140" r="3" fill="#bae6fd"/><circle cx="510" cy="80" r="2.5" fill="#fef08a"/><circle cx="690" cy="160" r="2" fill="#fff"/><circle cx="430" cy="200" r="1.8" fill="#fff"/><path d="M0 380 Q240 310 480 390 T800 360 L800 500 L0 500 Z" fill="#0f172a"/></svg>`)},
+  {id:'bamboo_river',name:'নদী ও বাঁশবন',url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#a7f3d0"/></linearGradient></defs><rect width="800" height="500" fill="url(#br)"/><path d="M180 500 Q310 350 520 260 L650 500 Z" fill="#38bdf8" opacity=".65"/><path d="M0 340 L800 300 L800 500 L0 500 Z" fill="#064e3b" opacity=".55"/></svg>`)}
 ];
 
 const DEFAULT_DOCK=[
@@ -821,9 +796,7 @@ const DEFAULT_DOCK=[
 ];
 const defaultState={
   brand:{shopName:'Rocky Sticker Ghar',memoName:'রকি স্টিকার ঘর (RSG)',address:'শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ',logo:''},
-  wallpaper:'',
-  sceneryId:'',
-  themeName:'Royal Indigo',
+  wallpaper:'',sceneryId:'',themeName:'Royal Indigo',
   banner:{image:'',title:'Rocky Sticker Ghar',subtitle:'শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ',tagline:'আপনার শখ আমাদের সৃজনশীলতা'},
   shortcuts:[
     {id:'s1',name:'রেডিয়াম কাটিং',emoji:'🧻',image:'',size:150,height:156},
@@ -878,7 +851,7 @@ let feedItems=readJSON(KEYS.feed,[]);
 let pushQueue=readJSON(KEYS.queue,[]);
 let billCart=[],editStockId=null,editLedgerIndex=-1,currentExpenseType='সংসার খরচ',stockViewMode='entry',showBuyPrice=false,activeCatFilter='all',billPlateImage='',activeBillIndex=-1;
 let pendingBannerImage=null,pendingShortcutImage=null,pendingLogoImage=null,pendingWallpaperImage=null,camStream=null,billCamStream=null,fbRuntime={ready:false,mode:'none'};
-let autoSyncTimer=null,pendingDeleteFn=null,expectedDeleteCode='';
+let pendingDeleteFn=null,expectedDeleteCode='';
 
 function loadState(){
   try{
@@ -886,7 +859,7 @@ function loadState(){
     return v?{...structuredClone(defaultState),...v,brand:{...defaultState.brand,...(v.brand||{})},banner:{...defaultState.banner,...(v.banner||{})},design:{...defaultState.design,...(v.design||{})},shortcuts:Array.isArray(v.shortcuts)?v.shortcuts:defaultState.shortcuts}:structuredClone(defaultState);
   }catch(_){return structuredClone(defaultState)}
 }
-function persist(){writeJSON(KEYS.dash,state);scheduleCloudPush()}
+function persist(){writeJSON(KEYS.dash,state);broadcastLocalSnapshot()}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200)}
 function openModal(id){$('#'+id).classList.add('open')}
 function closeModal(id){$('#'+id).classList.remove('open')}
@@ -942,7 +915,6 @@ function paintIcons(){
 }
 function readImage(file,cb,max=900,q=.76){if(!file)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width||max,img.height||max));const c=document.createElement('canvas');c.width=Math.max(1,Math.round((img.width||max)*s));c.height=Math.max(1,Math.round((img.height||max)*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',q))};img.src=r.result};r.readAsDataURL(file)}
 
-/* Strict Lock */
 async function sha256(str){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
 function applyLockSession(){
   const hasPass=!!localStorage.getItem(KEYS.passHash);
@@ -967,49 +939,11 @@ $('#rsgBioUnlockBtn').onclick=async()=>{
   try{const rawId=Uint8Array.from(atob(id),c=>c.charCodeAt(0));await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:rawId,transports:['internal']}],userVerification:'required'}});unlockApp('ফিঙ্গারপ্রিন্টে আনলক হয়েছে')}catch(_){$('#rsgLockStatus').textContent='বায়োমেট্রিক ব্যর্থ'}
 };
 
-/* Firebase + Auto Sync */
 function updateSyncBadge(){const q=pushQueue.length;$('#syncBadgeText').textContent=q?`কিউ: ${q}`:(fbRuntime.ready?'লাইভ সিঙ্ক':'প্রস্তুত')}
-async function initFirebaseBridge(){
-  const cfg=window.__RSG_FIREBASE_CONFIG__||readJSON(KEYS.fbCfg,null)||window.firebaseConfig||null;
-  if(cfg&&cfg.projectId){
-    try{
-      const [{initializeApp,getApps},fs,rt,st]=await Promise.all([
-        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
-        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js'),
-        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js'),
-        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js')
-      ]);
-      const app=getApps().length?getApps()[0]:initializeApp(cfg);
-      fbRuntime={ready:true,mode:'modular',app,db:fs.getFirestore(app),rtdb:cfg.databaseURL?rt.getDatabase(app):null,storage:cfg.storageBucket?st.getStorage(app):null,fs,rt,st};
-      subscribeRemoteState();
-    }catch(_){}
-  }
-  updateSyncBadge();return fbRuntime;
-}
 function broadcastLocalSnapshot(){
   if(bc)bc.postMessage({type:'MASTER_SYNC',payload:{dashboard:state,dock:dockItems,board:boardState,stock:stockList,radium:radList,online:onlineList,ledger:ledgerList,expense:expenseList,bills:billHistory,feed:feedItems,cats:categories,family:familyNames}});
 }
-async function syncAllStateToFirebase(silent=false){
-  broadcastLocalSnapshot();
-  const fb=await initFirebaseBridge();
-  if(fb.mode!=='modular'||!fb.db){if(!silent)toast('Firebase Config দিন');return}
-  try{
-    const docData={updatedAt:new Date().toISOString(),dashboard:state,dock:dockItems,board:boardState,stock:stockList,radium:radList,online:onlineList,ledger:ledgerList,expense:expenseList,bills:billHistory,cats:categories,family:familyNames};
-    await fb.fs.setDoc(fb.fs.doc(fb.db,'rsg_master_state','latest'),docData);
-    if(!silent)toast('ক্লাউডে সিঙ্ক হয়েছে');
-  }catch(_){if(!silent)toast('ক্লাউড সিঙ্ক ব্যর্থ')}
-}
-function scheduleCloudPush(){clearTimeout(autoSyncTimer);autoSyncTimer=setTimeout(()=>syncAllStateToFirebase(true),900)}
-let remoteSubscribed=false;
-function subscribeRemoteState(){
-  if(remoteSubscribed||fbRuntime.mode!=='modular'||!fbRuntime.db)return;
-  remoteSubscribed=true;
-  fbRuntime.fs.onSnapshot(fbRuntime.fs.doc(fbRuntime.db,'rsg_master_state','latest'),snap=>{
-    if(!snap.exists())return;
-    applyRemotePayload(snap.data(),false);
-  });
-}
-function applyRemotePayload(p,reload=true){
+window.applyRemotePayload=function(p,reload=false){
   if(!p)return;
   if(p.dashboard){state=p.dashboard;writeJSON(KEYS.dash,p.dashboard)}
   if(p.dock){dockItems=p.dock;writeJSON(KEYS.dock,p.dock)}
@@ -1023,34 +957,11 @@ function applyRemotePayload(p,reload=true){
   if(p.cats){categories=p.cats;writeJSON(KEYS.cats,p.cats)}
   if(p.family){familyNames=p.family;writeJSON(KEYS.family,p.family)}
   if(reload)location.reload(); else render();
-}
-async function pullAllStateFromFirebase(){
-  const fb=await initFirebaseBridge();
-  if(fb.mode!=='modular'||!fb.db){toast('Firebase Config দিন');return}
-  try{
-    const snap=await fb.fs.getDoc(fb.fs.doc(fb.db,'rsg_master_state','latest'));
-    if(!snap.exists()){toast('ক্লাউডে ডেটা নেই');return}
-    applyRemotePayload(snap.data(),true);
-  }catch(_){toast('আনা যায়নি')}
-}
-$('#rsgCloudPushBtn').onclick=()=>syncAllStateToFirebase(false);
-$('#rsgCloudPullBtn').onclick=pullAllStateFromFirebase;
-
-async function syncToFirebase(item,file){
-  scheduleCloudPush();
-  const fb=await initFirebaseBridge();let url=item.imageData||'';
-  try{
-    if(fb.mode==='modular'&&fb.storage&&file){const ref=fb.st.ref(fb.storage,`${SHARED_COLLECTION}/${item.id}.jpg`);await fb.st.uploadBytes(ref,file);url=await fb.st.getDownloadURL(ref);item.imageUrl=url}
-    if(fb.mode==='modular'&&fb.db){const clean={...item,imageData:url.startsWith('http')?'':url};await fb.fs.setDoc(fb.fs.doc(fb.db,SHARED_COLLECTION,item.id),clean);return 'firebase'}
-  }catch(_){if(!pushQueue.some(x=>x.id===item.id)){pushQueue.unshift(item);writeJSON(KEYS.queue,pushQueue);updateSyncBadge()}return 'queued'}
-  return 'local';
-}
-async function pullFirebaseFeed(){const fb=await initFirebaseBridge();if(fb.mode==='modular'&&fb.db){const snap=await fb.fs.getDocs(fb.fs.query(fb.fs.collection(fb.db,SHARED_COLLECTION),fb.fs.orderBy('createdAt','desc')));const list=[];snap.forEach(d=>list.push(d.data()));if(list.length){feedItems=list;writeJSON(KEYS.feed,feedItems);if(bc)bc.postMessage({type:'FEED_SYNC',items:feedItems})}}renderFeedPreview()}
+};
 
 function getAccountOptionsHTML(){return [...Object.entries(boardState.counters),...Object.entries(boardState.vault)].map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('')}
 function adjustAccount(key,delta,channel='cash'){if(boardState.counters[key]){const f=channel==='upi'?'upi':'cash';boardState.counters[key][f]=Math.max(0,Number(boardState.counters[key][f]||0)+delta)}else if(boardState.vault[key])boardState.vault[key].bal=Math.max(0,Number(boardState.vault[key].bal||0)+delta)}
 
-/* Navigation + Auto Scroll Top */
 function renderDock(active='RSG Home'){
   const dock=$('#dock');dock.innerHTML='';
   const mobileCore=['RSG Home','বোর্ড','স্টক চেক','বিলিং','RSG APP'];
@@ -1076,21 +987,17 @@ window.selectPage=selectPage;
 function toggleSidebar(){const c=$('#sidebar').classList.toggle('hide');$('#menuToggle').setAttribute('aria-expanded',String(!c))}
 $('#menuToggle').onclick=toggleSidebar;
 $$('#sideMenu [data-page]').forEach(b=>b.onclick=()=>selectPage(b.dataset.page));
-$('#quickBannerEditBtn').onclick=()=>openModal('bannerModal');
-$('#quickShortcutAddBtn').onclick=()=>{$('#shortcutId').value='';$('#shortcutName').value='';$('#shortcutEmoji').value='🖼️';pendingShortcutImage=null;$('#shortcutPreview').textContent='নমুনা';$('#deleteShortcut').style.display='none';openModal('shortcutModal')};
 
-/* Categories */
 function renderCatUI(){
   $('#stCategory').innerHTML=categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
   $('#stockCatChips').innerHTML=`<button type="button" class="cat-chip ${activeCatFilter==='all'?'active':''}" onclick="setCatFilter('all')">সব</button>`+categories.map(c=>`<button type="button" class="cat-chip ${activeCatFilter===c?'active':''}" onclick="setCatFilter('${esc(c)}')">${esc(c)}</button>`).join('');
   $('#catListBox').innerHTML=categories.map((c,i)=>`<div class="rsg-dock-row"><span>${esc(c)}</span><button type="button" class="rsg-btn danger" onclick="delCat(${i})">মুছুন</button></div>`).join('');
 }
 window.setCatFilter=c=>{activeCatFilter=c;renderStock()};
-window.delCat=i=>requestSafeDelete(categories[i]||'ক্যাটাগরি',()=>{categories.splice(i,1);writeJSON(KEYS.cats,categories);scheduleCloudPush();renderCatUI();renderStock()});
+window.delCat=i=>requestSafeDelete(categories[i]||'ক্যাটাগরি',()=>{categories.splice(i,1);writeJSON(KEYS.cats,categories);renderCatUI();renderStock()});
 $('#manageCatBtn').onclick=()=>{renderCatUI();openModal('catModal')};
-$('#addCatBtn').onclick=()=>{const v=$('#newCatInput').value.trim();if(!v)return;if(!categories.includes(v)){categories.push(v);writeJSON(KEYS.cats,categories);scheduleCloudPush()}$('#newCatInput').value='';renderCatUI();toast('যোগ হয়েছে')};
+$('#addCatBtn').onclick=()=>{const v=$('#newCatInput').value.trim();if(!v)return;if(!categories.includes(v)){categories.push(v);writeJSON(KEYS.cats,categories)}$('#newCatInput').value='';renderCatUI();toast('যোগ হয়েছে')};
 
-/* Board */
 const fmtMoney=n=>boardState.privacyLocked?'••••':'₹'+Number(n||0).toLocaleString('en-IN');
 const valClass=()=>boardState.blurLocked?'blur-val':'';
 function syncStockVals(){
@@ -1123,8 +1030,8 @@ function renderBoard(){
     return `<tr><td>${esc(e.date||'')}</td><td>${e.type==='transfer'?'ট্রান্সফার':e.type==='expense'?'খরচ':'বিক্রি'}</td><td>${fn?esc(fn)+' → ':''}${esc(tn)}</td><td>${e.channel==='upi'?'UPI':'নগদ'}</td><td class="${valClass()}">${fmtMoney(e.amount)}</td><td>${esc(e.note||'')}</td><td><button class="rsg-btn" onclick="delBoardEntry(${i})">✕</button></td></tr>`;
   }).join('')||'<tr><td colspan="7" class="hint">খালি</td></tr>';
 }
-window.delBoardEntry=i=>requestSafeDelete('বোর্ড এন্ট্রি',()=>{boardState.entries.splice(i,1);writeJSON(KEYS.board,boardState);scheduleCloudPush();renderBoard()});
-window.editProfit=()=>{if(boardState.privacyLocked||boardState.blurLocked){toast('লক খুলুন');return}const v=prompt('মাসের নিট লাভ (₹):',boardState.monthProfit);if(v===null)return;boardState.monthProfit=Number(v)||0;writeJSON(KEYS.board,boardState);scheduleCloudPush();renderBoard()};
+window.delBoardEntry=i=>requestSafeDelete('বোর্ড এন্ট্রি',()=>{boardState.entries.splice(i,1);writeJSON(KEYS.board,boardState);renderBoard()});
+window.editProfit=()=>{if(boardState.privacyLocked||boardState.blurLocked){toast('লক খুলুন');return}const v=prompt('মাসের নিট লাভ (₹):',boardState.monthProfit);if(v===null)return;boardState.monthProfit=Number(v)||0;writeJSON(KEYS.board,boardState);renderBoard()};
 function openEntryModal(type='transfer',fromAcc='c1'){
   const opts=getAccountOptionsHTML();$('#rsgFromAcc').innerHTML=opts;$('#rsgToAcc').innerHTML=opts;
   $('#rsgEntryType').value=type;$('#rsgFromAcc').value=fromAcc;$('#rsgToAcc').value='wallet';
@@ -1146,16 +1053,17 @@ $('#rsgSaveEntry').onclick=()=>{
   if(amt<=0){toast('টাকা দিন');return}
   if(type==='transfer'){adjustAccount(fromAcc,-amt,ch);adjustAccount(toAcc,amt,ch)}else adjustAccount(toAcc,amt,ch);
   boardState.entries.unshift({type,from:type==='transfer'?fromAcc:'',to:toAcc,channel:ch,amount:amt,note,date});
-  writeJSON(KEYS.board,boardState);scheduleCloudPush();$('#rsgEntryModal').classList.remove('open');renderBoard();toast('সেভ হয়েছে');
+  writeJSON(KEYS.board,boardState);$('#rsgEntryModal').classList.remove('open');renderBoard();toast('সেভ হয়েছে');
 };
 
-/* Stock */
 function pushToOnlineStock(item){
-  if(Number(item.qty||0)<=0){onlineList=onlineList.filter(x=>x.id!==item.id);writeJSON(KEYS.online,onlineList);syncToFirebase({id:'online_'+item.id,mode:'online_stock',title:item.name,outOfStock:true,createdAt:new Date().toISOString()},null);return}
+  if(Number(item.qty||0)<=0){onlineList=onlineList.filter(x=>x.id!==item.id);writeJSON(KEYS.online,onlineList);return}
   const entry={id:item.id,name:item.name,code:item.code||'',category:item.category||'',image:item.image||'',holdDays:3,updatedAt:new Date().toISOString()};
   const idx=onlineList.findIndex(x=>x.id===entry.id);if(idx>=0)onlineList[idx]=entry;else onlineList.unshift(entry);
   writeJSON(KEYS.online,onlineList);
-  syncToFirebase({id:'online_'+item.id,shop:state.brand.memoName,mode:'online_stock',title:item.name,code:item.code||'',imageData:item.image||'',outOfStock:false,createdAt:new Date().toISOString()},null);
+  if(window.rsgPushToSecondApp){
+    window.rsgPushToSecondApp({id:'online_'+item.id,mode:'online_stock',title:item.name,caption:item.code||'',imageDataUrl:item.image||'',outOfStock:false,shopName:state.brand.memoName}).catch(()=>{});
+  }
 }
 $('#toggleBuyPriceBtn').onclick=()=>{showBuyPrice=!showBuyPrice;renderStock()};
 $('#saveStockBtn').onclick=()=>{
@@ -1180,48 +1088,23 @@ function renderStock(){
 }
 window.editStock=id=>{const it=stockList.find(x=>x.id===id);if(!it)return;editStockId=id;$('#stName').value=it.name;$('#stCategory').value=it.category||categories[0];$('#stCounter').value=it.counter;$('#stBuy').value=it.buy;$('#stSell').value=it.sell;$('#stQty').value=it.qty;$('#stCode').value=it.code;selectPage('স্টক এন্ট্রি')};
 window.bumpStock=(id,d)=>{const it=stockList.find(x=>x.id===id);if(!it)return;it.qty=Math.max(0,Number(it.qty||0)+d);writeJSON(KEYS.stock,stockList);pushToOnlineStock(it);renderStock()};
-window.delStock=id=>{const it=stockList.find(x=>x.id===id);requestSafeDelete(it?.name||'স্টক',()=>{stockList=stockList.filter(x=>x.id!==id);onlineList=onlineList.filter(x=>x.id!==id);writeJSON(KEYS.stock,stockList);writeJSON(KEYS.online,onlineList);scheduleCloudPush();renderStock()})};
+window.delStock=id=>{const it=stockList.find(x=>x.id===id);requestSafeDelete(it?.name||'স্টক',()=>{stockList=stockList.filter(x=>x.id!==id);onlineList=onlineList.filter(x=>x.id!==id);writeJSON(KEYS.stock,stockList);writeJSON(KEYS.online,onlineList);renderStock()})};
 $('#pushAllOnlineBtn').onclick=()=>{stockList.forEach(pushToOnlineStock);renderOnlineStock();toast('সিঙ্ক হয়েছে')};
 
-/* Radium */
 function calcRadArea(){const sqIn=Math.round((Number($('#radW').value||0)*12)*(Number($('#radH').value||0)*12));$('#radAreaPreview').textContent=`মোট: ${sqIn} sq.in`;return sqIn}
 $('#radW').oninput=calcRadArea;$('#radH').oninput=calcRadArea;
-$('#saveRadBtn').onclick=()=>{const name=$('#radName').value.trim();if(!name){toast('নাম দিন');return}const sqIn=calcRadArea(),buyRate=Number($('#radBuy').value||1.5),sellRate=Number($('#radSell').value||3.5),f=$('#radFile').files[0];const save=(img)=>{radList.unshift({id:'r_'+Date.now(),name,sqIn,buyRate,sellRate,image:img||''});$('#radFile').value='';writeJSON(KEYS.radium,radList);scheduleCloudPush();renderRadium();toast('সেভ হয়েছে')};if(f)readImage(f,save,700,.75);else save(null)};
+$('#saveRadBtn').onclick=()=>{const name=$('#radName').value.trim();if(!name){toast('নাম দিন');return}const sqIn=calcRadArea(),buyRate=Number($('#radBuy').value||1.5),sellRate=Number($('#radSell').value||3.5),f=$('#radFile').files[0];const save=(img)=>{radList.unshift({id:'r_'+Date.now(),name,sqIn,buyRate,sellRate,image:img||''});$('#radFile').value='';writeJSON(KEYS.radium,radList);renderRadium();toast('সেভ হয়েছে')};if(f)readImage(f,save,700,.75);else save(null)};
 function renderRadium(){calcRadArea();$('#radStockGrid').innerHTML=radList.map(r=>`<div class="stock-card">${r.image?`<img src="${r.image}" alt="">`:'<div style="height:112px;display:grid;place-items:center;background:#e0e7ff;font-size:30px">🧻</div>'}<div class="stock-body"><b>${esc(r.name)}</b><div class="hint">${r.sqIn} sq.in • ₹${r.sellRate||3.5}</div><div class="stock-ops"><button style="background:#fee2e2;color:#b91c1c" onclick="delRad('${r.id}')">✕</button></div></div></div>`).join('')}
-window.delRad=id=>{const r=radList.find(x=>x.id===id);requestSafeDelete(r?.name||'রেডিয়াম',()=>{radList=radList.filter(x=>x.id!==id);writeJSON(KEYS.radium,radList);scheduleCloudPush();renderRadium()})};
+window.delRad=id=>{const r=radList.find(x=>x.id===id);requestSafeDelete(r?.name||'রেডিয়াম',()=>{radList=radList.filter(x=>x.id!==id);writeJSON(KEYS.radium,radList);renderRadium()})};
 
-/* Billing */
-window.setMobileBillView=v=>{
-  const w=$('#billGridWrap');
-  w.classList.remove('m-memo','m-cat','m-ctrl');
-  w.classList.add('m-'+v);
-  $('#mTabMemo').classList.toggle('active',v==='memo');
-  $('#mTabCat').classList.toggle('active',v==='cat');
-  $('#mTabCtrl').classList.toggle('active',v==='ctrl');
-};
-window.setBillTab=t=>{
-  $('#billTabNormal').classList.toggle('active',t==='normal');
-  $('#billTabRadium').classList.toggle('active',t==='radium');
-  $('#billNormalWrap').style.display=t==='normal'?'block':'none';
-  $('#billRadiumWrap').style.display=t==='radium'?'block':'none';
-};
+window.setMobileBillView=v=>{const w=$('#billGridWrap');w.classList.remove('m-memo','m-cat','m-ctrl');w.classList.add('m-'+v);$('#mTabMemo').classList.toggle('active',v==='memo');$('#mTabCat').classList.toggle('active',v==='cat');$('#mTabCtrl').classList.toggle('active',v==='ctrl')};
+window.setBillTab=t=>{$('#billTabNormal').classList.toggle('active',t==='normal');$('#billTabRadium').classList.toggle('active',t==='radium');$('#billNormalWrap').style.display=t==='normal'?'block':'none';$('#billRadiumWrap').style.display=t==='radium'?'block':'none'};
 $('#billPlateFile').onchange=e=>readImage(e.target.files[0],d=>{billPlateImage=d;$('#billPlatePreview').innerHTML=`<img src="${d}" style="max-height:70px;border-radius:8px;border:1px solid #cbd5e1">`},600,.72);
 $('#billCust').oninput=()=>{$('#billLiveCust').textContent='কাস্টমার / গাড়ি: '+($('#billCust').value.trim()||'—')};
 
 let paidTouched=false;
-function computeBillNet(){
-  const sub=Math.round(billCart.reduce((s,c)=>s+c.qty*c.rate,0));
-  const disc=Number($('#billDisc').value||0),labor=Number($('#billLabor').value||0);
-  return Math.max(0,sub-disc+labor);
-}
-function syncAutoPaid(){
-  const net=computeBillNet();
-  const mode=$('#billPayMode').value;
-  if(!paidTouched){
-    if(mode==='split'){$('#billPaidCash').value=net;$('#billPaidUpi').value=0}
-    else $('#billPaid').value=net;
-  }
-}
+function computeBillNet(){const sub=Math.round(billCart.reduce((s,c)=>s+c.qty*c.rate,0));const disc=Number($('#billDisc').value||0),labor=Number($('#billLabor').value||0);return Math.max(0,sub-disc+labor)}
+function syncAutoPaid(){const net=computeBillNet();const mode=$('#billPayMode').value;if(!paidTouched){if(mode==='split'){$('#billPaidCash').value=net;$('#billPaidUpi').value=0}else $('#billPaid').value=net}}
 function renderBilling(){
   const q=($('#billSearch').value||'').toLowerCase();
   const list=stockList.filter(x=>!q||(x.name||'').toLowerCase().includes(q)||(x.code||'').toLowerCase().includes(q));
@@ -1229,29 +1112,19 @@ function renderBilling(){
   $('#billRadSelect').innerHTML=radList.map(r=>`<option value="${r.id}">${esc(r.name)} (${r.sqIn} sq.in)</option>`).join('');
   renderBillMemo();renderBillHistory();
 }
-$('#addRadToBillBtn').onclick=()=>{
-  const id=$('#billRadSelect').value,r=radList.find(x=>x.id===id);if(!r){toast('রোল নেই');return}
-  const w=Number($('#billRadW').value||0),h=Number($('#billRadH').value||0),rate=Number($('#billRadRate').value||r.sellRate||3.5),area=Math.round(w*h);
-  if(area<=0){toast('সাইজ দিন');return}
-  billCart.push({name:`রেডিয়াম: ${r.name} (${w}x${h}")`,qty:area,rate,radId:r.id,counter:'c1',isRadium:true});
-  paidTouched=false;renderBillMemo();
-};
+$('#addRadToBillBtn').onclick=()=>{const id=$('#billRadSelect').value,r=radList.find(x=>x.id===id);if(!r){toast('রোল নেই');return}const w=Number($('#billRadW').value||0),h=Number($('#billRadH').value||0),rate=Number($('#billRadRate').value||r.sellRate||3.5),area=Math.round(w*h);if(area<=0){toast('সাইজ দিন');return}billCart.push({name:`রেডিয়াম: ${r.name} (${w}x${h}")`,qty:area,rate,radId:r.id,counter:'c1',isRadium:true});paidTouched=false;renderBillMemo()};
 window.addStockToBill=id=>{const it=stockList.find(x=>x.id===id);if(!it)return;const ex=billCart.find(c=>c.stockId===id);if(ex)ex.qty+=1;else billCart.push({name:it.name,qty:1,rate:Number(it.sell||0),stockId:it.id,counter:it.counter||'c1'});paidTouched=false;renderBillMemo()};
 function renderBillMemo(){
   $('#billLiveNo').textContent='বিল নং: #'+(billHistory.length+101);
   $('#billLiveDate').textContent='তারিখ: '+isoToday();
   $('#billItemsBody').innerHTML=billCart.map((c,i)=>`<tr><td>${esc(c.name)}</td><td>${c.qty}</td><td>${c.rate}</td><td>${Math.round(c.qty*c.rate)}</td><td><button onclick="remBillItem(${i})">✕</button></td></tr>`).join('');
   syncAutoPaid();
-  const net=computeBillNet();
-  const mode=$('#billPayMode').value;
+  const net=computeBillNet(),mode=$('#billPayMode').value;
   const paid=mode==='split'?(Number($('#billPaidCash').value||0)+Number($('#billPaidUpi').value||0)):Number($('#billPaid').value||0);
-  const due=Math.max(0,net-paid);
-  const isPaid=net>0&&due===0;
+  const due=Math.max(0,net-paid),isPaid=net>0&&due===0;
   $('#billSummaryText').textContent=`মোট ₹${net} • জমা ₹${paid} • বাকি ₹${due}`;
   $('#billStatusBadge').textContent=isPaid?'PAID':'DUE';
-  const wm=$('#memoWatermark');
-  wm.textContent=isPaid?'PAID':'DUE';
-  wm.className='memo-stamp '+(isPaid?'paid':'due');
+  const wm=$('#memoWatermark');wm.textContent=isPaid?'PAID':'DUE';wm.className='memo-stamp '+(isPaid?'paid':'due');
 }
 window.remBillItem=i=>{billCart.splice(i,1);paidTouched=false;renderBillMemo()};
 $('#billPayMode').onchange=e=>{const sp=e.target.value==='split';$('#billSplitWrap').style.display=sp?'block':'none';$('#billSinglePaidWrap').style.display=sp?'none':'block';paidTouched=false;renderBillMemo()};
@@ -1267,8 +1140,7 @@ $('#saveBillBtn').onclick=()=>{
   const mode=$('#billPayMode').value,cust=$('#billCust').value.trim()||'কাস্টমার';
   const paidCash=mode==='split'?Number($('#billPaidCash').value||0):(mode==='cash'?Number($('#billPaid').value||0):0);
   const paidUpi=mode==='split'?Number($('#billPaidUpi').value||0):(mode==='upi'?Number($('#billPaid').value||0):0);
-  const paid=paidCash+paidUpi,due=Math.max(0,net-paid);
-  const perCounter={};
+  const paid=paidCash+paidUpi,due=Math.max(0,net-paid),perCounter={};
   billCart.forEach(c=>{
     if(c.isRadium&&c.radId){const r=radList.find(x=>x.id===c.radId);if(r)r.sqIn=Math.max(0,r.sqIn-c.qty)}
     else{const s=stockList.find(x=>x.id===c.stockId);if(s){s.qty=Math.max(0,s.qty-c.qty);pushToOnlineStock(s)}}
@@ -1279,60 +1151,27 @@ $('#saveBillBtn').onclick=()=>{
   Object.entries(perCounter).forEach(([cid,amt])=>{const ratio=amt/totalItems,cCash=Math.round(paidCash*ratio),cUpi=Math.round(paidUpi*ratio);if(boardState.counters[cid]){boardState.counters[cid].cash+=cCash;boardState.counters[cid].upi+=cUpi;if(cCash>0)boardState.entries.unshift({type:'sale',to:cid,channel:'cash',amount:cCash,note:`বিল: ${cust}`,date:isoToday()});if(cUpi>0)boardState.entries.unshift({type:'sale',to:cid,channel:'upi',amount:cUpi,note:`বিল: ${cust}`,date:isoToday()})}});
   writeJSON(KEYS.board,boardState);
   billHistory.unshift({id:'B'+(billHistory.length+101),cust,items:structuredClone(billCart),disc,labor,net,paid,due,mode,counterKey:Object.keys(perCounter)[0]||'c1',plate:billPlateImage,date:isoToday()});
-  writeJSON(KEYS.bills,billHistory);scheduleCloudPush();
+  writeJSON(KEYS.bills,billHistory);
   $('#clearBillBtn').click();renderBilling();toast('বিল সেভ হয়েছে');
 };
-function renderBillHistory(){
-  $('#billHistoryList').innerHTML=billHistory.slice(0,24).map((b,i)=>`<div class="carbon-card" onclick="openBillDetail(${i})"><div class="carbon-top"><span>#${esc(b.id)}</span><span class="badge ${b.due===0?'green':''}">${b.due===0?'PAID':'DUE'}</span></div><div class="hint">${esc(b.date)} • ${esc(b.cust)}</div><div class="carbon-amt">₹${b.net}</div></div>`).join('')||'<div class="hint">কোনো কার্বন কপি নেই</div>';
-}
+function renderBillHistory(){$('#billHistoryList').innerHTML=billHistory.slice(0,24).map((b,i)=>`<div class="carbon-card" onclick="openBillDetail(${i})"><div class="carbon-top"><span>#${esc(b.id)}</span><span class="badge ${b.due===0?'green':''}">${b.due===0?'PAID':'DUE'}</span></div><div class="hint">${esc(b.date)} • ${esc(b.cust)}</div><div class="carbon-amt">₹${b.net}</div></div>`).join('')||'<div class="hint">কোনো কার্বন কপি নেই</div>'}
 window.openBillDetail=i=>{
-  const b=billHistory[i];if(!b)return;
-  activeBillIndex=i;
-  $('#bdTitle').textContent=`কার্বন কপি #${b.id}`;
-  $('#bdMeta').textContent=`${b.date} • ${b.cust} • মোট ₹${b.net} • বাকি ₹${b.due}`;
+  const b=billHistory[i];if(!b)return;activeBillIndex=i;
+  $('#bdTitle').textContent=`কার্বন কপি #${b.id}`;$('#bdMeta').textContent=`${b.date} • ${b.cust} • মোট ₹${b.net} • বাকি ₹${b.due}`;
   $('#bdDisc').value=b.disc||0;$('#bdPaid').value=b.paid||0;
   const items=Array.isArray(b.items)?b.items:[];
   $('#bdItemsBody').innerHTML=items.map((it,idx)=>`<tr><td>${esc(it.name)}</td><td>${it.qty}</td><td>${it.rate}</td><td><input type="number" min="0" max="${it.qty}" value="0" data-ret-idx="${idx}" style="width:68px"></td></tr>`).join('')||'<tr><td colspan="4" class="hint">আইটেম লগ নেই</td></tr>';
   openModal('billDetailModal');
 };
 $('#bdReturnBtn').onclick=()=>{
-  const b=billHistory[activeBillIndex];if(!b||!Array.isArray(b.items))return;
-  let returnedAmt=0;
-  $$('#bdItemsBody input[data-ret-idx]').forEach(inp=>{
-    const idx=Number(inp.dataset.retIdx),qty=Math.min(b.items[idx].qty,Math.max(0,Number(inp.value||0)));
-    if(qty>0){
-      const it=b.items[idx];
-      returnedAmt+=qty*Number(it.rate||0);
-      if(it.isRadium&&it.radId){const r=radList.find(x=>x.id===it.radId);if(r)r.sqIn+=qty}
-      else if(it.stockId){const s=stockList.find(x=>x.id===it.stockId);if(s){s.qty+=qty;pushToOnlineStock(s)}}
-      it.qty-=qty;
-    }
-  });
-  b.items=b.items.filter(x=>x.qty>0);
-  b.net=Math.max(0,Math.round(b.items.reduce((s,x)=>s+x.qty*x.rate,0)-(b.disc||0)+(b.labor||0)));
-  b.paid=Math.max(0,Number(b.paid||0)-returnedAmt);
-  b.due=Math.max(0,b.net-b.paid);
-  if(returnedAmt>0){
-    const ck=b.counterKey||'c1';
-    adjustAccount(ck,-returnedAmt,b.mode==='upi'?'upi':'cash');
-    boardState.entries.unshift({type:'expense',from:ck,to:ck,channel:b.mode==='upi'?'upi':'cash',amount:returnedAmt,note:`রিটার্ন #${b.id}`,date:isoToday()});
-    writeJSON(KEYS.board,boardState);
-  }
-  writeJSON(KEYS.stock,stockList);writeJSON(KEYS.radium,radList);writeJSON(KEYS.bills,billHistory);scheduleCloudPush();
-  closeModal('billDetailModal');renderBilling();toast(`রিটার্ন ₹${returnedAmt} সমন্বয় হয়েছে`);
+  const b=billHistory[activeBillIndex];if(!b||!Array.isArray(b.items))return;let returnedAmt=0;
+  $$('#bdItemsBody input[data-ret-idx]').forEach(inp=>{const idx=Number(inp.dataset.retIdx),qty=Math.min(b.items[idx].qty,Math.max(0,Number(inp.value||0)));if(qty>0){const it=b.items[idx];returnedAmt+=qty*Number(it.rate||0);if(it.isRadium&&it.radId){const r=radList.find(x=>x.id===it.radId);if(r)r.sqIn+=qty}else if(it.stockId){const s=stockList.find(x=>x.id===it.stockId);if(s){s.qty+=qty;pushToOnlineStock(s)}}it.qty-=qty}});
+  b.items=b.items.filter(x=>x.qty>0);b.net=Math.max(0,Math.round(b.items.reduce((s,x)=>s+x.qty*x.rate,0)-(b.disc||0)+(b.labor||0)));b.paid=Math.max(0,Number(b.paid||0)-returnedAmt);b.due=Math.max(0,b.net-b.paid);
+  if(returnedAmt>0){const ck=b.counterKey||'c1';adjustAccount(ck,-returnedAmt,b.mode==='upi'?'upi':'cash');boardState.entries.unshift({type:'expense',from:ck,to:ck,channel:b.mode==='upi'?'upi':'cash',amount:returnedAmt,note:`রিটার্ন #${b.id}`,date:isoToday()});writeJSON(KEYS.board,boardState)}
+  writeJSON(KEYS.stock,stockList);writeJSON(KEYS.radium,radList);writeJSON(KEYS.bills,billHistory);closeModal('billDetailModal');renderBilling();toast(`রিটার্ন ₹${returnedAmt} সমন্বয় হয়েছে`);
 };
-$('#bdSaveEditBtn').onclick=()=>{
-  const b=billHistory[activeBillIndex];if(!b)return;
-  b.disc=Number($('#bdDisc').value||0);
-  b.paid=Number($('#bdPaid').value||0);
-  const sub=Array.isArray(b.items)?b.items.reduce((s,x)=>s+x.qty*x.rate,0):b.net;
-  b.net=Math.max(0,Math.round(sub-b.disc+(b.labor||0)));
-  b.due=Math.max(0,b.net-b.paid);
-  writeJSON(KEYS.bills,billHistory);scheduleCloudPush();
-  closeModal('billDetailModal');renderBilling();toast('বিল এডিট সেভ হয়েছে');
-};
+$('#bdSaveEditBtn').onclick=()=>{const b=billHistory[activeBillIndex];if(!b)return;b.disc=Number($('#bdDisc').value||0);b.paid=Number($('#bdPaid').value||0);const sub=Array.isArray(b.items)?b.items.reduce((s,x)=>s+x.qty*x.rate,0):b.net;b.net=Math.max(0,Math.round(sub-b.disc+(b.labor||0)));b.due=Math.max(0,b.net-b.paid);writeJSON(KEYS.bills,billHistory);closeModal('billDetailModal');renderBilling();toast('বিল এডিট সেভ হয়েছে')};
 
-/* Barcode Scan */
 function stopBillCam(){if(billCamStream){billCamStream.getTracks().forEach(t=>t.stop());billCamStream=null}$('#billCamBox').classList.remove('open')}
 $('#billCamStopBtn').onclick=stopBillCam;
 $('#billScanBtn').onclick=async()=>{
@@ -1340,25 +1179,15 @@ $('#billScanBtn').onclick=async()=>{
     billCamStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
     $('#billCamVideo').srcObject=billCamStream;$('#billCamBox').classList.add('open');
     if('BarcodeDetector' in window){
-      const det=new BarcodeDetector();
-      let busy=false;
+      const det=new BarcodeDetector();let busy=false;
       const loop=setInterval(async()=>{
         if(!billCamStream){clearInterval(loop);return}
         if(busy)return;busy=true;
-        try{
-          const res=await det.detect($('#billCamVideo'));
-          if(res.length){
-            const code=res[0].rawValue.trim().toLowerCase();
-            const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);
-            if(hit){addStockToBill(hit.id);toast('স্ক্যান ও অ্যাড: '+hit.name);stopBillCam();clearInterval(loop)}
-          }
-        }catch(_){}
+        try{const res=await det.detect($('#billCamVideo'));if(res.length){const code=res[0].rawValue.trim().toLowerCase();const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);if(hit){addStockToBill(hit.id);toast('স্ক্যান ও অ্যাড: '+hit.name);stopBillCam();clearInterval(loop)}}}catch(_){}
         busy=false;
       },420);
-    }else{
-      toast('এই ব্রাউজারে অটো-ডিটেক্টর নেই; সার্চ বক্সে কোড দিন');
-    }
-  }catch(_){$('#billSearch').focus();toast('ক্যামেরা অনুপলব্ধ; কোড লিখে Enter দিন')}
+    }else toast('সার্চ বক্সে কোড দিন');
+  }catch(_){$('#billSearch').focus();toast('ক্যামেরা অনুপলব্ধ')}
 };
 $('#billGalleryBtn').onclick=()=>$('#billGalleryScan').click();
 $('#billGalleryScan').onchange=async e=>{const f=e.target.files[0];if(!f)return;if('BarcodeDetector' in window){try{const bmp=await createImageBitmap(f);const res=await new BarcodeDetector().detect(bmp);if(res.length){const code=res[0].rawValue.trim().toLowerCase();const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);if(hit){addStockToBill(hit.id);toast('যোগ: '+hit.name)}}}catch(_){toast('পড়া যায়নি')}}}
@@ -1367,12 +1196,10 @@ function renderBarcodes(){const sz=$('#bcSizeSelect').value;$('#barcodeSheet').i
 $('#bcSizeSelect').onchange=renderBarcodes;
 $('#printBarcodeBtn').onclick=()=>{document.body.classList.add('printing-barcode');window.print()};
 
-/* Online Stock */
 function renderOnlineStock(){$('#onlineStockGrid').innerHTML=onlineList.length?onlineList.map(o=>`<div class="stock-card">${o.image?`<img src="${o.image}" alt="">`:'<div style="height:112px;display:grid;place-items:center;background:#eef2ff">🌐</div>'}<div class="stock-body"><b>${esc(o.name)}</b><span class="badge green">LIVE</span><div class="hint">${esc(o.code||'')}</div></div></div>`).join(''):'<div class="hint">খালি</div>'}
 $('#syncOnlineNowBtn').onclick=()=>{stockList.forEach(pushToOnlineStock);renderOnlineStock();toast('সিঙ্ক সম্পন্ন')};
-$('#clearOnlineBtn').onclick=()=>requestSafeDelete('সব অনলাইন স্টক',()=>{onlineList=[];writeJSON(KEYS.online,onlineList);scheduleCloudPush();renderOnlineStock()});
+$('#clearOnlineBtn').onclick=()=>requestSafeDelete('সব অনলাইন স্টক',()=>{onlineList=[];writeJSON(KEYS.online,onlineList);renderOnlineStock()});
 
-/* Ledger */
 $('#saveLedgerBtn').onclick=()=>{
   const name=$('#ldName').value.trim(),phone=$('#ldPhone').value.trim(),shop=$('#ldShop').value.trim(),due=Number($('#ldDue').value||0),f=$('#ldFile').files[0];
   if(!name||due<=0){toast('নাম ও বিল দিন');return}
@@ -1380,7 +1207,7 @@ $('#saveLedgerBtn').onclick=()=>{
     if(editLedgerIndex>=0&&ledgerList[editLedgerIndex]){const prev=ledgerList[editLedgerIndex];ledgerList[editLedgerIndex]={...prev,name,phone,shop,due,image:img||prev.image||''};editLedgerIndex=-1;$('#saveLedgerBtn').textContent='মহাজন বিল যোগ'}
     else ledgerList.unshift({id:Date.now(),name,phone,shop,due,paid:0,image:img||'',date:isoToday()});
     $('#ldName').value='';$('#ldPhone').value='';$('#ldShop').value='';$('#ldDue').value='';$('#ldFile').value='';
-    writeJSON(KEYS.ledger,ledgerList);scheduleCloudPush();renderLedger();toast('সেভ হয়েছে');
+    writeJSON(KEYS.ledger,ledgerList);renderLedger();toast('সেভ হয়েছে');
   };
   if(f)readImage(f,save,500,.7);else save(null);
 };
@@ -1391,17 +1218,16 @@ function renderLedger(){
   $('#ledgerList').innerHTML=ledgerList.map((x,i)=>`<div class="ledger-card">${x.image?`<img src="${x.image}" alt="">`:'<div style="height:100px;display:grid;place-items:center;background:#e0e7ff;font-size:32px">🏪</div>'}<div class="ledger-card-body"><b>${esc(x.name)}</b><div class="hint">${esc(x.phone||'-')} • ${esc(x.shop||'-')}</div><div style="font-size:13px;font-weight:700;color:#b91c1c">বাকি: ₹${x.due}</div><div class="ledger-card-actions"><button class="rsg-btn ok" onclick="payMahajan(${i})">পে</button><button class="rsg-btn warn" onclick="editLedger(${i})">✏️</button><button class="rsg-btn danger" onclick="delLedger(${i})">🗑</button></div></div></div>`).join('')||'<div class="hint">খালি</div>';
 }
 window.editLedger=i=>{const x=ledgerList[i];if(!x)return;editLedgerIndex=i;$('#ldName').value=x.name||'';$('#ldPhone').value=x.phone||'';$('#ldShop').value=x.shop||'';$('#ldDue').value=x.due||0;$('#saveLedgerBtn').textContent='আপডেট'};
-window.payMahajan=i=>{const x=ledgerList[i];if(!x)return;const pay=Number(prompt(`পেমেন্ট (বাকি ₹${x.due}):`,x.due)??0);if(pay<=0)return;const from=prompt('অ্যাকাউন্ট (c1..c5, wallet, mainBank):','wallet')||'wallet';adjustAccount(from,-pay,'cash');x.due=Math.max(0,x.due-pay);x.paid=(x.paid||0)+pay;boardState.entries.unshift({type:'expense',from,to:from,channel:'cash',amount:pay,note:`মহাজন: ${x.name}`,date:isoToday()});writeJSON(KEYS.board,boardState);writeJSON(KEYS.ledger,ledgerList);scheduleCloudPush();renderLedger()};
-window.delLedger=i=>{const x=ledgerList[i];if(!x)return;requestSafeDelete(x.name||'মহাজন খাতা',()=>{ledgerList.splice(i,1);writeJSON(KEYS.ledger,ledgerList);scheduleCloudPush();renderLedger()})};
+window.payMahajan=i=>{const x=ledgerList[i];if(!x)return;const pay=Number(prompt(`পেমেন্ট (বাকি ₹${x.due}):`,x.due)??0);if(pay<=0)return;const from=prompt('অ্যাকাউন্ট (c1..c5, wallet, mainBank):','wallet')||'wallet';adjustAccount(from,-pay,'cash');x.due=Math.max(0,x.due-pay);x.paid=(x.paid||0)+pay;boardState.entries.unshift({type:'expense',from,to:from,channel:'cash',amount:pay,note:`মহাজন: ${x.name}`,date:isoToday()});writeJSON(KEYS.board,boardState);writeJSON(KEYS.ledger,ledgerList);renderLedger()};
+window.delLedger=i=>{const x=ledgerList[i];if(!x)return;requestSafeDelete(x.name||'মহাজন খাতা',()=>{ledgerList.splice(i,1);writeJSON(KEYS.ledger,ledgerList);renderLedger()})};
 
-/* Expenses */
 const SHOP_EXP_OPTS=['বাইক স্টিকার মেশিন','চাবি কাটিং মেশিন','জেরক্স / প্রিন্ট মেশিন','লেমিনেশন মেশিন','পাঞ্চিং নাম্বার প্লেট','চা / নাস্তা','বিদ্যুৎ বিল','দোকান ভাড়া','অন্যান্য'];
 const HOME_QUICK_CHIPS=['বাজার','রেশন','ওষুধ','বিদ্যুৎ বিল','গ্যাস','যাতায়াত','স্কুল/টিউশন'];
-$('#editFamilyNamesBtn').onclick=()=>{const n=prompt('৪ জনের নাম:',familyNames.join(', '));if(!n)return;familyNames=n.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);while(familyNames.length<4)familyNames.push('সদস্য '+(familyNames.length+1));writeJSON(KEYS.family,familyNames);scheduleCloudPush();renderExpense()};
+$('#editFamilyNamesBtn').onclick=()=>{const n=prompt('৪ জনের নাম:',familyNames.join(', '));if(!n)return;familyNames=n.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);while(familyNames.length<4)familyNames.push('সদস্য '+(familyNames.length+1));writeJSON(KEYS.family,familyNames);renderExpense()};
 $('#saveExpBtn').onclick=()=>{
   const note=$('#expNote').value.trim(),amt=Number($('#expAmt').value||0),who=$('#expWho').value,acc=$('#expAccount').value||'wallet',f=$('#expFile').files[0];
   if(!note||amt<=0){toast('বিবরণ ও টাকা দিন');return}
-  const save=(img)=>{adjustAccount(acc,-amt,'cash');boardState.entries.unshift({type:'expense',from:acc,to:acc,channel:'cash',amount:amt,note:`${currentExpenseType}: ${note} (${who})`,date:isoToday()});writeJSON(KEYS.board,boardState);expenseList.unshift({id:Date.now(),type:currentExpenseType,who,acc,note,amt,image:img||'',date:isoToday(),time:new Date().toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'})});$('#expNote').value='';$('#expAmt').value='';$('#expFile').value='';writeJSON(KEYS.expense,expenseList);scheduleCloudPush();renderExpense();toast('সেভ হয়েছে')};
+  const save=(img)=>{adjustAccount(acc,-amt,'cash');boardState.entries.unshift({type:'expense',from:acc,to:acc,channel:'cash',amount:amt,note:`${currentExpenseType}: ${note} (${who})`,date:isoToday()});writeJSON(KEYS.board,boardState);expenseList.unshift({id:Date.now(),type:currentExpenseType,who,acc,note,amt,image:img||'',date:isoToday(),time:new Date().toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'})});$('#expNote').value='';$('#expAmt').value='';$('#expFile').value='';writeJSON(KEYS.expense,expenseList);renderExpense();toast('সেভ হয়েছে')};
   if(f)readImage(f,save,500,.7);else save(null);
 };
 function renderExpense(){
@@ -1414,9 +1240,8 @@ function renderExpense(){
   $('#expSummaryGrid').innerHTML=[['আজ',rows.filter(x=>x.date===t).reduce((s,x)=>s+x.amt,0),'#059669'],['৭ দিন',rows.filter(x=>x.date>=w).reduce((s,x)=>s+x.amt,0),'#4f46e5'],['মাস',rows.filter(x=>(x.date||'').startsWith(m)).reduce((s,x)=>s+x.amt,0),'#d97706'],['মোট',rows.reduce((s,x)=>s+x.amt,0),'#dc2626']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${v.toLocaleString('en-IN')}</b></div>`).join('');
   $('#expList').innerHTML=rows.map(x=>`<div class="list-row">${x.image?`<img src="${x.image}" alt="">`:''}<div style="flex:1"><b>${esc(x.note)}</b> <span class="badge">${esc(x.who||'')}</span><div class="hint">₹${x.amt} • ${esc(x.date)}</div></div><button class="rsg-btn danger" onclick="delExpense(${x.id})">✕</button></div>`).join('')||'<div class="hint">খালি</div>';
 }
-window.delExpense=id=>{const x=expenseList.find(e=>e.id===id);requestSafeDelete(x?.note||'খরচ',()=>{expenseList=expenseList.filter(e=>e.id!==id);writeJSON(KEYS.expense,expenseList);scheduleCloudPush();renderExpense()})};
+window.delExpense=id=>{const x=expenseList.find(e=>e.id===id);requestSafeDelete(x?.note||'খরচ',()=>{expenseList=expenseList.filter(e=>e.id!==id);writeJSON(KEYS.expense,expenseList);renderExpense()})};
 
-/* Profit */
 function renderProfit(){
   syncStockVals();
   const totalSales=boardState.entries.filter(e=>e.type==='sale').reduce((s,e)=>s+Number(e.amount||0),0);
@@ -1426,28 +1251,36 @@ function renderProfit(){
   $('#profitBreakdown').innerHTML=`সংসার খরচ: <b>₹${homeExp.toLocaleString('en-IN')}</b> • মহাজন বকেয়া: <b>₹${ledgerList.reduce((s,x)=>s+Number(x.due||0),0).toLocaleString('en-IN')}</b>`;
 }
 
-/* RSG APP */
 $('#rsgCamOpenBtn').onclick=async()=>{try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('#rsgCamVideo').srcObject=camStream;$('#rsgCamBox').classList.add('open');$('#rsgCamSnapBtn').style.display='inline-block';$('#rsgCamCloseBtn').style.display='inline-block'}catch(_){toast('ক্যামেরা চালু হয়নি')}};
 $('#rsgCamCloseBtn').onclick=()=>{if(camStream)camStream.getTracks().forEach(t=>t.stop());$('#rsgCamBox').classList.remove('open');$('#rsgCamSnapBtn').style.display='none';$('#rsgCamCloseBtn').style.display='none'};
 $('#rsgCamSnapBtn').onclick=()=>{const v=$('#rsgCamVideo');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>{const f=new File([b],`rsg_cam_${Date.now()}.jpg`,{type:'image/jpeg'});const dt=new DataTransfer();dt.items.add(f);$('#rsgItemFile').files=dt.files;$('#rsgCamCloseBtn').click()},'image/jpeg',.82)};
-$('#rsgPublishBtn').onclick=async()=>{const mode=$('#rsgItemMode').value,title=$('#rsgItemTitle').value.trim(),caption=$('#rsgItemCaption').value.trim(),f=$('#rsgItemFile').files[0];if(!title&&!f){toast('শিরোনাম বা ছবি দিন');return}let imageData='';if(f)imageData=await new Promise(res=>readImage(f,res,960,.78));const item={id:'rsg_'+Date.now(),shop:state.brand.memoName,mode,title,caption,imageData,createdAt:new Date().toISOString()};feedItems.unshift(item);writeJSON(KEYS.feed,feedItems);if(bc)bc.postMessage({type:'FEED_SYNC',items:feedItems});const m=await syncToFirebase(item,f);renderFeedPreview();toast('পাবলিশ ('+m+')')};
+$('#rsgPublishBtn').onclick=async()=>{
+  const mode=$('#rsgItemMode').value,title=$('#rsgItemTitle').value.trim(),caption=$('#rsgItemCaption').value.trim(),f=$('#rsgItemFile').files[0];
+  if(!title&&!f){toast('শিরোনাম বা ছবি দিন');return}
+  let imageData='';if(f)imageData=await new Promise(res=>readImage(f,res,960,.78));
+  const item={id:'rsg_'+Date.now(),shop:state.brand.memoName,mode,title,caption,imageData,createdAt:new Date().toISOString()};
+  feedItems.unshift(item);writeJSON(KEYS.feed,feedItems);
+  if(window.rsgPushToSecondApp){
+    try{const res=await window.rsgPushToSecondApp({id:item.id,mode,title,caption,imageFile:f,imageDataUrl:imageData,shopName:state.brand.memoName});if(res?.imageUrl)item.imageUrl=res.imageUrl;writeJSON(KEYS.feed,feedItems);toast('দ্বিতীয় অ্যাপে পুশ হয়েছে')}
+    catch(_){toast('লোকাল সেভ হয়েছে')}
+  }else toast('লোকাল সেভ হয়েছে');
+  renderFeedPreview();
+};
 function renderFeedPreview(){$('#rsgFeedPreview').innerHTML=feedItems.slice(0,12).map(it=>`<div class="stock-card">${(it.imageUrl||it.imageData)?`<img src="${it.imageUrl||it.imageData}" alt="">`:''}<div class="stock-body"><b>${esc(it.title||'আইটেম')}</b><span class="badge">${esc(it.mode)}</span></div></div>`).join('')}
-$('#rsgPullFeedBtn').onclick=pullFirebaseFeed;
-$('#rsgFbCfgBtn').onclick=()=>{const cur=JSON.stringify(readJSON(KEYS.fbCfg,{apiKey:'',authDomain:'',projectId:'',storageBucket:'',databaseURL:'',appId:''}));const raw=prompt('Firebase JSON:',cur);if(!raw)return;try{writeJSON(KEYS.fbCfg,JSON.parse(raw));initFirebaseBridge();toast('সেভ হয়েছে')}catch(_){toast('JSON ভুল')}};
+$('#rsgPullFeedBtn').onclick=()=>window.__RSG_CLOUD__?.pullOnce?.();
+$('#rsgFbCfgBtn').onclick=()=>{const cur=JSON.stringify(readJSON(KEYS.fbCfg,{apiKey:'',authDomain:'',projectId:'',storageBucket:'',databaseURL:'',appId:''}));const raw=prompt('Firebase JSON:',cur);if(!raw)return;try{writeJSON(KEYS.fbCfg,JSON.parse(raw));toast('সেভ হয়েছে; পেজ রিলোড করুন')}catch(_){toast('JSON ভুল')}};
 
-/* Backup */
 function exportAll(){const payload={app:'RSG – Rocky Sticker Ghar',exportedAt:new Date().toISOString(),dashboard:state,dock:dockItems,board:boardState,stock:stockList,radium:radList,online:onlineList,ledger:ledgerList,expense:expenseList,bills:billHistory,feed:feedItems,cats:categories,family:familyNames,firebaseCfg:readJSON(KEYS.fbCfg,null)};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download=`RSG_Backup_${isoToday()}.json`;a.click();URL.revokeObjectURL(a.href)}
-function importAll(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{applyRemotePayload(JSON.parse(r.result),true)}catch(_){toast('ফাইল ভুল')}};r.readAsText(file,'UTF-8')}
+function importAll(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{window.applyRemotePayload(JSON.parse(r.result),true)}catch(_){toast('ফাইল ভুল')}};r.readAsText(file,'UTF-8')}
 $('#rsgExportBtn').onclick=exportAll;$('#rsgImportBtn').onclick=()=>$('#rsgImportInput').click();$('#rsgImportInput').onchange=e=>importAll(e.target.files[0]);
 
-/* Dock & Settings */
 function renderDockList(){$('#rsgDockList').innerHTML=dockItems.map((it,i)=>`<div class="rsg-dock-row"><span>${i+1}. ${esc(it.label)} → ${esc(it.page)}</span><button type="button" class="rsg-btn" onclick="delDock(${i})">✕</button></div>`).join('')}
-window.delDock=i=>{dockItems.splice(i,1);writeJSON(KEYS.dock,dockItems);scheduleCloudPush();renderDock();renderDockList()};
+window.delDock=i=>{dockItems.splice(i,1);writeJSON(KEYS.dock,dockItems);renderDock();renderDockList()};
 $('#rsgDockMgrBtn').onclick=()=>{renderDockList();$('#rsgDockModal').classList.add('open')};
 $('#rsgCloseDock').onclick=()=>$('#rsgDockModal').classList.remove('open');
 $('#rsgDoneDockBtn').onclick=()=>$('#rsgDockModal').classList.remove('open');
-$('#rsgAddDockBtn').onclick=()=>{const l=$('#rsgNewDockLabel').value.trim(),p=$('#rsgNewDockPage').value.trim()||l;if(!l)return;dockItems.push({page:p,label:l,icon:'board'});writeJSON(KEYS.dock,dockItems);scheduleCloudPush();renderDock();renderDockList();$('#rsgNewDockLabel').value='';$('#rsgNewDockPage').value=''};
-$('#rsgResetDockBtn').onclick=()=>{dockItems=structuredClone(DEFAULT_DOCK);writeJSON(KEYS.dock,dockItems);scheduleCloudPush();renderDock();renderDockList()};
+$('#rsgAddDockBtn').onclick=()=>{const l=$('#rsgNewDockLabel').value.trim(),p=$('#rsgNewDockPage').value.trim()||l;if(!l)return;dockItems.push({page:p,label:l,icon:'board'});writeJSON(KEYS.dock,dockItems);renderDock();renderDockList();$('#rsgNewDockLabel').value='';$('#rsgNewDockPage').value=''};
+$('#rsgResetDockBtn').onclick=()=>{dockItems=structuredClone(DEFAULT_DOCK);writeJSON(KEYS.dock,dockItems);renderDock();renderDockList()};
 
 function renderBrand(){
   const br=state.brand||defaultState.brand;
@@ -1462,14 +1295,9 @@ function renderBrand(){
 }
 function renderBanner(){const b=state.banner,el=$('#banner');$('#bannerTitle').textContent=b.title;$('#bannerSubtitle').textContent=b.subtitle;$('#bannerTagline').textContent=b.tagline;$('#bannerImage').src=b.image||'';el.classList.toggle('has-image',!!b.image);el.classList.toggle('no-image',!b.image);$('#bannerTitleInput').value=b.title;$('#bannerSubtitleInput').value=b.subtitle;$('#bannerTaglineInput').value=b.tagline;$('#bannerPreview').innerHTML=b.image?`<img src="${b.image}">`:'নমুনা'}
 function renderShortcuts(){const strip=$('#shortcutStrip');strip.innerHTML='';state.shortcuts.forEach(item=>{const card=document.createElement('article');card.className='shortcut-card';card.style.flexBasis=(item.size||state.design.tileWidth)+'px';card.style.minWidth=(item.size||state.design.tileWidth)+'px';card.style.height=(item.height||156)+'px';card.innerHTML=`<div class="shortcut-photo">${item.image?`<img src="${item.image}" alt="">`:esc(item.emoji||'🖼️')}</div><div class="shortcut-name">${esc(item.name)}</div>`;strip.append(card)})}
-function getEffectiveWallpaper(){
-  if(state.wallpaper)return state.wallpaper;
-  if(state.sceneryId){const sc=SCENERY_PRESETS.find(x=>x.id===state.sceneryId);if(sc)return sc.url}
-  return '';
-}
+function getEffectiveWallpaper(){if(state.wallpaper)return state.wallpaper;if(state.sceneryId){const sc=SCENERY_PRESETS.find(x=>x.id===state.sceneryId);if(sc)return sc.url}return ''}
 function renderDesign(){
-  const d=state.design,r=document.documentElement.style;
-  const wp=getEffectiveWallpaper();
+  const d=state.design,r=document.documentElement.style,wp=getEffectiveWallpaper();
   r.setProperty('--page',d.page);r.setProperty('--card',d.card);r.setProperty('--ink',d.text);r.setProperty('--brand',d.brand);
   r.setProperty('--accent',d.accent||'#4f46e5');r.setProperty('--icon-tint',d.icon||d.accent||'#4f46e5');
   r.setProperty('--dock',d.dock||'#0f172a');r.setProperty('--side',d.side||'#0f172a');r.setProperty('--line',d.line||'#cbd5e1');
@@ -1487,17 +1315,8 @@ function renderThemePresets(){
   $('#themePresets').innerHTML=THEME_PRESETS.map((t,i)=>`<button type="button" class="theme-preset ${state.themeName===t.name?'active':''}" onclick="applyThemePreset(${i})"><i style="background:${t.grad}"></i>${esc(t.name)}</button>`).join('');
   $('#sceneryPresets').innerHTML=SCENERY_PRESETS.map(sc=>`<button type="button" class="scenery-card ${!state.wallpaper&&state.sceneryId===sc.id?'active':''}" onclick="applySceneryPreset('${sc.id}')"><div class="scenery-thumb" style="background-image:url('${sc.url}')"></div><div class="scenery-label">${esc(sc.name)}</div></button>`).join('');
 }
-window.applyThemePreset=i=>{
-  const t=THEME_PRESETS[i];if(!t)return;
-  state.themeName=t.name;
-  state.design={...state.design,page:t.page,card:t.card,text:t.text,brand:t.brand,accent:t.accent,icon:t.icon,dock:t.dock,side:t.side,line:t.line};
-  persist();renderDesign();renderThemePresets();toast(`থিম সেভ: ${t.name}`);
-};
-window.applySceneryPreset=id=>{
-  const sc=SCENERY_PRESETS.find(x=>x.id===id);if(!sc)return;
-  state.wallpaper='';pendingWallpaperImage=null;state.sceneryId=id;
-  persist();renderDesign();renderThemePresets();toast(`সিনারি সেভ: ${sc.name}`);
-};
+window.applyThemePreset=i=>{const t=THEME_PRESETS[i];if(!t)return;state.themeName=t.name;state.design={...state.design,page:t.page,card:t.card,text:t.text,brand:t.brand,accent:t.accent,icon:t.icon,dock:t.dock,side:t.side,line:t.line};persist();renderDesign();renderThemePresets();toast(`থিম সেভ: ${t.name}`)};
+window.applySceneryPreset=id=>{const sc=SCENERY_PRESETS.find(x=>x.id===id);if(!sc)return;state.wallpaper='';pendingWallpaperImage=null;state.sceneryId=id;persist();renderDesign();renderThemePresets();toast(`সিনারি সেভ: ${sc.name}`)};
 function renderManager(){const box=$('#shortcutManager');box.innerHTML='';state.shortcuts.forEach(it=>{const row=document.createElement('div');row.className='manager-item';row.innerHTML=`<div class="manager-thumb">${it.image?`<img src="${it.image}">`:esc(it.emoji||'🖼️')}</div><div><div class="manager-name">${esc(it.name)}</div></div><div class="manager-controls"><button onclick="editShortcut('${it.id}')">✏️</button><button class="delete" onclick="delShortcut('${it.id}')">✕</button></div>`;box.append(row)})}
 function renderSettingsUI(){renderManager();renderBrand();renderBanner();renderDesign();renderThemePresets()}
 window.editShortcut=id=>{const item=state.shortcuts.find(x=>x.id===id);if(!item)return;$('#shortcutId').value=id;$('#shortcutName').value=item.name;$('#shortcutEmoji').value=item.emoji||'';pendingShortcutImage=item.image||null;$('#shortcutPreview').innerHTML=item.image?`<img src="${item.image}">`:'নমুনা';$('#deleteShortcut').style.display='inline-block';openModal('shortcutModal')};
@@ -1525,14 +1344,67 @@ $('#saveSettingsBanner').onclick=()=>{state.banner.title=$('#settingsBannerTitle
 
 if(bc)bc.onmessage=e=>{
   if(!e.data)return;
-  if(e.data.type==='MASTER_SYNC'&&e.data.payload)applyRemotePayload(e.data.payload,false);
+  if(e.data.type==='MASTER_SYNC'&&e.data.payload)window.applyRemotePayload(e.data.payload,false);
   if(e.data.type==='FEED_SYNC'&&Array.isArray(e.data.items)){feedItems=e.data.items;writeJSON(KEYS.feed,feedItems);renderFeedPreview()}
   if(e.data.type==='ONLINE_STOCK_SYNC'&&Array.isArray(e.data.items)){onlineList=e.data.items;writeJSON(KEYS.online,onlineList);renderOnlineStock()}
 };
 function updateClock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'})}
 updateClock();setInterval(updateClock,30000);
 function render(){renderDock('RSG Home');renderCatUI();renderBrand();renderBanner();renderShortcuts();renderDesign();renderManager();renderThemePresets();renderBoard();renderStock();renderRadium();renderBilling();renderBarcodes();renderOnlineStock();renderLedger();renderExpense();renderProfit();renderFeedPreview();ensureBarcodeInput();$('#settingsBannerTitle').value=state.banner.title;$('#settingsBannerSubtitle').value=state.banner.subtitle;$('#settingsBannerTagline').value=state.banner.tagline}
-render();applyLockSession();initFirebaseBridge();
+render();applyLockSession();
+</script>
+
+<script type="module">
+  import { initCloudSync } from './sync/rsg-cloud-sync.js';
+
+  const collectMasterPayload = () => ({
+    dashboard: JSON.parse(localStorage.getItem('rsg_custom_dashboard_v3') || 'null'),
+    dock: JSON.parse(localStorage.getItem('rsg_dock_v2') || 'null'),
+    board: JSON.parse(localStorage.getItem('rsg_board_v2') || 'null'),
+    stock: JSON.parse(localStorage.getItem('rsg_stock_v1') || '[]'),
+    radium: JSON.parse(localStorage.getItem('rsg_radium_v1') || '[]'),
+    online: JSON.parse(localStorage.getItem('rsg_online_stock_v1') || '[]'),
+    ledger: JSON.parse(localStorage.getItem('rsg_ledger_v1') || '[]'),
+    expense: JSON.parse(localStorage.getItem('rsg_expense_v1') || '[]'),
+    bills: JSON.parse(localStorage.getItem('rsg_bills_v1') || '[]'),
+    cats: JSON.parse(localStorage.getItem('rsg_cats_v1') || '[]'),
+    family: JSON.parse(localStorage.getItem('rsg_family_names_v1') || '[]')
+  });
+
+  const cloud = initCloudSync({
+    onStatusChange: (txt) => {
+      const el = document.getElementById('syncBadgeText');
+      if (el) el.textContent = txt;
+    },
+    onRemoteUpdate: (p) => {
+      if (typeof window.applyRemotePayload === 'function') {
+        window.applyRemotePayload(p, false);
+      }
+    }
+  });
+
+  if (cloud) {
+    window.__RSG_CLOUD__ = cloud;
+    cloud.pullOnce().catch(() => {});
+
+    const origSetItem = localStorage.setItem.bind(localStorage);
+    const watchedKeys = new Set([
+      'rsg_custom_dashboard_v3', 'rsg_dock_v2', 'rsg_board_v2',
+      'rsg_stock_v1', 'rsg_radium_v1', 'rsg_online_stock_v1',
+      'rsg_ledger_v1', 'rsg_expense_v1', 'rsg_bills_v1',
+      'rsg_cats_v1', 'rsg_family_names_v1'
+    ]);
+    localStorage.setItem = function(k, v) {
+      origSetItem(k, v);
+      if (watchedKeys.has(k)) {
+        cloud.schedulePush(collectMasterPayload);
+      }
+    };
+
+    document.getElementById('rsgCloudPushBtn')?.addEventListener('click', () => {
+      cloud.pushSnapshot(collectMasterPayload(), true);
+    });
+  }
 </script>
 </body>
 </html>
