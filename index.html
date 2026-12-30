@@ -179,6 +179,7 @@ button{cursor:pointer}
 .stock-body{padding:9px;display:flex;flex-direction:column;gap:4px;flex:1}
 .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#e0e7ff;color:#3730a3;width:fit-content}
 .badge.green{background:#dcfce7;color:#15803d}
+.badge.warn{background:#fee2e2;color:#b91c1c}
 .stock-ops{display:flex;gap:5px;margin-top:auto;padding-top:6px}
 .stock-ops button{flex:1;border:0;border-radius:8px;padding:6px;font-size:12px;font-weight:700}
 .cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -236,6 +237,7 @@ button{cursor:pointer}
 .bc-label{border:1px dashed #334155;border-radius:8px;padding:8px;text-align:center;background:#fff}
 .bc-label.small{font-size:10px;padding:5px}.bc-label.medium{font-size:12px;padding:8px}.bc-label.large{font-size:14px;padding:12px}
 .bc-bars{height:28px;margin:4px 0;background:repeating-linear-gradient(90deg,#0f172a 0 2px,#fff 2px 4px,#0f172a 4px 5px,#fff 5px 8px)}
+.rsg-status-box{margin:10px 0;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;display:none}
 
 .mobile-bill-tabs{display:none;gap:6px;margin-bottom:10px}
 @media print{
@@ -588,7 +590,7 @@ button{cursor:pointer}
  <section class="page-view" id="rsgAppControlPanel">
   <div class="rsg-panel">
    <div class="rsg-panel-head">
-    <h3>RSG APP কন্ট্রোল</h3>
+    <h3>RSG APP কন্ট্রোল (Firestore Live Feed)</h3>
     <div class="rsg-actions">
      <button type="button" class="rsg-btn" id="rsgCamOpenBtn">📷 ক্যামেরা</button>
      <button type="button" class="rsg-btn" id="rsgCamSnapBtn" style="display:none">📸 তুলুন</button>
@@ -599,13 +601,25 @@ button{cursor:pointer}
    </div>
    <div class="camera-box" id="rsgCamBox"><video id="rsgCamVideo" playsinline autoplay muted></video></div>
    <div class="rsg-grid-4" style="margin-top:10px">
-    <label class="rsg-field">ধরন<select id="rsgItemMode"><option value="story">স্টোরি</option><option value="feed">পোস্ট</option><option value="shop">শপ</option><option value="offer">অফার</option></select></label>
-    <label class="rsg-field">শিরোনাম<input type="text" id="rsgItemTitle"></label>
-    <label class="rsg-field">ক্যাপশন<input type="text" id="rsgItemCaption"></label>
+    <label class="rsg-field">ধরন<select id="rsgItemMode"><option value="story">স্টোরি</option><option value="feed">পোস্ট</option><option value="shop">শপ</option><option value="offer">অফার</option><option value="stock_update">স্টক আপডেট</option></select></label>
+    <label class="rsg-field">শিরোনাম<input type="text" id="rsgItemTitle" placeholder="যেমন: নতুন বাইক গ্রাফিক্স"></label>
+    <label class="rsg-field">ক্যাপশন<input type="text" id="rsgItemCaption" placeholder="বিস্তারিত লিখুন"></label>
     <label class="rsg-field">ছবি<input type="file" id="rsgItemFile" accept="image/*" capture="environment"></label>
    </div>
+   <div class="rsg-grid-3">
+    <label class="rsg-field">দাম (₹)<input type="text" id="rsgItemPrice" placeholder="ঐচ্ছিক"></label>
+    <label class="rsg-field">ক্যাটাগরি<input type="text" id="rsgItemCategory" placeholder="যেমন: স্টিকার / হেলমেট"></label>
+    <label class="rsg-field" style="justify-content:end">স্টক স্ট্যাটাস
+     <div style="display:flex;align-items:center;gap:8px;padding:8px 0">
+      <input type="checkbox" id="rsgItemOutOfStock" style="width:auto">
+      <span>স্টক শেষ (Out of Stock)</span>
+     </div>
+    </label>
+   </div>
    <button type="button" class="rsg-btn primary" id="rsgPublishBtn">পাবলিশ ও সিঙ্ক</button>
-   <div class="stock-grid" id="rsgFeedPreview" style="margin-top:12px"></div>
+   <div class="rsg-status-box" id="rsg-push-status"></div>
+   <div class="rsg-panel-head" style="margin-top:16px"><h3>লাইভ ফিড লিস্ট (দ্বিতীয় অ্যাপের সাথে সিঙ্ক)</h3></div>
+   <div class="stock-grid" id="rsgFeedPreview"></div>
   </div>
  </section>
 </main>
@@ -757,7 +771,6 @@ const KEYS={
   fbCfg:'rsg_firebase_cfg_v1',passHash:'rsg_lock_pass_hash_v1',bioCred:'rsg_bio_cred_id_v1',
   cats:'rsg_cats_v1',family:'rsg_family_names_v1',unlockPersist:'rsg_persist_unlocked_v1'
 };
-const SHARED_COLLECTION='rsg_shared_feed_v1';
 const bc=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('rsg_master_sync_v3'):null;
 
 const THEME_PRESETS=[
@@ -853,6 +866,16 @@ let billCart=[],editStockId=null,editLedgerIndex=-1,currentExpenseType='সং�
 let pendingBannerImage=null,pendingShortcutImage=null,pendingLogoImage=null,pendingWallpaperImage=null,camStream=null,billCamStream=null,fbRuntime={ready:false,mode:'none'};
 let pendingDeleteFn=null,expectedDeleteCode='';
 
+function showPushStatus(msg,ok=true){
+  const el=$('#rsg-push-status');
+  if(!el)return;
+  el.style.display='block';
+  el.style.background=ok?'#dcfce7':'#fee2e2';
+  el.style.color=ok?'#14532d':'#991b1b';
+  el.textContent=msg;
+}
+window.RSGShowPushStatus=showPushStatus;
+
 function loadState(){
   try{
     const v=JSON.parse(localStorage.getItem(KEYS.dash))||JSON.parse(localStorage.getItem('rsg_custom_dashboard_v2'));
@@ -945,9 +968,9 @@ function broadcastLocalSnapshot(){
 }
 window.applyRemotePayload=function(p,reload=false){
   if(!p)return;
-  if(p.dashboard){state=p.dashboard;writeJSON(KEYS.dash,p.dashboard)}
+  if(p.dashboard){state={...structuredClone(defaultState),...p.dashboard,brand:{...defaultState.brand,...(p.dashboard.brand||{})},banner:{...defaultState.banner,...(p.dashboard.banner||{})},design:{...defaultState.design,...(p.dashboard.design||{})}};writeJSON(KEYS.dash,state)}
   if(p.dock){dockItems=p.dock;writeJSON(KEYS.dock,p.dock)}
-  if(p.board){boardState=p.board;writeJSON(KEYS.board,p.board)}
+  if(p.board){boardState={...structuredClone(DEFAULT_BOARD),...p.board,counters:{...DEFAULT_BOARD.counters,...(p.board.counters||{})},vault:{...DEFAULT_BOARD.vault,...(p.board.vault||{})},entries:Array.isArray(p.board.entries)?p.board.entries:[]};writeJSON(KEYS.board,boardState)}
   if(p.stock){stockList=p.stock;writeJSON(KEYS.stock,p.stock)}
   if(p.radium){radList=p.radium;writeJSON(KEYS.radium,p.radium)}
   if(p.online){onlineList=p.online;writeJSON(KEYS.online,p.online)}
@@ -1057,12 +1080,25 @@ $('#rsgSaveEntry').onclick=()=>{
 };
 
 function pushToOnlineStock(item){
-  if(Number(item.qty||0)<=0){onlineList=onlineList.filter(x=>x.id!==item.id);writeJSON(KEYS.online,onlineList);return}
-  const entry={id:item.id,name:item.name,code:item.code||'',category:item.category||'',image:item.image||'',holdDays:3,updatedAt:new Date().toISOString()};
-  const idx=onlineList.findIndex(x=>x.id===entry.id);if(idx>=0)onlineList[idx]=entry;else onlineList.unshift(entry);
-  writeJSON(KEYS.online,onlineList);
+  const isOut=Number(item.qty||0)<=0;
+  if(isOut){onlineList=onlineList.filter(x=>x.id!==item.id);writeJSON(KEYS.online,onlineList)}
+  else{
+    const entry={id:item.id,name:item.name,code:item.code||'',category:item.category||'',image:item.image||'',holdDays:3,updatedAt:new Date().toISOString()};
+    const idx=onlineList.findIndex(x=>x.id===entry.id);if(idx>=0)onlineList[idx]=entry;else onlineList.unshift(entry);
+    writeJSON(KEYS.online,onlineList);
+  }
   if(window.rsgPushToSecondApp){
-    window.rsgPushToSecondApp({id:'online_'+item.id,mode:'online_stock',title:item.name,caption:item.code||'',imageDataUrl:item.image||'',outOfStock:false,shopName:state.brand.memoName}).catch(()=>{});
+    window.rsgPushToSecondApp({
+      id:'online_'+item.id,
+      mode:isOut?'out_of_stock':'online_stock',
+      title:item.name,
+      caption:isOut?'স্টক শেষ':(item.code||''),
+      price:String(item.sell||''),
+      category:item.category||'',
+      imageDataUrl:item.image||'',
+      outOfStock:isOut,
+      shopName:state.brand.memoName
+    }).catch(()=>{});
   }
 }
 $('#toggleBuyPriceBtn').onclick=()=>{showBuyPrice=!showBuyPrice;renderStock()};
@@ -1255,18 +1291,50 @@ $('#rsgCamOpenBtn').onclick=async()=>{try{camStream=await navigator.mediaDevices
 $('#rsgCamCloseBtn').onclick=()=>{if(camStream)camStream.getTracks().forEach(t=>t.stop());$('#rsgCamBox').classList.remove('open');$('#rsgCamSnapBtn').style.display='none';$('#rsgCamCloseBtn').style.display='none'};
 $('#rsgCamSnapBtn').onclick=()=>{const v=$('#rsgCamVideo');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>{const f=new File([b],`rsg_cam_${Date.now()}.jpg`,{type:'image/jpeg'});const dt=new DataTransfer();dt.items.add(f);$('#rsgItemFile').files=dt.files;$('#rsgCamCloseBtn').click()},'image/jpeg',.82)};
 $('#rsgPublishBtn').onclick=async()=>{
-  const mode=$('#rsgItemMode').value,title=$('#rsgItemTitle').value.trim(),caption=$('#rsgItemCaption').value.trim(),f=$('#rsgItemFile').files[0];
+  const mode=$('#rsgItemMode').value,title=$('#rsgItemTitle').value.trim(),caption=$('#rsgItemCaption').value.trim(),price=$('#rsgItemPrice').value.trim(),category=$('#rsgItemCategory').value.trim(),outOfStock=$('#rsgItemOutOfStock').checked,f=$('#rsgItemFile').files[0];
   if(!title&&!f){toast('শিরোনাম বা ছবি দিন');return}
-  let imageData='';if(f)imageData=await new Promise(res=>readImage(f,res,960,.78));
-  const item={id:'rsg_'+Date.now(),shop:state.brand.memoName,mode,title,caption,imageData,createdAt:new Date().toISOString()};
+  let imageData='';if(f)imageData=await new Promise(res=>readImage(f,res,720,.68));
+  const itemId='rsg_'+Date.now();
+  const item={id:itemId,shop:state.brand.memoName,mode,title,caption,price,category,outOfStock,imageData,createdAt:new Date().toISOString()};
   feedItems.unshift(item);writeJSON(KEYS.feed,feedItems);
   if(window.rsgPushToSecondApp){
-    try{const res=await window.rsgPushToSecondApp({id:item.id,mode,title,caption,imageFile:f,imageDataUrl:imageData,shopName:state.brand.memoName});if(res?.imageUrl)item.imageUrl=res.imageUrl;writeJSON(KEYS.feed,feedItems);toast('দ্বিতীয় অ্যাপে পুশ হয়েছে')}
-    catch(_){toast('লোকাল সেভ হয়েছে')}
-  }else toast('লোকাল সেভ হয়েছে');
+    try{
+      const res=await window.rsgPushToSecondApp({id:itemId,mode,title,caption,price,category,outOfStock,imageFile:f,imageDataUrl:imageData,shopName:state.brand.memoName});
+      if(res?.imageUrl)item.imageUrl=res.imageUrl;
+      writeJSON(KEYS.feed,feedItems);
+      showPushStatus('সফল: Firestore-এ পুশ ও সিঙ্ক হয়েছে।',true);
+      toast('দ্বিতীয় অ্যাপে পুশ হয়েছে');
+    }catch(err){
+      showPushStatus('পুশ হয়নি: '+(err?.message||err),false);
+      toast('লোকাল সেভ হয়েছে');
+    }
+  }else{
+    showPushStatus('লোকাল সেভ হয়েছে (RSGMediaPush লোড হয়নি)।',false);
+    toast('লোকাল সেভ হয়েছে');
+  }
   renderFeedPreview();
 };
-function renderFeedPreview(){$('#rsgFeedPreview').innerHTML=feedItems.slice(0,12).map(it=>`<div class="stock-card">${(it.imageUrl||it.imageData)?`<img src="${it.imageUrl||it.imageData}" alt="">`:''}<div class="stock-body"><b>${esc(it.title||'আইটেম')}</b><span class="badge">${esc(it.mode)}</span></div></div>`).join('')}
+window.renderRemoteFeedList=function(items=[]){
+  if(Array.isArray(items)&&items.length){feedItems=items;writeJSON(KEYS.feed,feedItems)}
+  renderFeedPreview();
+};
+window.deleteRemoteFeedItem=async function(itemId){
+  try{
+    if(window.RSGMediaPush?.deleteSecondAppItem)await window.RSGMediaPush.deleteSecondAppItem(itemId);
+    feedItems=feedItems.filter(x=>String(x.id)!==String(itemId));
+    writeJSON(KEYS.feed,feedItems);
+    renderFeedPreview();
+    showPushStatus('পোস্ট ডিলিট হয়েছে।',true);
+  }catch(err){
+    showPushStatus('ডিলিট হয়নি: '+(err?.message||err),false);
+  }
+};
+function renderFeedPreview(){
+  $('#rsgFeedPreview').innerHTML=feedItems.slice(0,16).map(it=>{
+    const img=it.imageUrl||it.imageDataUrl||it.imageData||'';
+    return `<div class="stock-card">${img?`<img src="${img}" alt="">`:'<div style="height:112px;display:grid;place-items:center;background:#eef2ff">📰</div>'}<div class="stock-body"><b>${esc(it.title||'আইটেম')}</b><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="badge">${esc(it.mode||'feed')}</span>${it.outOfStock?'<span class="badge warn">স্টক শেষ</span>':''}</div><div class="hint">${esc(it.caption||'')}</div><div class="hint">👍 ${it.likesCount||0} • ⭐ ${it.ratingAvg||0} (${it.ratingCount||0}) • 💬 ${it.commentsCount||0}</div><div class="stock-ops"><button style="background:#fee2e2;color:#b91c1c" onclick="deleteRemoteFeedItem('${esc(it.id)}')">ডিলিট</button></div></div></div>`;
+  }).join('')||'<div class="hint">কোনো লাইভ ফিড নেই</div>';
+}
 $('#rsgPullFeedBtn').onclick=()=>window.__RSG_CLOUD__?.pullOnce?.();
 $('#rsgFbCfgBtn').onclick=()=>{const cur=JSON.stringify(readJSON(KEYS.fbCfg,{apiKey:'',authDomain:'',projectId:'',storageBucket:'',databaseURL:'',appId:''}));const raw=prompt('Firebase JSON:',cur);if(!raw)return;try{writeJSON(KEYS.fbCfg,JSON.parse(raw));toast('সেভ হয়েছে; পেজ রিলোড করুন')}catch(_){toast('JSON ভুল')}};
 
@@ -1356,6 +1424,9 @@ render();applyLockSession();
 
 <script type="module">
   import { initCloudSync } from './sync/rsg-cloud-sync.js';
+  import { pushMediaToSecondApp, subscribeSecondAppFeed } from './sync/rsg-media-push.js';
+
+  window.rsgPushToSecondApp = pushMediaToSecondApp;
 
   const collectMasterPayload = () => ({
     dashboard: JSON.parse(localStorage.getItem('rsg_custom_dashboard_v3') || 'null'),
@@ -1404,6 +1475,16 @@ render();applyLockSession();
     document.getElementById('rsgCloudPushBtn')?.addEventListener('click', () => {
       cloud.pushSnapshot(collectMasterPayload(), true);
     });
+  }
+
+  try {
+    subscribeSecondAppFeed((items) => {
+      if (typeof window.renderRemoteFeedList === 'function') {
+        window.renderRemoteFeedList(items);
+      }
+    }, 20);
+  } catch (err) {
+    window.RSGShowPushStatus?.('লাইভ ফিড কানেক্ট হয়নি: ' + (err?.message || err), false);
   }
 </script>
 </body>
