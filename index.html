@@ -94,7 +94,7 @@ button{cursor:pointer}
 .shortcut-photo img{width:100%;height:100%;object-fit:cover}
 .shortcut-name{height:43px;display:flex;align-items:center;justify-content:center;padding:4px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--ink)}
 
-.dock{position:fixed;z-index:25;bottom:0;left:0;right:0;width:100%;min-height:72px;background:#0f172a;backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));overflow-x:auto}
+.dock{position:fixed;z-index:25;bottom:0;left:0;right:0;width:100%;min-height:72px;background:var(--dock);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));overflow-x:auto}
 .dock button{flex:0 0 82px;min-width:82px;border:0;background:transparent;border-radius:10px;padding:5px 3px;color:#cbd5e1;font-size:12px;font-weight:700;line-height:1.2}
 .dock button span[data-icon]{width:32px;height:32px;margin:0 auto 3px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
 .dock button span[data-icon] svg{width:21px;height:21px}
@@ -102,7 +102,7 @@ button{cursor:pointer}
 
 .modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(2,6,23,.55);display:none;align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.open{display:flex}
-.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:19px;padding:20px;box-shadow:0 25px 80px rgba(2,6,23,.45)}
+.modal{width:min(640px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:19px;padding:20px;box-shadow:0 25px 80px rgba(2,6,23,.45)}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap}
 .modal-head h2{font-size:19px;margin:0}
 .close{border:0;border-radius:9px;background:#f1f5f9;width:34px;height:34px;font-size:21px;color:var(--ink)}
@@ -118,7 +118,6 @@ button{cursor:pointer}
 .btn.danger{background:#fef2f2;color:#b91c1c}
 .hint{font-size:11px;color:var(--muted);font-weight:500}
 
-/* Toast moved to bottom-left above dock so it never covers memo text */
 .toast{position:fixed;left:16px;bottom:86px;z-index:120;background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:9px 14px;font-size:12px;display:none;box-shadow:var(--shadow);max-width:min(360px,92vw)}
 .toast.show{display:block}
 
@@ -134,14 +133,20 @@ button{cursor:pointer}
 .manager-controls button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;padding:5px 8px;font-size:11px;color:var(--ink)}
 .manager-controls button.delete{color:#b91c1c;background:#fef2f2;border-color:#fecaca}
 .settings-backdrop{align-items:stretch;justify-content:flex-end;padding:10px;background:rgba(2,6,23,.25)}
-.settings-backdrop .modal{width:min(580px,95vw);height:calc(100vh - 20px);max-height:none;border-radius:18px;overflow:auto}
+.settings-backdrop .modal{width:min(610px,95vw);height:calc(100vh - 20px);max-height:none;border-radius:18px;overflow:auto}
 .settings-backdrop.left-side{justify-content:flex-start}
 .settings-move{display:flex;gap:6px;margin-left:auto;margin-right:8px}
 .settings-move button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:9px;padding:6px 9px;font-size:12px;font-weight:700}
 .settings-move button.active{background:#e0e7ff;border-color:#818cf8;color:#3730a3}
 .theme-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.theme-preset{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px;font-size:12px;font-weight:700;text-align:left}
+.theme-preset{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px;font-size:12px;font-weight:700;text-align:left;transition:.15s}
+.theme-preset.active{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}
 .theme-preset i{display:block;height:20px;border-radius:7px;margin-bottom:5px}
+.scenery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.scenery-card{border:1px solid var(--line);background:#fff;border-radius:12px;overflow:hidden;text-align:left;padding:0;transition:.15s}
+.scenery-card.active{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 32%,transparent)}
+.scenery-thumb{height:56px;width:100%;background-size:cover;background-position:center}
+.scenery-label{padding:6px 8px;font-size:11px;font-weight:700;color:var(--ink)}
 .color-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .color-grid input[type=color]{width:100%;height:38px;border:1px solid var(--line);border-radius:9px}
 
@@ -180,7 +185,6 @@ button{cursor:pointer}
 .cat-chip{border:1px solid #cbd5e1;background:#f8fafc;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--ink)}
 .cat-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 
-/* Premium Invoice + Watermark Stamp */
 .memo-box.pro-memo{background:linear-gradient(160deg,#ffffff,#f8fafc 60%,#eef2ff);border:2px solid var(--brand);border-radius:16px;padding:16px;box-shadow:0 12px 28px rgba(15,23,42,.09);position:relative;overflow:hidden}
 .memo-stamp{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%) rotate(-20deg);font-size:46px;font-weight:900;letter-spacing:4px;padding:4px 18px;border:5px solid;border-radius:12px;opacity:.16;pointer-events:none;z-index:2;user-select:none}
 .memo-stamp.paid{color:#059669;border-color:#059669}
@@ -196,7 +200,6 @@ button{cursor:pointer}
 .memo-table th{background:#f1f5f9;font-size:12px}
 .memo-sign{display:flex;justify-content:space-between;margin-top:16px;padding-top:10px;border-top:1px dashed #64748b;font-size:11px;font-weight:700;color:#334155;position:relative;z-index:3}
 
-/* Carbon copy card grid (clean, no clutter) */
 .carbon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
 .carbon-card{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;background:#fff;padding:11px;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.05);display:flex;flex-direction:column;gap:4px}
 .carbon-card:hover{border-color:var(--accent)}
@@ -220,7 +223,6 @@ button{cursor:pointer}
 .rsg-field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;font-size:13px;font-weight:700}
 .rsg-field input,.rsg-field select,.rsg-field textarea{border:1px solid #cbd5e1;border-radius:10px;padding:9px 11px;font-size:14px;width:100%}
 
-/* Strict Lock Screen */
 .lock-screen{position:fixed;inset:0;z-index:200000;background:linear-gradient(145deg,#020617,#0f172a 55%,#1e1b4b);display:flex;align-items:center;justify-content:center;padding:18px;color:#fff}
 .lock-screen.unlocked{display:none}
 .lock-box{width:min(420px,100%);background:rgba(255,255,255,.98);color:#0f172a;border-radius:24px;padding:24px;box-shadow:0 28px 80px rgba(0,0,0,.45);text-align:center}
@@ -518,7 +520,6 @@ button{cursor:pointer}
    </div>
   </div>
 
-  <!-- Carbon Copy Archive Cards -->
   <div class="rsg-panel no-print" id="carbonPanel">
    <div class="rsg-panel-head"><h3>কার্বন কপি (ক্লিক করে বিল দেখুন / এডিট / রিটার্ন)</h3></div>
    <div class="carbon-grid" id="billHistoryList"></div>
@@ -628,6 +629,18 @@ button{cursor:pointer}
  </div>
 </div></div>
 
+<!-- Safe Delete Confirmation Modal -->
+<div class="rsg-modal" id="safeDeleteModal"><div class="rsg-modal-box" style="max-width:400px;text-align:center">
+ <h3 style="margin:0 0 8px;color:#b91c1c">নিরাপদ ডিলিট নিশ্চিত করুন</h3>
+ <p class="hint" id="safeDeleteMsg" style="font-size:13px;margin:0 0 12px">ভুল টাচে ডিলিট ঠেকাতে নিচের কোডটি লিখুন</p>
+ <div id="safeDeleteCodeBadge" style="font-size:20px;font-weight:800;letter-spacing:3px;background:#fef2f2;color:#b91c1c;padding:8px;border-radius:10px;margin-bottom:10px"></div>
+ <input type="text" id="safeDeleteInput" placeholder="কোড লিখুন" style="border:1px solid #cbd5e1;border-radius:10px;padding:9px 11px;width:100%;text-align:center;font-weight:700;margin-bottom:12px">
+ <div class="actions-right" style="justify-content:center">
+  <button type="button" class="rsg-btn light" onclick="closeModal('safeDeleteModal')">বাতিল</button>
+  <button type="button" class="rsg-btn danger" id="safeDeleteConfirmBtn">স্থায়ীভাবে মুছুন</button>
+ </div>
+</div></div>
+
 <!-- Existing Modals -->
 <div class="modal-backdrop" id="bannerModal"><div class="modal">
  <div class="modal-head"><h2>ব্যানার সাজান</h2><button class="close" data-close="bannerModal">×</button></div>
@@ -684,11 +697,14 @@ button{cursor:pointer}
  </div>
  <div class="settings-section"><div class="settings-row"><h3>৪. শর্টকাট</h3><button class="btn" type="button" id="settingsAddShortcut">＋</button></div><div id="shortcutManager" class="manager-list"></div></div>
  <div class="settings-section">
-  <h3>৫. থিম, ওয়ালপেপার ও রঙ</h3>
+  <h3>৫. অটো কালার থিম (১২টি অপশন)</h3>
   <div class="theme-presets" id="themePresets"></div>
-  <label class="field">ওয়ালপেপার আপলোড<input type="file" id="wallpaperFile" accept="image/*"></label>
+  <h3 style="margin-top:14px">৬. প্রকৃতি ও সিনারি ওয়ালপেপার (ঝরনা ও ল্যান্ডস্কেপ)</h3>
+  <div class="scenery-grid" id="sceneryPresets"></div>
+  <label class="field">নিজস্ব ওয়ালপেপার আপলোড<input type="file" id="wallpaperFile" accept="image/*"></label>
   <div class="preview" id="wallpaperPreview">নমুনা</div>
-  <div class="actions-right" style="margin-bottom:8px"><button class="btn light" type="button" id="clearWallpaperBtn">মুছুন</button></div>
+  <div class="actions-right" style="margin-bottom:8px"><button class="btn light" type="button" id="clearWallpaperBtn">ওয়ালপেপার মুছুন</button></div>
+  <h3 style="margin-top:14px">৭. ম্যানুয়াল কালার পিকার ও সাইজ</h3>
   <div class="color-grid">
    <label class="field">ব্যাকগ্রাউন্ড<input type="color" id="pageColor"></label>
    <label class="field">কার্ড<input type="color" id="cardColor"></label>
@@ -751,7 +767,47 @@ const THEME_PRESETS=[
   {name:'Sunset Amber',grad:'linear-gradient(90deg,#451a03,#f59e0b)',page:'#fffbeb',card:'#ffffff',text:'#292524',brand:'#78350f',accent:'#d97706',icon:'#d97706',dock:'#292524',side:'#292524',line:'#fde68a'},
   {name:'Cyber Cyan',grad:'linear-gradient(90deg,#082f49,#06b6d4)',page:'#ecfeff',card:'#ffffff',text:'#0f172a',brand:'#0c4a6e',accent:'#0284c7',icon:'#0891b2',dock:'#082f49',side:'#082f49',line:'#bae6fd'},
   {name:'Rose Velvet',grad:'linear-gradient(90deg,#4c0519,#e11d48)',page:'#fff1f2',card:'#ffffff',text:'#1f2937',brand:'#881337',accent:'#e11d48',icon:'#e11d48',dock:'#3f0d1b',side:'#3f0d1b',line:'#fecdd3'},
-  {name:'Slate Carbon',grad:'linear-gradient(90deg,#111827,#6366f1)',page:'#e2e8f0',card:'#f8fafc',text:'#0f172a',brand:'#111827',accent:'#6366f1',icon:'#4f46e5',dock:'#111827',side:'#111827',line:'#94a3b8'}
+  {name:'Slate Carbon',grad:'linear-gradient(90deg,#111827,#6366f1)',page:'#e2e8f0',card:'#f8fafc',text:'#0f172a',brand:'#111827',accent:'#6366f1',icon:'#4f46e5',dock:'#111827',side:'#111827',line:'#94a3b8'},
+  {name:'Waterfall Teal',grad:'linear-gradient(90deg,#0f766e,#2dd4bf)',page:'#f0fdfa',card:'#ffffff',text:'#0f172a',brand:'#115e59',accent:'#0d9488',icon:'#0d9488',dock:'#134e4a',side:'#134e4a',line:'#99f6e4'},
+  {name:'Royal Plum',grad:'linear-gradient(90deg,#3b0764,#a855f7)',page:'#faf5ff',card:'#ffffff',text:'#1e1b4b',brand:'#581c87',accent:'#9333ea',icon:'#9333ea',dock:'#3b0764',side:'#3b0764',line:'#e9d5ff'},
+  {name:'Terracotta',grad:'linear-gradient(90deg,#7c2d12,#fb923c)',page:'#fff7ed',card:'#ffffff',text:'#27272a',brand:'#7c2d12',accent:'#ea580c',icon:'#ea580c',dock:'#431407',side:'#431407',line:'#fed7aa'},
+  {name:'Midnight Gold',grad:'linear-gradient(90deg,#090d16,#eab308)',page:'#fefce8',card:'#ffffff',text:'#0f172a',brand:'#090d16',accent:'#ca8a04',icon:'#ca8a04',dock:'#090d16',side:'#090d16',line:'#fef08a'},
+  {name:'Oceanic Blue',grad:'linear-gradient(90deg,#1e3a8a,#3b82f6)',page:'#eff6ff',card:'#ffffff',text:'#0f172a',brand:'#1e3a8a',accent:'#2563eb',icon:'#2563eb',dock:'#172554',side:'#172554',line:'#bfdbfe'},
+  {name:'Forest Moss',grad:'linear-gradient(90deg,#14532d,#65a30d)',page:'#f7fee7',card:'#ffffff',text:'#1a2e05',brand:'#14532d',accent:'#4d7c0f',icon:'#4d7c0f',dock:'#14532d',side:'#14532d',line:'#d9f99d'}
+];
+
+function svgDataUrl(svg){return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg)}
+const SCENERY_PRESETS=[
+  {
+    id:'waterfall',
+    name:'সুন্দর ঝরনা',
+    url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="60%" stop-color="#0e7490"/><stop offset="100%" stop-color="#99f6e4"/></linearGradient><linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f2fe" stop-opacity=".95"/><stop offset="100%" stop-color="#ffffff" stop-opacity=".75"/></linearGradient></defs><rect width="800" height="500" fill="url(#sky)"/><path d="M0 240 L180 140 L340 250 L540 120 L800 260 L800 500 L0 500 Z" fill="#134e4a"/><rect x="360" y="130" width="95" height="270" rx="14" fill="url(#fall)"/><ellipse cx="408" cy="405" rx="160" ry="38" fill="#ccfbf1" opacity=".75"/><path d="M0 390 Q200 350 408 405 T800 385 L800 500 L0 500 Z" fill="#0f766e"/></svg>`)
+  },
+  {
+    id:'mountain_mist',
+    name:'পাহাড় ও কুয়াশা',
+    url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#6366f1"/><stop offset="100%" stop-color="#e0e7ff"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="620" cy="120" r="55" fill="#fef08a" opacity=".85"/><path d="M0 350 L210 170 L390 320 L590 155 L800 340 L800 500 L0 500 Z" fill="#312e81"/><rect y="330" width="800" height="75" fill="#eef2ff" opacity=".35"/><path d="M0 400 Q260 350 520 410 T800 395 L800 500 L0 500 Z" fill="#1e293b"/></svg>`)
+  },
+  {
+    id:'green_valley',
+    name:'সবুজ প্রকৃতি',
+    url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs><rect width="800" height="500" fill="url(#s)"/><circle cx="150" cy="110" r="46" fill="#fde047" opacity=".9"/><path d="M0 310 Q220 220 450 320 T800 290 L800 500 L0 500 Z" fill="#16a34a"/><path d="M0 370 Q320 310 620 380 T800 365 L800 500 L0 500 Z" fill="#14532d"/></svg>`)
+  },
+  {
+    id:'sunset_sea',
+    name:'সন্ধ্যার সাগর',
+    url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4c0519"/><stop offset="50%" stop-color="#ea580c"/><stop offset="100%" stop-color="#fde047"/></linearGradient></defs><rect width="800" height="500" fill="url(#ss)"/><circle cx="400" cy="270" r="85" fill="#fef08a" opacity=".8"/><rect y="315" width="800" height="185" fill="#0f172a" opacity=".68"/></svg>`)
+  },
+  {
+    id:'starry_night',
+    name:'রাতের আকাশ',
+    url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#020617"/><circle cx="120" cy="90" r="2" fill="#fff"/><circle cx="290" cy="140" r="3" fill="#bae6fd"/><circle cx="510" cy="80" r="2.5" fill="#fef08a"/><circle cx="690" cy="160" r="2" fill="#fff"/><circle cx="430" cy="200" r="1.8" fill="#fff"/><path d="M0 380 Q240 310 480 390 T800 360 L800 500 L0 500 Z" fill="#0f172a"/></svg>`)
+  },
+  {
+    id:'bamboo_river',
+    name:'নদী ও বাঁশবন',
+    url:svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#a7f3d0"/></linearGradient></defs><rect width="800" height="500" fill="url(#br)"/><path d="M180 500 Q310 350 520 260 L650 500 Z" fill="#38bdf8" opacity=".65"/><path d="M0 340 L800 300 L800 500 L0 500 Z" fill="#064e3b" opacity=".55"/></svg>`)
+  }
 ];
 
 const DEFAULT_DOCK=[
@@ -766,6 +822,8 @@ const DEFAULT_DOCK=[
 const defaultState={
   brand:{shopName:'Rocky Sticker Ghar',memoName:'রকি স্টিকার ঘর (RSG)',address:'শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ',logo:''},
   wallpaper:'',
+  sceneryId:'',
+  themeName:'Royal Indigo',
   banner:{image:'',title:'Rocky Sticker Ghar',subtitle:'শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ',tagline:'আপনার শখ আমাদের সৃজনশীলতা'},
   shortcuts:[
     {id:'s1',name:'রেডিয়াম কাটিং',emoji:'🧻',image:'',size:150,height:156},
@@ -820,7 +878,7 @@ let feedItems=readJSON(KEYS.feed,[]);
 let pushQueue=readJSON(KEYS.queue,[]);
 let billCart=[],editStockId=null,editLedgerIndex=-1,currentExpenseType='সংসার খরচ',stockViewMode='entry',showBuyPrice=false,activeCatFilter='all',billPlateImage='',activeBillIndex=-1;
 let pendingBannerImage=null,pendingShortcutImage=null,pendingLogoImage=null,pendingWallpaperImage=null,camStream=null,billCamStream=null,fbRuntime={ready:false,mode:'none'};
-let autoSyncTimer=null;
+let autoSyncTimer=null,pendingDeleteFn=null,expectedDeleteCode='';
 
 function loadState(){
   try{
@@ -835,6 +893,20 @@ function closeModal(id){$('#'+id).classList.remove('open')}
 window.closeModal=closeModal;
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
 $$('.modal-backdrop,.rsg-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+
+function requestSafeDelete(label,fn){
+  pendingDeleteFn=fn;
+  expectedDeleteCode=String(Math.floor(100+Math.random()*900));
+  $('#safeDeleteMsg').textContent=`"${label}" ডিলিট করতে নিচের কোডটি লিখুন`;
+  $('#safeDeleteCodeBadge').textContent=expectedDeleteCode;
+  $('#safeDeleteInput').value='';
+  openModal('safeDeleteModal');
+}
+$('#safeDeleteConfirmBtn').onclick=()=>{
+  if($('#safeDeleteInput').value.trim()!==expectedDeleteCode){toast('কোড মেলেনি! ডিলিট বাতিল');return}
+  const fn=pendingDeleteFn;pendingDeleteFn=null;closeModal('safeDeleteModal');
+  if(typeof fn==='function')fn();
+};
 
 function genUniqueBarcode(){
   let code='';
@@ -934,8 +1006,7 @@ function subscribeRemoteState(){
   remoteSubscribed=true;
   fbRuntime.fs.onSnapshot(fbRuntime.fs.doc(fbRuntime.db,'rsg_master_state','latest'),snap=>{
     if(!snap.exists())return;
-    const p=snap.data();
-    applyRemotePayload(p,false);
+    applyRemotePayload(snap.data(),false);
   });
 }
 function applyRemotePayload(p,reload=true){
@@ -1015,7 +1086,7 @@ function renderCatUI(){
   $('#catListBox').innerHTML=categories.map((c,i)=>`<div class="rsg-dock-row"><span>${esc(c)}</span><button type="button" class="rsg-btn danger" onclick="delCat(${i})">মুছুন</button></div>`).join('');
 }
 window.setCatFilter=c=>{activeCatFilter=c;renderStock()};
-window.delCat=i=>{categories.splice(i,1);writeJSON(KEYS.cats,categories);scheduleCloudPush();renderCatUI();renderStock()};
+window.delCat=i=>requestSafeDelete(categories[i]||'ক্যাটাগরি',()=>{categories.splice(i,1);writeJSON(KEYS.cats,categories);scheduleCloudPush();renderCatUI();renderStock()});
 $('#manageCatBtn').onclick=()=>{renderCatUI();openModal('catModal')};
 $('#addCatBtn').onclick=()=>{const v=$('#newCatInput').value.trim();if(!v)return;if(!categories.includes(v)){categories.push(v);writeJSON(KEYS.cats,categories);scheduleCloudPush()}$('#newCatInput').value='';renderCatUI();toast('যোগ হয়েছে')};
 
@@ -1052,7 +1123,7 @@ function renderBoard(){
     return `<tr><td>${esc(e.date||'')}</td><td>${e.type==='transfer'?'ট্রান্সফার':e.type==='expense'?'খরচ':'বিক্রি'}</td><td>${fn?esc(fn)+' → ':''}${esc(tn)}</td><td>${e.channel==='upi'?'UPI':'নগদ'}</td><td class="${valClass()}">${fmtMoney(e.amount)}</td><td>${esc(e.note||'')}</td><td><button class="rsg-btn" onclick="delBoardEntry(${i})">✕</button></td></tr>`;
   }).join('')||'<tr><td colspan="7" class="hint">খালি</td></tr>';
 }
-window.delBoardEntry=i=>{boardState.entries.splice(i,1);writeJSON(KEYS.board,boardState);scheduleCloudPush();renderBoard()};
+window.delBoardEntry=i=>requestSafeDelete('বোর্ড এন্ট্রি',()=>{boardState.entries.splice(i,1);writeJSON(KEYS.board,boardState);scheduleCloudPush();renderBoard()});
 window.editProfit=()=>{if(boardState.privacyLocked||boardState.blurLocked){toast('লক খুলুন');return}const v=prompt('মাসের নিট লাভ (₹):',boardState.monthProfit);if(v===null)return;boardState.monthProfit=Number(v)||0;writeJSON(KEYS.board,boardState);scheduleCloudPush();renderBoard()};
 function openEntryModal(type='transfer',fromAcc='c1'){
   const opts=getAccountOptionsHTML();$('#rsgFromAcc').innerHTML=opts;$('#rsgToAcc').innerHTML=opts;
@@ -1109,7 +1180,7 @@ function renderStock(){
 }
 window.editStock=id=>{const it=stockList.find(x=>x.id===id);if(!it)return;editStockId=id;$('#stName').value=it.name;$('#stCategory').value=it.category||categories[0];$('#stCounter').value=it.counter;$('#stBuy').value=it.buy;$('#stSell').value=it.sell;$('#stQty').value=it.qty;$('#stCode').value=it.code;selectPage('স্টক এন্ট্রি')};
 window.bumpStock=(id,d)=>{const it=stockList.find(x=>x.id===id);if(!it)return;it.qty=Math.max(0,Number(it.qty||0)+d);writeJSON(KEYS.stock,stockList);pushToOnlineStock(it);renderStock()};
-window.delStock=id=>{if(!confirm('মুছে দেবেন?'))return;stockList=stockList.filter(x=>x.id!==id);onlineList=onlineList.filter(x=>x.id!==id);writeJSON(KEYS.stock,stockList);writeJSON(KEYS.online,onlineList);scheduleCloudPush();renderStock()};
+window.delStock=id=>{const it=stockList.find(x=>x.id===id);requestSafeDelete(it?.name||'স্টক',()=>{stockList=stockList.filter(x=>x.id!==id);onlineList=onlineList.filter(x=>x.id!==id);writeJSON(KEYS.stock,stockList);writeJSON(KEYS.online,onlineList);scheduleCloudPush();renderStock()})};
 $('#pushAllOnlineBtn').onclick=()=>{stockList.forEach(pushToOnlineStock);renderOnlineStock();toast('সিঙ্ক হয়েছে')};
 
 /* Radium */
@@ -1117,9 +1188,9 @@ function calcRadArea(){const sqIn=Math.round((Number($('#radW').value||0)*12)*(N
 $('#radW').oninput=calcRadArea;$('#radH').oninput=calcRadArea;
 $('#saveRadBtn').onclick=()=>{const name=$('#radName').value.trim();if(!name){toast('নাম দিন');return}const sqIn=calcRadArea(),buyRate=Number($('#radBuy').value||1.5),sellRate=Number($('#radSell').value||3.5),f=$('#radFile').files[0];const save=(img)=>{radList.unshift({id:'r_'+Date.now(),name,sqIn,buyRate,sellRate,image:img||''});$('#radFile').value='';writeJSON(KEYS.radium,radList);scheduleCloudPush();renderRadium();toast('সেভ হয়েছে')};if(f)readImage(f,save,700,.75);else save(null)};
 function renderRadium(){calcRadArea();$('#radStockGrid').innerHTML=radList.map(r=>`<div class="stock-card">${r.image?`<img src="${r.image}" alt="">`:'<div style="height:112px;display:grid;place-items:center;background:#e0e7ff;font-size:30px">🧻</div>'}<div class="stock-body"><b>${esc(r.name)}</b><div class="hint">${r.sqIn} sq.in • ₹${r.sellRate||3.5}</div><div class="stock-ops"><button style="background:#fee2e2;color:#b91c1c" onclick="delRad('${r.id}')">✕</button></div></div></div>`).join('')}
-window.delRad=id=>{radList=radList.filter(r=>r.id!==id);writeJSON(KEYS.radium,radList);scheduleCloudPush();renderRadium()};
+window.delRad=id=>{const r=radList.find(x=>x.id===id);requestSafeDelete(r?.name||'রেডিয়াম',()=>{radList=radList.filter(x=>x.id!==id);writeJSON(KEYS.radium,radList);scheduleCloudPush();renderRadium()})};
 
-/* Billing + Auto Total/Discount + Watermark + Carbon Copy + Edit + Return */
+/* Billing */
 window.setMobileBillView=v=>{
   const w=$('#billGridWrap');
   w.classList.remove('m-memo','m-cat','m-ctrl');
@@ -1270,12 +1341,27 @@ $('#billScanBtn').onclick=async()=>{
     $('#billCamVideo').srcObject=billCamStream;$('#billCamBox').classList.add('open');
     if('BarcodeDetector' in window){
       const det=new BarcodeDetector();
-      const loop=setInterval(async()=>{if(!billCamStream){clearInterval(loop);return}try{const res=await det.detect($('#billCamVideo'));if(res.length){const code=res[0].rawValue.toLowerCase();const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);if(hit){addStockToBill(hit.id);toast('স্ক্যান: '+hit.name)}stopBillCam();clearInterval(loop)}}catch(_){}},500);
+      let busy=false;
+      const loop=setInterval(async()=>{
+        if(!billCamStream){clearInterval(loop);return}
+        if(busy)return;busy=true;
+        try{
+          const res=await det.detect($('#billCamVideo'));
+          if(res.length){
+            const code=res[0].rawValue.trim().toLowerCase();
+            const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);
+            if(hit){addStockToBill(hit.id);toast('স্ক্যান ও অ্যাড: '+hit.name);stopBillCam();clearInterval(loop)}
+          }
+        }catch(_){}
+        busy=false;
+      },420);
+    }else{
+      toast('এই ব্রাউজারে অটো-ডিটেক্টর নেই; সার্চ বক্সে কোড দিন');
     }
   }catch(_){$('#billSearch').focus();toast('ক্যামেরা অনুপলব্ধ; কোড লিখে Enter দিন')}
 };
 $('#billGalleryBtn').onclick=()=>$('#billGalleryScan').click();
-$('#billGalleryScan').onchange=async e=>{const f=e.target.files[0];if(!f)return;if('BarcodeDetector' in window){try{const bmp=await createImageBitmap(f);const res=await new BarcodeDetector().detect(bmp);if(res.length){const code=res[0].rawValue.toLowerCase();const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);if(hit){addStockToBill(hit.id);toast('যোগ: '+hit.name)}}}catch(_){toast('পড়া যায়নি')}}}
+$('#billGalleryScan').onchange=async e=>{const f=e.target.files[0];if(!f)return;if('BarcodeDetector' in window){try{const bmp=await createImageBitmap(f);const res=await new BarcodeDetector().detect(bmp);if(res.length){const code=res[0].rawValue.trim().toLowerCase();const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);if(hit){addStockToBill(hit.id);toast('যোগ: '+hit.name)}}}catch(_){toast('পড়া যায়নি')}}}
 
 function renderBarcodes(){const sz=$('#bcSizeSelect').value;$('#barcodeSheet').innerHTML=stockList.map(x=>`<div class="bc-label ${sz}"><b>${esc(x.name)}</b><div class="bc-bars"></div><div>${esc(x.code)}</div></div>`).join('')||'<div class="hint">খালি</div>'}
 $('#bcSizeSelect').onchange=renderBarcodes;
@@ -1284,7 +1370,7 @@ $('#printBarcodeBtn').onclick=()=>{document.body.classList.add('printing-barcode
 /* Online Stock */
 function renderOnlineStock(){$('#onlineStockGrid').innerHTML=onlineList.length?onlineList.map(o=>`<div class="stock-card">${o.image?`<img src="${o.image}" alt="">`:'<div style="height:112px;display:grid;place-items:center;background:#eef2ff">🌐</div>'}<div class="stock-body"><b>${esc(o.name)}</b><span class="badge green">LIVE</span><div class="hint">${esc(o.code||'')}</div></div></div>`).join(''):'<div class="hint">খালি</div>'}
 $('#syncOnlineNowBtn').onclick=()=>{stockList.forEach(pushToOnlineStock);renderOnlineStock();toast('সিঙ্ক সম্পন্ন')};
-$('#clearOnlineBtn').onclick=()=>{if(!confirm('সব মুছবেন?'))return;onlineList=[];writeJSON(KEYS.online,onlineList);scheduleCloudPush();renderOnlineStock()};
+$('#clearOnlineBtn').onclick=()=>requestSafeDelete('সব অনলাইন স্টক',()=>{onlineList=[];writeJSON(KEYS.online,onlineList);scheduleCloudPush();renderOnlineStock()});
 
 /* Ledger */
 $('#saveLedgerBtn').onclick=()=>{
@@ -1306,7 +1392,7 @@ function renderLedger(){
 }
 window.editLedger=i=>{const x=ledgerList[i];if(!x)return;editLedgerIndex=i;$('#ldName').value=x.name||'';$('#ldPhone').value=x.phone||'';$('#ldShop').value=x.shop||'';$('#ldDue').value=x.due||0;$('#saveLedgerBtn').textContent='আপডেট'};
 window.payMahajan=i=>{const x=ledgerList[i];if(!x)return;const pay=Number(prompt(`পেমেন্ট (বাকি ₹${x.due}):`,x.due)??0);if(pay<=0)return;const from=prompt('অ্যাকাউন্ট (c1..c5, wallet, mainBank):','wallet')||'wallet';adjustAccount(from,-pay,'cash');x.due=Math.max(0,x.due-pay);x.paid=(x.paid||0)+pay;boardState.entries.unshift({type:'expense',from,to:from,channel:'cash',amount:pay,note:`মহাজন: ${x.name}`,date:isoToday()});writeJSON(KEYS.board,boardState);writeJSON(KEYS.ledger,ledgerList);scheduleCloudPush();renderLedger()};
-window.delLedger=i=>{const x=ledgerList[i];if(!x||!confirm(`"${x.name}" মুছবেন?`))return;ledgerList.splice(i,1);writeJSON(KEYS.ledger,ledgerList);scheduleCloudPush();renderLedger()};
+window.delLedger=i=>{const x=ledgerList[i];if(!x)return;requestSafeDelete(x.name||'মহাজন খাতা',()=>{ledgerList.splice(i,1);writeJSON(KEYS.ledger,ledgerList);scheduleCloudPush();renderLedger()})};
 
 /* Expenses */
 const SHOP_EXP_OPTS=['বাইক স্টিকার মেশিন','চাবি কাটিং মেশিন','জেরক্স / প্রিন্ট মেশিন','লেমিনেশন মেশিন','পাঞ্চিং নাম্বার প্লেট','চা / নাস্তা','বিদ্যুৎ বিল','দোকান ভাড়া','অন্যান্য'];
@@ -1328,7 +1414,7 @@ function renderExpense(){
   $('#expSummaryGrid').innerHTML=[['আজ',rows.filter(x=>x.date===t).reduce((s,x)=>s+x.amt,0),'#059669'],['৭ দিন',rows.filter(x=>x.date>=w).reduce((s,x)=>s+x.amt,0),'#4f46e5'],['মাস',rows.filter(x=>(x.date||'').startsWith(m)).reduce((s,x)=>s+x.amt,0),'#d97706'],['মোট',rows.reduce((s,x)=>s+x.amt,0),'#dc2626']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${v.toLocaleString('en-IN')}</b></div>`).join('');
   $('#expList').innerHTML=rows.map(x=>`<div class="list-row">${x.image?`<img src="${x.image}" alt="">`:''}<div style="flex:1"><b>${esc(x.note)}</b> <span class="badge">${esc(x.who||'')}</span><div class="hint">₹${x.amt} • ${esc(x.date)}</div></div><button class="rsg-btn danger" onclick="delExpense(${x.id})">✕</button></div>`).join('')||'<div class="hint">খালি</div>';
 }
-window.delExpense=id=>{expenseList=expenseList.filter(x=>x.id!==id);writeJSON(KEYS.expense,expenseList);scheduleCloudPush();renderExpense()};
+window.delExpense=id=>{const x=expenseList.find(e=>e.id===id);requestSafeDelete(x?.note||'খরচ',()=>{expenseList=expenseList.filter(e=>e.id!==id);writeJSON(KEYS.expense,expenseList);scheduleCloudPush();renderExpense()})};
 
 /* Profit */
 function renderProfit(){
@@ -1376,41 +1462,60 @@ function renderBrand(){
 }
 function renderBanner(){const b=state.banner,el=$('#banner');$('#bannerTitle').textContent=b.title;$('#bannerSubtitle').textContent=b.subtitle;$('#bannerTagline').textContent=b.tagline;$('#bannerImage').src=b.image||'';el.classList.toggle('has-image',!!b.image);el.classList.toggle('no-image',!b.image);$('#bannerTitleInput').value=b.title;$('#bannerSubtitleInput').value=b.subtitle;$('#bannerTaglineInput').value=b.tagline;$('#bannerPreview').innerHTML=b.image?`<img src="${b.image}">`:'নমুনা'}
 function renderShortcuts(){const strip=$('#shortcutStrip');strip.innerHTML='';state.shortcuts.forEach(item=>{const card=document.createElement('article');card.className='shortcut-card';card.style.flexBasis=(item.size||state.design.tileWidth)+'px';card.style.minWidth=(item.size||state.design.tileWidth)+'px';card.style.height=(item.height||156)+'px';card.innerHTML=`<div class="shortcut-photo">${item.image?`<img src="${item.image}" alt="">`:esc(item.emoji||'🖼️')}</div><div class="shortcut-name">${esc(item.name)}</div>`;strip.append(card)})}
+function getEffectiveWallpaper(){
+  if(state.wallpaper)return state.wallpaper;
+  if(state.sceneryId){const sc=SCENERY_PRESETS.find(x=>x.id===state.sceneryId);if(sc)return sc.url}
+  return '';
+}
 function renderDesign(){
   const d=state.design,r=document.documentElement.style;
+  const wp=getEffectiveWallpaper();
   r.setProperty('--page',d.page);r.setProperty('--card',d.card);r.setProperty('--ink',d.text);r.setProperty('--brand',d.brand);
   r.setProperty('--accent',d.accent||'#4f46e5');r.setProperty('--icon-tint',d.icon||d.accent||'#4f46e5');
   r.setProperty('--dock',d.dock||'#0f172a');r.setProperty('--side',d.side||'#0f172a');r.setProperty('--line',d.line||'#cbd5e1');
-  r.setProperty('--bg-image',state.wallpaper?`url("${state.wallpaper}")`:'none');
+  r.setProperty('--bg-image',wp?`url("${wp}")`:'none');
   $('#pageColor').value=d.page;$('#cardColor').value=d.card;$('#textColor').value=d.text;$('#brandColor').value=d.brand;
   $('#accentColor').value=d.accent||'#4f46e5';$('#iconColor').value=d.icon||'#4f46e5';
   $('#dockColor').value=d.dock||'#0f172a';$('#sideColor').value=d.side||'#0f172a';$('#lineColor').value=d.line||'#cbd5e1';
   $('#bannerHeight').value=d.bannerHeight;$('#tileWidth').value=d.tileWidth;
   $('#bannerHeightValue').textContent=d.bannerHeight+' px';$('#tileWidthValue').textContent=d.tileWidth+' px';
   $('#banner').style.height=d.bannerHeight+'px';
-  $('#wallpaperPreview').innerHTML=state.wallpaper?`<img src="${state.wallpaper}">`:'নমুনা';
+  $('#wallpaperPreview').innerHTML=wp?`<img src="${wp}">`:'নমুনা';
   paintIcons();
 }
-function renderThemePresets(){$('#themePresets').innerHTML=THEME_PRESETS.map((t,i)=>`<button type="button" class="theme-preset" onclick="applyThemePreset(${i})"><i style="background:${t.grad}"></i>${esc(t.name)}</button>`).join('')}
-window.applyThemePreset=i=>{const t=THEME_PRESETS[i];if(!t)return;state.design={...state.design,page:t.page,card:t.card,text:t.text,brand:t.brand,accent:t.accent,icon:t.icon,dock:t.dock,side:t.side,line:t.line};persist();renderDesign();toast(t.name)};
+function renderThemePresets(){
+  $('#themePresets').innerHTML=THEME_PRESETS.map((t,i)=>`<button type="button" class="theme-preset ${state.themeName===t.name?'active':''}" onclick="applyThemePreset(${i})"><i style="background:${t.grad}"></i>${esc(t.name)}</button>`).join('');
+  $('#sceneryPresets').innerHTML=SCENERY_PRESETS.map(sc=>`<button type="button" class="scenery-card ${!state.wallpaper&&state.sceneryId===sc.id?'active':''}" onclick="applySceneryPreset('${sc.id}')"><div class="scenery-thumb" style="background-image:url('${sc.url}')"></div><div class="scenery-label">${esc(sc.name)}</div></button>`).join('');
+}
+window.applyThemePreset=i=>{
+  const t=THEME_PRESETS[i];if(!t)return;
+  state.themeName=t.name;
+  state.design={...state.design,page:t.page,card:t.card,text:t.text,brand:t.brand,accent:t.accent,icon:t.icon,dock:t.dock,side:t.side,line:t.line};
+  persist();renderDesign();renderThemePresets();toast(`থিম সেভ: ${t.name}`);
+};
+window.applySceneryPreset=id=>{
+  const sc=SCENERY_PRESETS.find(x=>x.id===id);if(!sc)return;
+  state.wallpaper='';pendingWallpaperImage=null;state.sceneryId=id;
+  persist();renderDesign();renderThemePresets();toast(`সিনারি সেভ: ${sc.name}`);
+};
 function renderManager(){const box=$('#shortcutManager');box.innerHTML='';state.shortcuts.forEach(it=>{const row=document.createElement('div');row.className='manager-item';row.innerHTML=`<div class="manager-thumb">${it.image?`<img src="${it.image}">`:esc(it.emoji||'🖼️')}</div><div><div class="manager-name">${esc(it.name)}</div></div><div class="manager-controls"><button onclick="editShortcut('${it.id}')">✏️</button><button class="delete" onclick="delShortcut('${it.id}')">✕</button></div>`;box.append(row)})}
 function renderSettingsUI(){renderManager();renderBrand();renderBanner();renderDesign();renderThemePresets()}
 window.editShortcut=id=>{const item=state.shortcuts.find(x=>x.id===id);if(!item)return;$('#shortcutId').value=id;$('#shortcutName').value=item.name;$('#shortcutEmoji').value=item.emoji||'';pendingShortcutImage=item.image||null;$('#shortcutPreview').innerHTML=item.image?`<img src="${item.image}">`:'নমুনা';$('#deleteShortcut').style.display='inline-block';openModal('shortcutModal')};
-window.delShortcut=id=>{state.shortcuts=state.shortcuts.filter(x=>x.id!==id);persist();renderShortcuts();renderManager()};
+window.delShortcut=id=>{const item=state.shortcuts.find(x=>x.id===id);requestSafeDelete(item?.name||'শর্টকাট',()=>{state.shortcuts=state.shortcuts.filter(x=>x.id!==id);persist();renderShortcuts();renderManager()})};
 $('#openSettings').onclick=()=>{renderSettingsUI();openModal('settingsModal')};
 $('#setLogoFile').onchange=e=>readImage(e.target.files[0],d=>{pendingLogoImage=d;$('#setLogoPreview').innerHTML=`<img src="${d}">`},400,.8);
 $('#saveBrandBtn').onclick=()=>{const n=$('#setShopName').value.trim()||defaultState.brand.memoName,a=$('#setShopAddr').value.trim()||defaultState.brand.address;state.brand={shopName:n,memoName:n,address:a,logo:pendingLogoImage!==null?pendingLogoImage:(state.brand.logo||'')};pendingLogoImage=null;persist();renderBrand();toast('সেভ হয়েছে')};
 $('#clearLogoBtn').onclick=()=>{state.brand.logo='';pendingLogoImage=null;persist();renderBrand()};
-$('#wallpaperFile').onchange=e=>readImage(e.target.files[0],d=>{pendingWallpaperImage=d;$('#wallpaperPreview').innerHTML=`<img src="${d}">`},1280,.72);
-$('#clearWallpaperBtn').onclick=()=>{state.wallpaper='';pendingWallpaperImage=null;persist();renderDesign()};
+$('#wallpaperFile').onchange=e=>readImage(e.target.files[0],d=>{pendingWallpaperImage=d;state.sceneryId='';$('#wallpaperPreview').innerHTML=`<img src="${d}">`},1280,.72);
+$('#clearWallpaperBtn').onclick=()=>{state.wallpaper='';state.sceneryId='';pendingWallpaperImage=null;persist();renderDesign();renderThemePresets()};
 $('#bannerFile').onchange=e=>readImage(e.target.files[0],d=>{pendingBannerImage=d;$('#bannerPreview').innerHTML=`<img src="${d}">`});
 $('#saveBanner').onclick=()=>{state.banner.title=$('#bannerTitleInput').value.trim();state.banner.subtitle=$('#bannerSubtitleInput').value.trim();state.banner.tagline=$('#bannerTaglineInput').value.trim();if(pendingBannerImage!==null)state.banner.image=pendingBannerImage;persist();renderBanner();closeModal('bannerModal')};
 $('#deleteBanner').onclick=()=>{state.banner.image='';pendingBannerImage=null;persist();renderBanner();closeModal('bannerModal')};
 $('#shortcutFile').onchange=e=>readImage(e.target.files[0],d=>{pendingShortcutImage=d;$('#shortcutPreview').innerHTML=`<img src="${d}">`});
 $('#saveShortcut').onclick=()=>{const name=$('#shortcutName').value.trim();if(!name)return;const id=$('#shortcutId').value,item={id:id||'s'+Date.now(),name,emoji:$('#shortcutEmoji').value.trim()||'🖼️',image:pendingShortcutImage||'',size:state.design.tileWidth,height:156};if(id){const i=state.shortcuts.findIndex(x=>x.id===id);if(i>=0)state.shortcuts[i]=item}else state.shortcuts.push(item);persist();renderShortcuts();renderManager();closeModal('shortcutModal')};
 $('#deleteShortcut').onclick=()=>{delShortcut($('#shortcutId').value);closeModal('shortcutModal')};
-$('#saveDesign').onclick=()=>{if(pendingWallpaperImage!==null){state.wallpaper=pendingWallpaperImage;pendingWallpaperImage=null}state.design={page:$('#pageColor').value,card:$('#cardColor').value,text:$('#textColor').value,brand:$('#brandColor').value,accent:$('#accentColor').value,icon:$('#iconColor').value,dock:$('#dockColor').value,side:$('#sideColor').value,line:$('#lineColor').value,bannerHeight:Number($('#bannerHeight').value),tileWidth:Number($('#tileWidth').value)};persist();renderDesign();closeModal('settingsModal');toast('সেভ হয়েছে')};
-$('#resetDesign').onclick=()=>{state.design=structuredClone(defaultState.design);state.wallpaper='';pendingWallpaperImage=null;persist();renderDesign()};
+$('#saveDesign').onclick=()=>{if(pendingWallpaperImage!==null){state.wallpaper=pendingWallpaperImage;state.sceneryId='';pendingWallpaperImage=null}state.design={page:$('#pageColor').value,card:$('#cardColor').value,text:$('#textColor').value,brand:$('#brandColor').value,accent:$('#accentColor').value,icon:$('#iconColor').value,dock:$('#dockColor').value,side:$('#sideColor').value,line:$('#lineColor').value,bannerHeight:Number($('#bannerHeight').value),tileWidth:Number($('#tileWidth').value)};persist();renderDesign();renderThemePresets();closeModal('settingsModal');toast('সেভ হয়েছে')};
+$('#resetDesign').onclick=()=>{state.design=structuredClone(defaultState.design);state.wallpaper='';state.sceneryId='';state.themeName='Royal Indigo';pendingWallpaperImage=null;persist();renderDesign();renderThemePresets()};
 function setSettingsSide(s){$('#settingsModal').classList.toggle('left-side',s==='left');$('#settingsLeft').classList.toggle('active',s==='left');$('#settingsRight').classList.toggle('active',s!=='left');localStorage.setItem(KEYS.side,s)}
 $('#settingsLeft').onclick=()=>setSettingsSide('left');$('#settingsRight').onclick=()=>setSettingsSide('right');setSettingsSide(localStorage.getItem(KEYS.side)||'right');
 $('#settingsBannerFile').onchange=e=>readImage(e.target.files[0],d=>{pendingBannerImage=d;$('#settingsBannerPreview').innerHTML=`<img src="${d}">`});
