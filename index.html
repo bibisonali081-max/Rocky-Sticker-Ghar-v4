@@ -3,128 +3,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#f5f8fc">
+<meta name="theme-color" content="#f1f5f9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>RSG – Rocky Sticker Ghar | Complete Management Software</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
-:root{--page:#f4f7fb;--card:#fff;--ink:#26384d;--muted:#718096;--line:#e1e9f2;--brand:#c65353;--accent:#5b9fbd;--dock:#fff;--side:#fff;--shadow:0 10px 28px rgba(36,65,98,.09);--radius:19px}
+:root{--page:#f1f5f9;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#0f172a;--accent:#4f46e5;--dock:#0f172a;--side:#0f172a;--shadow:0 12px 32px rgba(15,23,42,.08);--radius:19px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--page);color:var(--ink);font-family:'Hind Siliguri',sans-serif;overflow-x:clip;max-width:100%}
 button,input,textarea,select{font:inherit;max-width:100%}
 button{cursor:pointer}
-.top{height:68px;position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:14px;max-width:100%}
-.menu-toggle,.top-action{width:40px;height:40px;flex:0 0 40px;border:1px solid var(--line);border-radius:12px;background:#f8fbff;color:#34465d;font-size:20px}
+.top{height:68px;position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:14px;max-width:100%}
+.menu-toggle,.top-action{width:40px;height:40px;flex:0 0 40px;border:1px solid var(--line);border-radius:12px;background:#f8fafc;color:#0f172a;font-size:20px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-logo{width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:linear-gradient(140deg,#b91c1c,#fa7770);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;box-shadow:0 5px 14px #c628282b}
+.brand-logo{width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:linear-gradient(135deg,#0f172a,#4f46e5);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;box-shadow:0 6px 16px rgba(79,70,229,.28)}
 .brand b{font-size:17px;display:block;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{font-size:11px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topfill{flex:1;min-width:4px}
-.top-status{font-size:12px;color:#18865e;display:flex;align-items:center;gap:7px;white-space:nowrap}
-.green-dot{width:9px;height:9px;border-radius:50%;background:#19b978;flex:0 0 9px}
+.top-status{font-size:12px;color:#0f766e;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.green-dot{width:9px;height:9px;border-radius:50%;background:#10b981;flex:0 0 9px}
 .date-time{text-align:right;font-size:12px;line-height:1.3;white-space:nowrap}
 .date-time small{display:block;color:var(--muted)}
 .shell{display:flex;min-height:calc(100vh - 68px);width:100%;max-width:100%;overflow-x:clip}
-.sidebar{width:252px;flex:0 0 252px;background:var(--side);border-right:1px solid var(--line);padding:17px 12px 100px;transition:.25s;overflow:hidden}
+.sidebar{width:252px;flex:0 0 252px;background:var(--side);color:#cbd5e1;border-right:1px solid #1e293b;padding:17px 12px 100px;transition:.25s;overflow:hidden}
 .sidebar.hide{width:0;flex-basis:0;padding-left:0;padding-right:0;border:0}
-.side-caption{font-size:11px;font-weight:700;color:#93a0b0;padding:5px 11px 13px;letter-spacing:.7px}
+.side-caption{font-size:11px;font-weight:700;color:#64748b;padding:5px 11px 13px;letter-spacing:.7px}
 .menu-list{display:grid;gap:5px}
-.menu-list button{display:flex;align-items:center;gap:12px;text-align:left;white-space:nowrap;border:0;background:transparent;padding:12px 12px;border-radius:11px;color:#43536a;font-weight:600}
-.menu-list button:hover{background:#f3f7fc;color:var(--brand)}
-.menu-list button.active{background:#fff0f0;color:var(--brand);box-shadow:inset 3px 0 var(--brand)}
-.menu-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#fff,#edf5ff);box-shadow:0 2px 6px #17365312;border:1px solid #e4edf7}
+.menu-list button{display:flex;align-items:center;gap:12px;text-align:left;white-space:nowrap;border:0;background:transparent;padding:12px 12px;border-radius:11px;color:#cbd5e1;font-weight:600}
+.menu-list button:hover{background:#1e293b;color:#fff}
+.menu-list button.active{background:linear-gradient(90deg,rgba(79,70,229,.28),rgba(79,70,229,.06));color:#fff;box-shadow:inset 3px 0 #6366f1}
+.menu-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;background:#1e293b;border:1px solid #334155}
 .menu-icon svg{width:21px;height:21px;display:block}
 .main{width:100%;min-width:0;flex:1;max-width:1700px;margin:auto;padding:22px 24px 105px;overflow-x:clip}
 .page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px;flex-wrap:wrap}
 .page-heading h1{font-size:24px;margin:0}
 .page-heading p{font-size:13px;color:var(--muted);margin:1px 0 0}
-.banner{height:clamp(190px,22vw,300px);border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(110deg,#e5f2ff,#fff 55%,#d8ecff);border:1px solid #dce8f4;box-shadow:var(--shadow);display:flex;align-items:center;margin-bottom:20px}
+.banner{height:clamp(190px,22vw,300px);border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(115deg,#e0e7ff,#f8fafc 55%,#dbeafe);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:center;margin-bottom:20px}
 .banner-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .banner.has-image .banner-image{display:block}
 .banner-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.96),rgba(255,255,255,.76) 48%,rgba(255,255,255,.04));pointer-events:none}
 .banner.no-image .banner-shade{display:none}
 .banner-copy{position:relative;z-index:2;padding:28px 34px;max-width:72%;pointer-events:none}
-.banner-copy h2{font-size:clamp(24px,3.6vw,42px);line-height:1.12;margin:0 0 7px;color:#183c63;font-weight:800}
-.banner-copy p{margin:3px 0;color:#4b6178;font-size:15px}
-.banner-copy .banner-tagline{font-weight:700;color:#ad242b}
-.banner-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:7px;color:#59718b;text-align:center;padding:12px}
+.banner-copy h2{font-size:clamp(24px,3.6vw,42px);line-height:1.12;margin:0 0 7px;color:#0f172a;font-weight:800}
+.banner-copy p{margin:3px 0;color:#475569;font-size:15px}
+.banner-copy .banner-tagline{font-weight:700;color:#4f46e5}
+.banner-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:7px;color:#475569;text-align:center;padding:12px}
 .banner.no-image .banner-empty{display:flex}
 .mobile-app-grid{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:18px}
-.mobile-app-tile{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink);box-shadow:0 3px 10px #1736530a}
-.mobile-app-tile span[data-icon]{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#fff,#eef5ff);border:1px solid #e4edf7}
+.mobile-app-tile{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink);box-shadow:0 4px 12px rgba(15,23,42,.05)}
+.mobile-app-tile span[data-icon]{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#f1f5f9;border:1px solid var(--line)}
 .mobile-app-tile svg{width:22px;height:22px}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px;gap:12px;flex-wrap:wrap}
 .section-head h2{font-size:18px;margin:0}
 .section-head p{font-size:12px;color:var(--muted);margin:2px 0 0}
 .shortcut-area{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow);max-width:100%;overflow:hidden}
 .shortcut-strip{display:flex;gap:13px;overflow-x:auto;padding:3px 2px 11px;scrollbar-width:thin}
-.shortcut-card{flex:0 0 150px;min-width:150px;height:156px;border:1px solid #e2eaf3;border-radius:16px;background:#fbfdff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 10px #17365309}
-.shortcut-photo{height:112px;width:100%;background:linear-gradient(145deg,#e5f2ff,#fff5f0 55%,#f0edff);display:grid;place-items:center;overflow:hidden;font-size:40px}
+.shortcut-card{flex:0 0 150px;min-width:150px;height:156px;border:1px solid var(--line);border-radius:16px;background:#f8fafc;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(15,23,42,.05)}
+.shortcut-photo{height:112px;width:100%;background:linear-gradient(145deg,#e0e7ff,#f8fafc 55%,#e0f2fe);display:grid;place-items:center;overflow:hidden;font-size:40px}
 .shortcut-photo img{width:100%;height:100%;object-fit:cover}
-.shortcut-name{height:43px;display:flex;align-items:center;justify-content:center;padding:4px 8px;text-align:center;font-size:13px;font-weight:700;color:#344961}
-.dock{position:fixed;z-index:18;bottom:0;left:252px;right:0;min-height:76px;background:color-mix(in srgb,var(--dock) 96%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;align-items:stretch;justify-content:flex-start;gap:5px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));transition:left .25s;overflow-x:auto}
+.shortcut-name{height:43px;display:flex;align-items:center;justify-content:center;padding:4px 8px;text-align:center;font-size:13px;font-weight:700;color:#0f172a}
+.dock{position:fixed;z-index:18;bottom:0;left:252px;right:0;min-height:76px;background:rgba(15,23,42,.96);backdrop-filter:blur(14px);border-top:1px solid #1e293b;display:flex;align-items:stretch;justify-content:flex-start;gap:5px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));transition:left .25s;overflow-x:auto}
 .dock.full{left:0}
-.dock button{flex:0 0 82px;min-width:82px;border:0;background:transparent;border-radius:10px;padding:5px 3px;color:#52647a;font-size:12px;font-weight:700;line-height:1.2}
-.dock button span[data-icon]{width:32px;height:32px;margin:0 auto 3px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#fff,#eef5ff);border:1px solid #e4edf7}
+.dock button{flex:0 0 82px;min-width:82px;border:0;background:transparent;border-radius:10px;padding:5px 3px;color:#94a3b8;font-size:12px;font-weight:700;line-height:1.2}
+.dock button span[data-icon]{width:32px;height:32px;margin:0 auto 3px;display:grid;place-items:center;border-radius:10px;background:#1e293b;border:1px solid #334155}
 .dock button span[data-icon] svg{width:22px;height:22px}
-.dock button.active,.dock button:hover{background:#fff0f0;color:var(--brand)}
-.modal-backdrop{position:fixed;inset:0;z-index:60;background:#10243b77;display:none;align-items:center;justify-content:center;padding:16px}
+.dock button.active,.dock button:hover{background:rgba(79,70,229,.22);color:#fff}
+.modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(2,6,23,.55);display:none;align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.open{display:flex}
-.modal{width:min(570px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:19px;padding:20px;box-shadow:0 25px 80px #0b1e3470}
+.modal{width:min(570px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:19px;padding:20px;box-shadow:0 25px 80px rgba(2,6,23,.45)}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap}
 .modal-head h2{font-size:19px;margin:0}
-.close{border:0;border-radius:9px;background:#eef3f8;width:34px;height:34px;font-size:21px;color:#43536a}
-.field{display:grid;gap:5px;margin:12px 0;font-size:13px;font-weight:600;color:#41536a}
-.field input,.field textarea,.field select{width:100%;border:1px solid #dce5ef;border-radius:10px;padding:10px 11px;background:#fbfdff;color:#24364c}
-.upload-box{border:1px dashed #9db7d0;border-radius:13px;padding:15px;background:#f7fbff;text-align:center}
-.preview{height:130px;border-radius:11px;overflow:hidden;background:#edf4fb;margin-top:10px;display:grid;place-items:center;color:#71869b}
+.close{border:0;border-radius:9px;background:#f1f5f9;width:34px;height:34px;font-size:21px;color:#0f172a}
+.field{display:grid;gap:5px;margin:12px 0;font-size:13px;font-weight:600;color:#334155}
+.field input,.field textarea,.field select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 11px;background:#f8fafc;color:#0f172a}
+.upload-box{border:1px dashed #94a3b8;border-radius:13px;padding:15px;background:#f8fafc;text-align:center}
+.preview{height:130px;border-radius:11px;overflow:hidden;background:#eef2ff;margin-top:10px;display:grid;place-items:center;color:#64748b}
 .preview img{width:100%;height:100%;object-fit:contain}
 .modal-actions{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
 .actions-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:var(--brand);color:#fff}
-.btn.light{background:#edf2f7;color:#43536a}
-.btn.danger{background:#fff0f0;color:#b42323}
-.hint{font-size:11px;color:#7b8a9b;font-weight:500}
-.toast{position:fixed;right:18px;top:82px;z-index:120;background:#193e60;color:#fff;border-radius:11px;padding:11px 15px;font-size:13px;display:none;box-shadow:var(--shadow)}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:#4f46e5;color:#fff}
+.btn.light{background:#f1f5f9;color:#0f172a}
+.btn.danger{background:#fef2f2;color:#b91c1c}
+.hint{font-size:11px;color:#64748b;font-weight:500}
+.toast{position:fixed;right:18px;top:82px;z-index:120;background:#0f172a;color:#fff;border-radius:11px;padding:11px 15px;font-size:13px;display:none;box-shadow:var(--shadow)}
 .toast.show{display:block}
-.settings-section{border:1px solid #e2eaf2;border-radius:13px;padding:13px;margin:12px 0;background:#fbfdff}
-.settings-section h3{font-size:14px;margin:0 0 9px;color:#35516c}
+.settings-section{border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0;background:#f8fafc}
+.settings-section h3{font-size:14px;margin:0 0 9px;color:#0f172a}
 .settings-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .manager-list{display:grid;gap:8px;margin-top:10px}
-.manager-item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px;border:1px solid #e2eaf2;background:#fff;border-radius:11px}
-.manager-thumb{width:48px;height:48px;border-radius:9px;background:#edf4fb;display:grid;place-items:center;overflow:hidden;font-size:22px}
+.manager-item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px;border:1px solid var(--line);background:#fff;border-radius:11px}
+.manager-thumb{width:48px;height:48px;border-radius:9px;background:#eef2ff;display:grid;place-items:center;overflow:hidden;font-size:22px}
 .manager-thumb img{width:100%;height:100%;object-fit:cover}
-.manager-name{font-size:13px;font-weight:700;color:#334b64}
+.manager-name{font-size:13px;font-weight:700;color:#0f172a}
 .manager-controls{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
-.manager-controls button{border:1px solid #dce5ef;background:#f7faff;border-radius:8px;padding:5px 8px;font-size:11px;color:#3c536b}
-.manager-controls button.delete{color:#b42323;background:#fff5f5;border-color:#f2d1d1}
-.settings-backdrop{align-items:stretch;justify-content:flex-end;padding:10px;background:rgba(18,35,54,.20)}
+.manager-controls button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;padding:5px 8px;font-size:11px;color:#0f172a}
+.manager-controls button.delete{color:#b91c1c;background:#fef2f2;border-color:#fecaca}
+.settings-backdrop{align-items:stretch;justify-content:flex-end;padding:10px;background:rgba(2,6,23,.25)}
 .settings-backdrop .modal{width:min(560px,94vw);height:calc(100vh - 20px);max-height:none;border-radius:18px;overflow:auto}
 .settings-backdrop.left-side{justify-content:flex-start}
 .settings-move{display:flex;gap:6px;margin-left:auto;margin-right:8px}
-.settings-move button{border:1px solid #dce6f0;background:#f5f8fc;border-radius:9px;padding:6px 9px;font-size:12px;font-weight:700}
-.settings-move button.active{background:#eaf3fb;border-color:#9fc4e2;color:#245d89}
+.settings-move button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:9px;padding:6px 9px;font-size:12px;font-weight:700}
+.settings-move button.active{background:#e0e7ff;border-color:#818cf8;color:#3730a3}
 .color-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 14px}
-.color-preset{border:1px solid #e0e7ef;background:#fff;border-radius:12px;padding:8px 5px;font-size:11px;font-weight:700}
+.color-preset{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 5px;font-size:11px;font-weight:700}
 .color-preset i{display:block;height:20px;border-radius:7px;margin-bottom:5px;background:linear-gradient(90deg,var(--p1) 0 50%,var(--p2) 50%)}
 .color-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.color-grid input[type=color]{width:100%;height:38px;border:1px solid #e1e8ef;border-radius:9px}
+.color-grid input[type=color]{width:100%;height:38px;border:1px solid var(--line);border-radius:9px}
 .page-view{display:none;min-height:55vh}
 .page-view.active{display:block}
 .rsg-board-wrap{display:flex;flex-direction:column;gap:14px}
 .rsg-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
 .rsg-filters,.rsg-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rsg-filters label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
-.rsg-filters input,.rsg-filters button,.rsg-btn{border:1px solid #cbdcf0;background:#f7fbff;color:#173653;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700}
-.rsg-btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
-.rsg-btn.warn{background:#fff3e0;color:#b45309;border-color:#f5c27a}
-.rsg-btn.ok{background:#15803d;color:#fff;border-color:#15803d}
-.rsg-btn.danger{background:#fff0f0;color:#b42323;border-color:#f2d1d1}
+.rsg-filters input,.rsg-filters button,.rsg-btn{border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700}
+.rsg-btn.primary{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.rsg-btn.warn{background:#fffbeb;color:#b45309;border-color:#fcd34d}
+.rsg-btn.ok{background:#059669;color:#fff;border-color:#059669}
+.rsg-btn.danger{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
 .rsg-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .rsg-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .rsg-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.rsg-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:13px;cursor:pointer;box-shadow:0 4px 14px rgba(23,54,83,.06);min-width:0}
+.rsg-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:13px;cursor:pointer;box-shadow:0 4px 14px rgba(15,23,42,.05);min-width:0}
 .rsg-card small{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:6px}
 .rsg-card b{display:block;font-size:20px;color:var(--ink)}
 .rsg-card .sub{margin-top:6px;font-size:12px;color:var(--muted);font-weight:600}
@@ -133,39 +133,39 @@ button{cursor:pointer}
 .rsg-panel-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .rsg-panel-head h3{margin:0;font-size:16px}
 .stock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:11px}
-.stock-card{border:1px solid var(--line);border-radius:15px;background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 12px rgba(23,54,83,.06)}
-.stock-card img{width:100%;height:122px;object-fit:cover;background:#eef5fc;display:block}
+.stock-card{border:1px solid var(--line);border-radius:15px;background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 12px rgba(15,23,42,.05)}
+.stock-card img{width:100%;height:122px;object-fit:cover;background:#eef2ff;display:block}
 .stock-body{padding:9px;display:flex;flex-direction:column;gap:5px;flex:1}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#e8f4ff;color:#1d639e;width:fit-content}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#e0e7ff;color:#3730a3;width:fit-content}
 .badge.red{background:#fee2e2;color:#b91c1c}
 .badge.green{background:#dcfce7;color:#15803d}
 .stock-ops{display:flex;gap:5px;margin-top:auto;padding-top:6px}
 .stock-ops button{flex:1;border:0;border-radius:8px;padding:6px;font-size:12px;font-weight:700}
 .cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.cat-chip{border:1px solid #cbdcf0;background:#f8fbff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:#334961}
-.cat-chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.cat-chip{border:1px solid #cbd5e1;background:#f8fafc;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:#0f172a}
+.cat-chip.active{background:#4f46e5;color:#fff;border-color:#4f46e5}
 .tier-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.tier-btn{border:1px solid #cbdcf0;background:#f8fbff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px}
-.tier-btn.active{background:#15803d;color:#fff;border-color:#15803d}
-.memo-box{border:1px solid #cbdcf0;border-radius:14px;padding:14px;background:#fff}
+.tier-btn{border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px}
+.tier-btn.active{background:#059669;color:#fff;border-color:#059669}
+.memo-box{border:1px solid #cbd5e1;border-radius:14px;padding:14px;background:#fff}
 .memo-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
-.memo-table th,.memo-table td{border-bottom:1px solid #e6eef6;padding:7px 6px;text-align:left}
+.memo-table th,.memo-table td{border-bottom:1px solid #e2e8f0;padding:7px 6px;text-align:left}
 .table-wrap{width:100%;overflow-x:auto}
-.list-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#fbfdff;flex-wrap:wrap}
+.list-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#f8fafc;flex-wrap:wrap}
 .list-row img{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:0 0 54px}
 .rsg-dock-list{display:flex;flex-direction:column;gap:7px;margin:10px 0}
-.rsg-dock-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #e2ecf5;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700}
-.rsg-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:99999}
+.rsg-dock-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700}
+.rsg-modal{position:fixed;inset:0;background:rgba(2,6,23,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:99999}
 .rsg-modal.open{display:flex}
 .rsg-modal-box{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .rsg-field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;font-size:13px;font-weight:700}
-.rsg-field input,.rsg-field select,.rsg-field textarea{border:1px solid #c5d6e8;border-radius:10px;padding:9px 11px;font-size:14px;width:100%}
-.lock-screen{position:fixed;inset:0;z-index:200000;background:linear-gradient(155deg,#10243b,#1c3b5c 55%,#2b1d2e);display:flex;align-items:center;justify-content:center;padding:18px;color:#fff}
+.rsg-field input,.rsg-field select,.rsg-field textarea{border:1px solid #cbd5e1;border-radius:10px;padding:9px 11px;font-size:14px;width:100%}
+.lock-screen{position:fixed;inset:0;z-index:200000;background:linear-gradient(145deg,#020617,#0f172a 55%,#1e1b4b);display:flex;align-items:center;justify-content:center;padding:18px;color:#fff}
 .lock-screen.unlocked{display:none}
-.lock-box{width:min(420px,100%);background:rgba(255,255,255,.97);color:#1c2b40;border-radius:24px;padding:24px;box-shadow:0 28px 80px rgba(0,0,0,.45);text-align:center}
-.lock-badge{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(140deg,#b91c1c,#fa7770);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800}
+.lock-box{width:min(420px,100%);background:rgba(255,255,255,.98);color:#0f172a;border-radius:24px;padding:24px;box-shadow:0 28px 80px rgba(0,0,0,.45);text-align:center}
+.lock-badge{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(135deg,#0f172a,#4f46e5);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800}
 .lock-actions{display:grid;gap:10px;margin-top:14px}
-.camera-box{margin-top:12px;border:1px solid #dce5ef;border-radius:14px;overflow:hidden;background:#0f172a;display:none}
+.camera-box{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#020617;display:none}
 .camera-box.open{display:block}
 .camera-box video{width:100%;max-height:240px;object-fit:cover;display:block}
 .barcode-sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
@@ -173,7 +173,7 @@ button{cursor:pointer}
 .bc-label.small{font-size:10px;padding:5px}
 .bc-label.medium{font-size:12px;padding:8px}
 .bc-label.large{font-size:14px;padding:12px}
-.bc-bars{height:28px;margin:4px 0;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px)}
+.bc-bars{height:28px;margin:4px 0;background:repeating-linear-gradient(90deg,#0f172a 0 2px,#fff 2px 4px,#0f172a 4px 5px,#fff 5px 8px)}
 @media print{
   .top,.sidebar,.dock,.rsg-toolbar,.rsg-actions,.modal-backdrop,.rsg-modal,.lock-screen,#homePage,#boardPage,#stockEntryPage,#radiumPage,#onlineStockPage,#ledgerPage,#expensePage,#profitPage,#rsgAppControlPanel,#billCatalogWrap,.no-print{display:none!important}
   .main{padding:0!important;max-width:100%!important}
@@ -268,7 +268,6 @@ button{cursor:pointer}
    <div class="banner-empty"><strong>আপনার নিজের প্রচারমূলক ব্যানার যোগ করুন</strong><span>ছবি আপলোড করে সাজিয়ে নিন</span></div>
   </section>
 
-  <!-- মোবাইলের জন্য সাজানো-গোছানো অ্যাপ গ্রিড (ডানে-বামে টানাটানি নেই) -->
   <div class="mobile-app-grid" id="mobileAppGrid"></div>
 
   <div class="section-head"><div><h2>মেশিন ও পরিষেবা</h2><p>দোকানের মেশিন ও পরিষেবার পরিচিতি</p></div></div>
@@ -319,8 +318,8 @@ button{cursor:pointer}
    </div>
    <div class="cat-chips" id="stockCatChips"></div>
    <div class="rsg-grid-4" style="margin-bottom:10px">
-    <input type="text" id="stockSearchInput" placeholder="নাম বা কোড খুঁজুন..." style="border:1px solid #cbdcf0;border-radius:10px;padding:7px 11px;font-size:13px">
-    <select id="stockCounterFilter" style="border:1px solid #cbdcf0;border-radius:10px;padding:7px 11px;font-size:13px">
+    <input type="text" id="stockSearchInput" placeholder="নাম বা কোড খুঁজুন..." style="border:1px solid #cbd5e1;border-radius:10px;padding:7px 11px;font-size:13px">
+    <select id="stockCounterFilter" style="border:1px solid #cbd5e1;border-radius:10px;padding:7px 11px;font-size:13px">
      <option value="all">সব কাউন্টার একসাথে</option>
      <option value="c1">১. মেন ক্যাশ</option><option value="c2">২. হেলমেট ক্যাশ</option><option value="c3">৩. চাবি ক্যাশ</option><option value="c4">৪. মোবাইলের স্টিকার</option><option value="c5">৫. জেরক্স প্রিন্ট</option>
     </select>
@@ -534,14 +533,14 @@ button{cursor:pointer}
    <button class="color-preset" type="button" data-theme="lavender"><i style="--p1:#f4f1ff;--p2:#8171bd"></i>ল্যাভেন্ডার</button>
   </div>
   <div class="color-grid">
-   <label class="field">ব্যাকগ্রাউন্ড<input type="color" id="pageColor" value="#f4f7fb"></label>
+   <label class="field">ব্যাকগ্রাউন্ড<input type="color" id="pageColor" value="#f1f5f9"></label>
    <label class="field">কার্ড<input type="color" id="cardColor" value="#ffffff"></label>
-   <label class="field">লেখা<input type="color" id="textColor" value="#26384d"></label>
-   <label class="field">প্রধান<input type="color" id="brandColor" value="#c65353"></label>
-   <label class="field">দ্বিতীয়<input type="color" id="accentColor" value="#5b9fbd"></label>
-   <label class="field">ডকবার<input type="color" id="dockColor" value="#ffffff"></label>
-   <label class="field">সাইড মেনু<input type="color" id="sideColor" value="#ffffff"></label>
-   <label class="field">বর্ডার<input type="color" id="lineColor" value="#e1e9f2"></label>
+   <label class="field">লেখা<input type="color" id="textColor" value="#0f172a"></label>
+   <label class="field">প্রধান<input type="color" id="brandColor" value="#0f172a"></label>
+   <label class="field">দ্বিতীয়<input type="color" id="accentColor" value="#4f46e5"></label>
+   <label class="field">ডকবার<input type="color" id="dockColor" value="#0f172a"></label>
+   <label class="field">সাইড মেনু<input type="color" id="sideColor" value="#0f172a"></label>
+   <label class="field">বর্ডার<input type="color" id="lineColor" value="#e2e8f0"></label>
   </div>
   <label class="field">ব্যানার উচ্চতা <input type="range" id="bannerHeight" min="150" max="440" step="10" value="240"><span class="hint" id="bannerHeightValue">240 px</span></label>
   <label class="field">কার্ড প্রস্থ <input type="range" id="tileWidth" min="110" max="280" step="5" value="150"><span class="hint" id="tileWidthValue">150 px</span></label>
@@ -569,7 +568,7 @@ button{cursor:pointer}
 
 <div class="rsg-modal" id="catModal"><div class="rsg-modal-box">
  <div class="rsg-panel-head"><h3>কাস্টম ক্যাটাগরি</h3><button type="button" class="rsg-btn" onclick="closeModal('catModal')">×</button></div>
- <div class="actions-right" style="margin-bottom:10px"><input type="text" id="newCatInput" placeholder="নতুন ক্যাটাগরির নাম" style="flex:1;border:1px solid #cbdcf0;border-radius:10px;padding:8px"><button type="button" class="rsg-btn primary" id="addCatBtn">যোগ</button></div>
+ <div class="actions-right" style="margin-bottom:10px"><input type="text" id="newCatInput" placeholder="নতুন ক্যাটাগরির নাম" style="flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:8px"><button type="button" class="rsg-btn primary" id="addCatBtn">যোগ</button></div>
  <div class="rsg-dock-list" id="catListBox"></div>
 </div></div>
 
@@ -607,22 +606,22 @@ const defaultState={
     {id:'s5',name:'স্টিকার',emoji:'🎨',image:'',size:150,height:156},
     {id:'s6',name:'জেরক্স',emoji:'🖨️',image:'',size:150,height:156}
   ],
-  design:{page:'#f4f7fb',card:'#ffffff',text:'#26384d',brand:'#c65353',accent:'#5b9fbd',dock:'#ffffff',side:'#ffffff',line:'#e1e9f2',bannerHeight:240,tileWidth:150}
+  design:{page:'#f1f5f9',card:'#ffffff',text:'#0f172a',brand:'#0f172a',accent:'#4f46e5',dock:'#0f172a',side:'#0f172a',line:'#e2e8f0',bannerHeight:240,tileWidth:150}
 };
 const DEFAULT_BOARD={
   privacyLocked:true,blurLocked:true,stockSell:0,stockBuy:0,monthProfit:0,
   counters:{
-    c1:{name:'১. মেন ক্যাশ',cash:0,upi:0,color:'#16a34a'},
-    c2:{name:'২. হেলমেট ক্যাশ',cash:0,upi:0,color:'#0284c7'},
+    c1:{name:'১. মেন ক্যাশ',cash:0,upi:0,color:'#059669'},
+    c2:{name:'২. হেলমেট ক্যাশ',cash:0,upi:0,color:'#4f46e5'},
     c3:{name:'৩. চাবি ক্যাশ',cash:0,upi:0,color:'#d97706'},
-    c4:{name:'৪. মোবাইলের স্টিকার ক্যাশ',cash:0,upi:0,color:'#0d9488'},
-    c5:{name:'৫. জেরক্স প্রিন্ট আউট ক্যাশ',cash:0,upi:0,color:'#15803d'}
+    c4:{name:'৪. মোবাইলের স্টিকার ক্যাশ',cash:0,upi:0,color:'#0284c7'},
+    c5:{name:'৫. জেরক্স প্রিন্ট আউট ক্যাশ',cash:0,upi:0,color:'#0f766e'}
   },
   vault:{
-    mainBank:{name:'মেইন ব্যাংক অ্যাকাউন্ট',bal:0,color:'#0284c7'},
-    otherBank:{name:'অন্য ব্যাংক অ্যাকাউন্ট',bal:0,color:'#2563eb'},
-    homeSafe:{name:'ঘরের জমা (সেফ)',bal:0,color:'#ea580c'},
-    wallet:{name:'মানিব্যাগ (পকেট)',bal:0,color:'#0d9488'}
+    mainBank:{name:'মেইন ব্যাংক অ্যাকাউন্ট',bal:0,color:'#4f46e5'},
+    otherBank:{name:'অন্য ব্যাংক অ্যাকাউন্ট',bal:0,color:'#1d4ed8'},
+    homeSafe:{name:'ঘরের জমা (সেফ)',bal:0,color:'#d97706'},
+    wallet:{name:'মানিব্যাগ (পকেট)',bal:0,color:'#0f766e'}
   },
   entries:[]
 };
@@ -662,21 +661,21 @@ $$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.datase
 $$('.modal-backdrop,.rsg-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 
 const iconArt={
-  board:'<rect x="3" y="3" width="18" height="18" rx="4" fill="#e9f3ff" stroke="#367fc4" stroke-width="1.5"/><rect x="6" y="6" width="5" height="5" rx="1" fill="#e7a43b"/><rect x="13" y="6" width="5" height="5" rx="1" fill="#42b89a"/><rect x="6" y="13" width="5" height="5" rx="1" fill="#e66a78"/><rect x="13" y="13" width="5" height="5" rx="1" fill="#7b75d8"/>',
-  phone:'<rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="#e6f3ff" stroke="#2879c9" stroke-width="1.6"/><rect x="8" y="5" width="8" height="12" rx="1" fill="#79c6e8"/>',
-  search:'<circle cx="10.5" cy="10.5" r="6.5" fill="#e8f4ff" stroke="#2879c9" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="#e5a13b" stroke-width="3" stroke-linecap="round"/>',
-  box:'<path d="m12 2.8 8.5 4.6v9.2L12 21.2l-8.5-4.6V7.4z" fill="#ffe7c2" stroke="#c27a2b" stroke-width="1.5"/>',
-  radiumRoll:'<rect x="4" y="6" width="16" height="12" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/><ellipse cx="7" cy="12" rx="2.5" ry="6" fill="#fff" stroke="#b91c1c" stroke-width="1.5"/><circle cx="7" cy="12" r="1" fill="#b91c1c"/>',
-  barcode:'<path d="M4 5v14M7 5v14M9 5v14M12 5v14M15 5v14M17 5v14M20 5v14" stroke="#1e293b" stroke-width="1.8"/>',
-  bill:'<path d="M6 2.8h9l4 4v14.4H6z" fill="#fff1d7" stroke="#c58a35" stroke-width="1.5"/>',
-  globe:'<circle cx="12" cy="12" r="9" fill="#e2f7f1" stroke="#269b83" stroke-width="1.5"/>',
-  ledger:'<rect x="4" y="3" width="16" height="18" rx="2" fill="#fff0d8" stroke="#bd873c" stroke-width="1.5"/>',
-  home:'<path d="m2.8 11 9.2-8 9.2 8" fill="#ffe7d9" stroke="#d27b43" stroke-width="1.7"/>',
-  calculator:'<rect x="4" y="2.5" width="16" height="19" rx="3" fill="#e8f1ff" stroke="#557fb5" stroke-width="1.5"/>',
-  chart:'<path d="M4 20V4M4 20h17M6 16l4-4 3 2 6-7" fill="none" stroke="#269b83" stroke-width="2.2"/>',
-  plus:'<circle cx="12" cy="12" r="9" fill="#e4f6ed" stroke="#2a9b70" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="#25865f" stroke-width="2.4"/>',
-  settings:'<circle cx="12" cy="12" r="8" fill="#edf2ff" stroke="#637eae" stroke-width="1.6"/>',
-  cloud:'<path d="M6 18h11a4 4 0 0 0 .5-8A6 6 0 0 0 6 8.5 4.8 4.8 0 0 0 6 18Z" fill="#e5f2ff" stroke="#4388c4" stroke-width="1.5"/>'
+  board:'<rect x="3" y="3" width="18" height="18" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/><rect x="6" y="6" width="5" height="5" rx="1" fill="#f59e0b"/><rect x="13" y="6" width="5" height="5" rx="1" fill="#10b981"/><rect x="6" y="13" width="5" height="5" rx="1" fill="#6366f1"/><rect x="13" y="13" width="5" height="5" rx="1" fill="#0ea5e9"/>',
+  phone:'<rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.6"/><rect x="8" y="5" width="8" height="12" rx="1" fill="#818cf8"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>',
+  box:'<path d="m12 2.8 8.5 4.6v9.2L12 21.2l-8.5-4.6V7.4z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
+  radiumRoll:'<rect x="4" y="6" width="16" height="12" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/><ellipse cx="7" cy="12" rx="2.5" ry="6" fill="#fff" stroke="#4f46e5" stroke-width="1.5"/><circle cx="7" cy="12" r="1" fill="#4f46e5"/>',
+  barcode:'<path d="M4 5v14M7 5v14M9 5v14M12 5v14M15 5v14M17 5v14M20 5v14" stroke="#e2e8f0" stroke-width="1.8"/>',
+  bill:'<path d="M6 2.8h9l4 4v14.4H6z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
+  globe:'<circle cx="12" cy="12" r="9" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>',
+  ledger:'<rect x="4" y="3" width="16" height="18" rx="2" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>',
+  home:'<path d="m2.8 11 9.2-8 9.2 8" fill="#fef3c7" stroke="#d97706" stroke-width="1.7"/>',
+  calculator:'<rect x="4" y="2.5" width="16" height="19" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>',
+  chart:'<path d="M4 20V4M4 20h17M6 16l4-4 3 2 6-7" fill="none" stroke="#10b981" stroke-width="2.2"/>',
+  plus:'<circle cx="12" cy="12" r="9" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="#059669" stroke-width="2.4"/>',
+  settings:'<circle cx="12" cy="12" r="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.6"/>',
+  cloud:'<path d="M6 18h11a4 4 0 0 0 .5-8A6 6 0 0 0 6 8.5 4.8 4.8 0 0 0 6 18Z" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>'
 };
 function paintIcons(){$$('[data-icon]').forEach(el=>{el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(iconArt[el.dataset.icon]||iconArt.board)+'</svg>'})}
 function readImage(file,cb,max=900,q=.76){if(!file)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width||max,img.height||max));const c=document.createElement('canvas');c.width=Math.max(1,Math.round((img.width||max)*s));c.height=Math.max(1,Math.round((img.height||max)*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',q))};img.src=r.result};r.readAsDataURL(file)}
@@ -760,7 +759,7 @@ window.delCat=i=>{categories.splice(i,1);writeJSON(KEYS.cats,categories);renderC
 $('#manageCatBtn').onclick=()=>{renderCatUI();openModal('catModal')};
 $('#addCatBtn').onclick=()=>{const v=$('#newCatInput').value.trim();if(!v)return;if(!categories.includes(v)){categories.push(v);writeJSON(KEYS.cats,categories)}$('#newCatInput').value='';renderCatUI();toast('ক্যাটাগরি যোগ হয়েছে')};
 
-/* Board (Daily/Weekly/Monthly/Yearly + Hide & Blur) */
+/* Board */
 const fmtMoney=n=>boardState.privacyLocked?'••••':'₹'+Number(n||0).toLocaleString('en-IN');
 const valClass=()=>boardState.blurLocked?'blur-val':'';
 function syncStockVals(){
@@ -779,10 +778,10 @@ function renderBoard(){
   const monSale=sales.filter(e=>(e.date||'').startsWith(selM)).reduce((s,e)=>s+Number(e.amount||0),0);
   const yrSale=sales.filter(e=>(e.date||'').startsWith(selY)).reduce((s,e)=>s+Number(e.amount||0),0);
   $('#rsgSummaryGrid').innerHTML=[
-    ['মোট নগদ (৫ কাউন্টার)',cashSum,'#0d9488'],['কমন অনলাইন (UPI)',upiSum,'#0284c7'],
+    ['মোট নগদ (৫ কাউন্টার)',cashSum,'#059669'],['কমন অনলাইন (UPI)',upiSum,'#4f46e5'],
     ['দিনের বিক্রি',daySale,'#d97706'],['সপ্তাহের বিক্রি (৭ দিন)',weekSale,'#7c3aed'],
     ['মাসের বিক্রি',monSale,'#ea580c'],['সারা বছরের বিক্রি',yrSale,'#0f766e'],
-    ['স্টক ভ্যালু (বিক্রি)',boardState.stockSell,'#15803d'],['মাসের নিট লাভ',boardState.monthProfit,'#dc2626','profit']
+    ['স্টক ভ্যালু (বিক্রি)',boardState.stockSell,'#16a34a'],['মাসের নিট লাভ',boardState.monthProfit,'#dc2626','profit']
   ].map(([l,v,c,act])=>`<div class="rsg-card" style="border-left-color:${c}" onclick="${act==="profit"?"editProfit()":""}"><small>${l}</small><b class="${valClass()}">${fmtMoney(v)}</b></div>`).join('');
   $('#rsgCountersGrid').innerHTML=Object.entries(boardState.counters).map(([k,c])=>`<div class="rsg-card" style="border-left-color:${c.color}" onclick="openEntryModal('sale','${k}')"><small>${esc(c.name)}</small><b class="${valClass()}">${fmtMoney(c.cash)}</b><div class="sub">UPI: <span class="${valClass()}">${fmtMoney(c.upi)}</span></div></div>`).join('');
   $('#rsgVaultGrid').innerHTML=Object.entries(boardState.vault).map(([k,v])=>`<div class="rsg-card" style="border-left-color:${v.color}" onclick="openEntryModal('transfer','${k}')"><small>${esc(v.name)}</small><b class="${valClass()}">${fmtMoney(v.bal)}</b></div>`).join('');
@@ -808,7 +807,7 @@ $('#rsgCloseEntry').onclick=()=>$('#rsgEntryModal').classList.remove('open');
 $('#rsgEntryType').onchange=e=>{$('#rsgFromWrap').style.display=e.target.value==='transfer'?'flex':'none'};
 $('#rsgSaveEntry').onclick=()=>{const type=$('#rsgEntryType').value,fromAcc=$('#rsgFromAcc').value,toAcc=$('#rsgToAcc').value,ch=$('#rsgChannel').value,amt=Number($('#rsgAmount').value||0),note=$('#rsgNote').value.trim(),date=$('#rsgDate').value||isoToday();if(amt<=0){toast('সঠিক টাকা লিখুন');return}const add=(k,d)=>{if(boardState.counters[k])boardState.counters[k][ch==='upi'?'upi':'cash']=Number(boardState.counters[k][ch==='upi'?'upi':'cash']||0)+d;else if(boardState.vault[k])boardState.vault[k].bal=Number(boardState.vault[k].bal||0)+d};if(type==='transfer'){add(fromAcc,-amt);add(toAcc,amt)}else add(toAcc,amt);boardState.entries.unshift({type,from:fromAcc,to:toAcc,channel:ch,amount:amt,note,date});writeJSON(KEYS.board,boardState);$('#rsgEntryModal').classList.remove('open');renderBoard();toast('এন্ট্রি সেভ হয়েছে')};
 
-/* Stock + Customer-Safe + Auto Online Sync/Remove */
+/* Stock */
 function pushToOnlineStock(item){
   if(Number(item.qty||0)<=0){onlineList=onlineList.filter(x=>x.id!==item.id);writeJSON(KEYS.online,onlineList);syncToFirebase({id:'online_'+item.id,mode:'online_stock',title:item.name,outOfStock:true,createdAt:new Date().toISOString()},null);return}
   const entry={id:item.id,name:item.name,code:item.code||'',category:item.category||'',image:item.image||'',holdDays:3,updatedAt:new Date().toISOString()};
@@ -835,21 +834,21 @@ function renderStock(){
   renderCatUI();
   const q=($('#stockSearchInput').value||'').trim().toLowerCase(),cf=$('#stockCounterFilter').value;
   const rows=stockList.filter(it=>(!q||(it.name||'').toLowerCase().includes(q)||(it.code||'').toLowerCase().includes(q))&&(cf==='all'||it.counter===cf)&&(activeCatFilter==='all'||it.category===activeCatFilter));
-  $('#stockCardsGrid').innerHTML=rows.map(it=>`<div class="stock-card">${it.image?`<img src="${it.image}" alt="">`:'<div style="height:122px;display:grid;place-items:center;background:#eef5fc;font-size:32px">📦</div>'}<div class="stock-body"><b>${esc(it.name)}</b><span class="badge">${esc(it.category||'অন্যান্য')}</span><div class="hint">${esc(boardState.counters[it.counter]?.name||'ক্যাশ')} • <b>${it.qty} PCS</b></div>${(!customerSafePriceHide||stockViewMode==='entry')?`<div class="hint">কেনা ₹${it.buy} • বিক্রি ₹${it.sell} • ${esc(it.code)}</div>`:''}<div class="stock-ops"><button style="background:#fff3e0" onclick="editStock('${it.id}')">✏️ এডিট</button><button style="background:#e8f5e9" onclick="bumpStock('${it.id}',1)">+1</button><button style="background:#ffebee;color:#b42323" onclick="delStock('${it.id}')">✕</button></div></div></div>`).join('')||'<div class="hint">কোনো স্টক নেই</div>';
+  $('#stockCardsGrid').innerHTML=rows.map(it=>`<div class="stock-card">${it.image?`<img src="${it.image}" alt="">`:'<div style="height:122px;display:grid;place-items:center;background:#eef2ff;font-size:32px">📦</div>'}<div class="stock-body"><b>${esc(it.name)}</b><span class="badge">${esc(it.category||'অন্যান্য')}</span><div class="hint">${esc(boardState.counters[it.counter]?.name||'ক্যাশ')} • <b>${it.qty} PCS</b></div>${(!customerSafePriceHide||stockViewMode==='entry')?`<div class="hint">কেনা ₹${it.buy} • বিক্রি ₹${it.sell} • ${esc(it.code)}</div>`:''}<div class="stock-ops"><button style="background:#fef3c7" onclick="editStock('${it.id}')">✏️ এডিট</button><button style="background:#dcfce7" onclick="bumpStock('${it.id}',1)">+1</button><button style="background:#fee2e2;color:#b91c1c" onclick="delStock('${it.id}')">✕</button></div></div></div>`).join('')||'<div class="hint">কোনো স্টক নেই</div>';
 }
 window.editStock=id=>{const it=stockList.find(x=>x.id===id);if(!it)return;editStockId=id;$('#stName').value=it.name;$('#stCategory').value=it.category||categories[0];$('#stCounter').value=it.counter;$('#stBuy').value=it.buy;$('#stSell').value=it.sell;$('#stQty').value=it.qty;$('#stCode').value=it.code;selectPage('স্টক এন্ট্রি')};
 window.bumpStock=(id,d)=>{const it=stockList.find(x=>x.id===id);if(!it)return;it.qty=Math.max(0,Number(it.qty||0)+d);writeJSON(KEYS.stock,stockList);pushToOnlineStock(it);renderStock()};
 window.delStock=id=>{if(!confirm('এই স্টক মুছে দেবেন?'))return;stockList=stockList.filter(x=>x.id!==id);onlineList=onlineList.filter(x=>x.id!==id);writeJSON(KEYS.stock,stockList);writeJSON(KEYS.online,onlineList);renderStock()};
 $('#pushAllOnlineBtn').onclick=()=>{stockList.forEach(pushToOnlineStock);renderOnlineStock();toast('সব স্টক অনলাইনে সিঙ্ক হয়েছে')};
 
-/* Radium Stock Entry */
+/* Radium */
 function calcRadArea(){const sqIn=Math.round((Number($('#radW').value||0)*12)*(Number($('#radH').value||0)*12));$('#radAreaPreview').textContent=`মোট: ${sqIn} sq.in`;return sqIn}
 $('#radW').oninput=calcRadArea;$('#radH').oninput=calcRadArea;
 $('#saveRadBtn').onclick=()=>{const name=$('#radName').value.trim();if(!name){toast('রোল নাম দিন');return}const sqIn=calcRadArea(),buyRate=Number($('#radBuy').value||1.5),f=$('#radFile').files[0];const save=(img)=>{radList.unshift({id:'r_'+Date.now(),name,sqIn,buyRate,image:img||''});$('#radFile').value='';writeJSON(KEYS.radium,radList);renderRadium();toast('রেডিয়াম রোল সেভ হয়েছে')};if(f)readImage(f,save,700,.75);else save(null)};
-function renderRadium(){calcRadArea();$('#radStockGrid').innerHTML=radList.map(r=>`<div class="stock-card">${r.image?`<img src="${r.image}" alt="">`:'<div style="height:122px;display:grid;place-items:center;background:#fee2e2;font-size:32px">🧻</div>'}<div class="stock-body"><b>${esc(r.name)}</b><div class="hint">${r.sqIn} sq.in • কেনা ₹${r.buyRate}</div><div class="stock-ops"><button style="background:#ffebee;color:#b42323" onclick="delRad('${r.id}')">মুছুন</button></div></div></div>`).join('')}
+function renderRadium(){calcRadArea();$('#radStockGrid').innerHTML=radList.map(r=>`<div class="stock-card">${r.image?`<img src="${r.image}" alt="">`:'<div style="height:122px;display:grid;place-items:center;background:#e0e7ff;font-size:32px">🧻</div>'}<div class="stock-body"><b>${esc(r.name)}</b><div class="hint">${r.sqIn} sq.in • কেনা ₹${r.buyRate}</div><div class="stock-ops"><button style="background:#fee2e2;color:#b91c1c" onclick="delRad('${r.id}')">মুছুন</button></div></div></div>`).join('')}
 window.delRad=id=>{radList=radList.filter(r=>r.id!==id);writeJSON(KEYS.radium,radList);renderRadium()};
 
-/* Billing (Multi-Counter + Split Payment + Barcode Scan) */
+/* Billing */
 function renderBilling(){
   const q=($('#billSearch').value||'').toLowerCase();
   const list=stockList.filter(x=>!q||(x.name||'').toLowerCase().includes(q)||(x.code||'').toLowerCase().includes(q));
@@ -879,7 +878,6 @@ $('#saveBillBtn').onclick=()=>{
   const paidCash=mode==='split'?Number($('#billPaidCash').value||0):(mode==='cash'?Number($('#billPaid').value||0):0);
   const paidUpi=mode==='split'?Number($('#billPaidUpi').value||0):(mode==='upi'?Number($('#billPaid').value||0):0);
   const paid=paidCash+paidUpi,net=Math.max(0,sub-disc+labor),due=Math.max(0,net-paid);
-  // Multi-counter stock deduction & proportional split
   const perCounter={};
   billCart.forEach(c=>{const s=stockList.find(x=>x.id===c.stockId);if(s){s.qty=Math.max(0,s.qty-c.qty);pushToOnlineStock(s)}perCounter[c.counter||'c1']=(perCounter[c.counter||'c1']||0)+c.qty*c.rate});
   writeJSON(KEYS.stock,stockList);
@@ -892,7 +890,7 @@ $('#saveBillBtn').onclick=()=>{
 };
 function renderBillHistory(){$('#billHistoryList').innerHTML=billHistory.slice(0,10).map(b=>`<div class="list-row"><div><b>${esc(b.id)} • ${esc(b.cust)}</b><div class="hint">${esc(b.date)} • মোট ₹${b.net} • জমা ₹${b.paid} • বাকি ₹${b.due}</div></div><span class="badge">${b.due===0?'PAID':'DUE'}</span></div>`).join('')||'<div class="hint">কোনো বিল নেই</div>'}
 
-/* Barcode Camera / Gallery Scan & Print */
+/* Barcode */
 $('#billScanBtn').onclick=async()=>{
   if(!('BarcodeDetector' in window)){toast('কোড লিখে Enter দিন (এই ব্রাউজারে অটো স্ক্যান নেই)');return}
   try{billCamStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});$('#billCamVideo').srcObject=billCamStream;$('#billCamBox').classList.add('open');const det=new BarcodeDetector();const loop=setInterval(async()=>{if(!billCamStream){clearInterval(loop);return}try{const res=await det.detect($('#billCamVideo'));if(res.length){const code=res[0].rawValue.toLowerCase();const hit=stockList.find(x=>(x.code||'').toLowerCase()===code);if(hit){addStockToBill(hit.id);toast('স্ক্যান সফল: '+hit.name)}billCamStream.getTracks().forEach(t=>t.stop());billCamStream=null;$('#billCamBox').classList.remove('open');clearInterval(loop)}}catch(_){}},500)}catch(_){toast('ক্যামেরা চালু করা যায়নি')}
@@ -905,11 +903,11 @@ $('#bcSizeSelect').onchange=renderBarcodes;
 $('#printBarcodeBtn').onclick=()=>{document.body.classList.add('printing-barcode');window.print()};
 
 /* Online Stock */
-function renderOnlineStock(){$('#onlineStockGrid').innerHTML=onlineList.length?onlineList.map(o=>`<div class="stock-card">${o.image?`<img src="${o.image}" alt="">`:'<div style="height:122px;display:grid;place-items:center;background:#eef5fc">🌐</div>'}<div class="stock-body"><b>${esc(o.name)}</b><span class="badge green">LIVE • ৩ দিন হোল্ড</span><div class="hint">${esc(o.code||'')}</div></div></div>`).join(''):'<div class="hint">কোনো অনলাইন স্টক নেই</div>'}
+function renderOnlineStock(){$('#onlineStockGrid').innerHTML=onlineList.length?onlineList.map(o=>`<div class="stock-card">${o.image?`<img src="${o.image}" alt="">`:'<div style="height:122px;display:grid;place-items:center;background:#eef2ff">🌐</div>'}<div class="stock-body"><b>${esc(o.name)}</b><span class="badge green">LIVE • ৩ দিন হোল্ড</span><div class="hint">${esc(o.code||'')}</div></div></div>`).join(''):'<div class="hint">কোনো অনলাইন স্টক নেই</div>'}
 $('#syncOnlineNowBtn').onclick=()=>{stockList.forEach(pushToOnlineStock);renderOnlineStock();toast('সিঙ্ক সম্পন্ন')};
 $('#clearOnlineBtn').onclick=()=>{if(!confirm('সব মুছবেন?'))return;onlineList=[];writeJSON(KEYS.online,onlineList);renderOnlineStock()};
 
-/* Kena Khata (Wholesale Mahajan — isolated from main stock/accounts) */
+/* Ledger */
 $('#saveLedgerBtn').onclick=()=>{const name=$('#ldName').value.trim(),shop=$('#ldShop').value.trim(),due=Number($('#ldDue').value||0),f=$('#ldFile').files[0];if(!name||due<=0){toast('মহাজনের নাম ও বিল দিন');return}const save=(img)=>{ledgerList.unshift({id:Date.now(),name,shop,due,paid:0,image:img||'',date:isoToday()});$('#ldName').value='';$('#ldShop').value='';$('#ldDue').value='';$('#ldFile').value='';writeJSON(KEYS.ledger,ledgerList);renderLedger();toast('মহাজন বিল শুধু কেনা খাতায় সেভ হয়েছে')};if(f)readImage(f,save,500,.7);else save(null)};
 function renderLedger(){$('#ledgerList').innerHTML=ledgerList.map((x,i)=>`<div class="list-row">${x.image?`<img src="${x.image}" alt="">`:''}<div style="flex:1"><b>${esc(x.name)} (${esc(x.shop||'-')})</b><div class="hint">${esc(x.date||'')} • বাকি ₹${x.due} • পরিশোধ ₹${x.paid||0}</div></div><div class="actions-right"><button class="rsg-btn ok" onclick="payMahajan(${i})">পেমেন্ট করুন</button><button class="rsg-btn danger" onclick="delLedger(${i})">মুছুন</button></div></div>`).join('')||'<div class="hint">কোনো মহাজন বিল নেই</div>'}
 window.payMahajan=i=>{
@@ -925,7 +923,7 @@ window.payMahajan=i=>{
 };
 window.delLedger=i=>{ledgerList.splice(i,1);writeJSON(KEYS.ledger,ledgerList);renderLedger()};
 
-/* Expenses (Family 4 editable names + Shop daily/weekly/monthly/total) */
+/* Expenses */
 $('#editFamilyNamesBtn').onclick=()=>{const n=prompt('৪ জনের নাম কমা দিয়ে লিখুন:',familyNames.join(', '));if(!n)return;familyNames=n.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);while(familyNames.length<4)familyNames.push('সদস্য '+(familyNames.length+1));writeJSON(KEYS.family,familyNames);renderExpense()};
 $('#saveExpBtn').onclick=()=>{const note=$('#expNote').value.trim(),amt=Number($('#expAmt').value||0),who=$('#expWho').value,f=$('#expFile').files[0];if(!note||amt<=0){toast('বিবরণ ও টাকা দিন');return}const save=(img)=>{expenseList.unshift({id:Date.now(),type:currentExpenseType,who,note,amt,image:img||'',date:isoToday(),time:new Date().toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'})});$('#expNote').value='';$('#expAmt').value='';$('#expFile').value='';writeJSON(KEYS.expense,expenseList);renderExpense()};if(f)readImage(f,save,500,.7);else save(null)};
 function renderExpense(){
@@ -934,7 +932,7 @@ function renderExpense(){
   const rows=expenseList.filter(x=>x.type===currentExpenseType);
   const t=isoToday(),w=isoShift(-6),m=t.slice(0,7);
   const dSum=rows.filter(x=>x.date===t).reduce((s,x)=>s+x.amt,0),wSum=rows.filter(x=>x.date>=w).reduce((s,x)=>s+x.amt,0),mSum=rows.filter(x=>(x.date||'').startsWith(m)).reduce((s,x)=>s+x.amt,0),tot=rows.reduce((s,x)=>s+x.amt,0);
-  $('#expSummaryGrid').innerHTML=[['আজকের খরচ',dSum,'#0d9488'],['সপ্তাহের খরচ',wSum,'#7c3aed'],['মাসের খরচ',mSum,'#ea580c'],['মোট খরচ',tot,'#dc2626']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${v.toLocaleString('en-IN')}</b></div>`).join('');
+  $('#expSummaryGrid').innerHTML=[['আজকের খরচ',dSum,'#059669'],['সপ্তাহের খরচ',wSum,'#4f46e5'],['মাসের খরচ',mSum,'#d97706'],['মোট খরচ',tot,'#dc2626']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${v.toLocaleString('en-IN')}</b></div>`).join('');
   $('#expList').innerHTML=rows.map(x=>`<div class="list-row">${x.image?`<img src="${x.image}" alt="">`:''}<div style="flex:1"><b>${esc(x.note)}</b> <span class="badge">${esc(x.who||'')}</span><div class="hint">₹${x.amt} • ${esc(x.date)} ${esc(x.time||'')}</div></div><button class="rsg-btn danger" onclick="delExpense(${x.id})">মুছুন</button></div>`).join('')||'<div class="hint">কোনো খরচ নেই</div>';
 }
 window.delExpense=id=>{expenseList=expenseList.filter(x=>x.id!==id);writeJSON(KEYS.expense,expenseList);renderExpense()};
@@ -945,11 +943,11 @@ function renderProfit(){
   const totalSales=boardState.entries.filter(e=>e.type==='sale').reduce((s,e)=>s+Number(e.amount||0),0);
   const shopExp=expenseList.filter(x=>x.type==='দোকান খরচ').reduce((s,x)=>s+Number(x.amt||0),0);
   const homeExp=expenseList.filter(x=>x.type==='সংসার খরচ').reduce((s,x)=>s+Number(x.amt||0),0);
-  $('#profitSummaryGrid').innerHTML=[['মোট বিক্রি',totalSales,'#15803d'],['দোকান খরচ',shopExp,'#dc2626'],['স্টক ভ্যালু (কেনা)',boardState.stockBuy,'#0284c7'],['বিক্রি করলে মোট ক্যাশ',boardState.stockSell,'#0d9488']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${Number(v||0).toLocaleString('en-IN')}</b></div>`).join('');
+  $('#profitSummaryGrid').innerHTML=[['মোট বিক্রি',totalSales,'#059669'],['দোকান খরচ',shopExp,'#dc2626'],['স্টক ভ্যালু (কেনা)',boardState.stockBuy,'#4f46e5'],['বিক্রি করলে মোট ক্যাশ',boardState.stockSell,'#0f766e']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${Number(v||0).toLocaleString('en-IN')}</b></div>`).join('');
   $('#profitBreakdown').textContent=`সংসার খরচ: ₹${homeExp.toLocaleString('en-IN')} • মহাজন বকেয়া: ₹${ledgerList.reduce((s,x)=>s+Number(x.due||0),0).toLocaleString('en-IN')} • সম্ভাব্য স্টক লাভ: ₹${(boardState.stockSell-boardState.stockBuy).toLocaleString('en-IN')}`;
 }
 
-/* RSG APP Story / Post / Camera */
+/* RSG APP */
 $('#rsgCamOpenBtn').onclick=async()=>{try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('#rsgCamVideo').srcObject=camStream;$('#rsgCamBox').classList.add('open');$('#rsgCamSnapBtn').style.display='inline-block';$('#rsgCamCloseBtn').style.display='inline-block'}catch(_){toast('ক্যামেরা চালু করা যায়নি')}};
 $('#rsgCamCloseBtn').onclick=()=>{if(camStream)camStream.getTracks().forEach(t=>t.stop());$('#rsgCamBox').classList.remove('open');$('#rsgCamSnapBtn').style.display='none';$('#rsgCamCloseBtn').style.display='none'};
 $('#rsgCamSnapBtn').onclick=()=>{const v=$('#rsgCamVideo');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>{const f=new File([b],`rsg_cam_${Date.now()}.jpg`,{type:'image/jpeg'});const dt=new DataTransfer();dt.items.add(f);$('#rsgItemFile').files=dt.files;$('#rsgCamCloseBtn').click();toast('ছবি নেওয়া হয়েছে')},'image/jpeg',.82)};
@@ -974,7 +972,7 @@ $('#rsgResetDockBtn').onclick=()=>{dockItems=structuredClone(DEFAULT_DOCK);write
 
 function renderBanner(){const b=state.banner,el=$('#banner');$('#bannerTitle').textContent=b.title;$('#bannerSubtitle').textContent=b.subtitle;$('#bannerTagline').textContent=b.tagline;$('#bannerImage').src=b.image||'';el.classList.toggle('has-image',!!b.image);el.classList.toggle('no-image',!b.image);$('#bannerTitleInput').value=b.title;$('#bannerSubtitleInput').value=b.subtitle;$('#bannerTaglineInput').value=b.tagline;$('#bannerPreview').innerHTML=b.image?`<img src="${b.image}">`:'ছবির নমুনা'}
 function renderShortcuts(){const strip=$('#shortcutStrip');strip.innerHTML='';state.shortcuts.forEach(item=>{const card=document.createElement('article');card.className='shortcut-card';card.style.flexBasis=(item.size||state.design.tileWidth)+'px';card.style.minWidth=(item.size||state.design.tileWidth)+'px';card.style.height=(item.height||156)+'px';card.innerHTML=`<div class="shortcut-photo">${item.image?`<img src="${item.image}" alt="">`:esc(item.emoji||'🖼️')}</div><div class="shortcut-name">${esc(item.name)}</div>`;strip.append(card)})}
-function renderDesign(){const d=state.design,r=document.documentElement.style;r.setProperty('--page',d.page);r.setProperty('--card',d.card);r.setProperty('--ink',d.text);r.setProperty('--brand',d.brand);r.setProperty('--accent',d.accent||'#5b9fbd');r.setProperty('--dock',d.dock||'#ffffff');r.setProperty('--side',d.side||'#ffffff');r.setProperty('--line',d.line||'#e1e9f2');$('#pageColor').value=d.page;$('#cardColor').value=d.card;$('#textColor').value=d.text;$('#brandColor').value=d.brand;$('#accentColor').value=d.accent||'#5b9fbd';$('#dockColor').value=d.dock||'#ffffff';$('#sideColor').value=d.side||'#ffffff';$('#lineColor').value=d.line||'#e1e9f2';$('#bannerHeight').value=d.bannerHeight;$('#tileWidth').value=d.tileWidth;$('#bannerHeightValue').textContent=d.bannerHeight+' px';$('#tileWidthValue').textContent=d.tileWidth+' px';$('#banner').style.height=d.bannerHeight+'px'}
+function renderDesign(){const d=state.design,r=document.documentElement.style;r.setProperty('--page',d.page);r.setProperty('--card',d.card);r.setProperty('--ink',d.text);r.setProperty('--brand',d.brand);r.setProperty('--accent',d.accent||'#4f46e5');r.setProperty('--dock',d.dock||'#0f172a');r.setProperty('--side',d.side||'#0f172a');r.setProperty('--line',d.line||'#e2e8f0');$('#pageColor').value=d.page;$('#cardColor').value=d.card;$('#textColor').value=d.text;$('#brandColor').value=d.brand;$('#accentColor').value=d.accent||'#4f46e5';$('#dockColor').value=d.dock||'#0f172a';$('#sideColor').value=d.side||'#0f172a';$('#lineColor').value=d.line||'#e2e8f0';$('#bannerHeight').value=d.bannerHeight;$('#tileWidth').value=d.tileWidth;$('#bannerHeightValue').textContent=d.bannerHeight+' px';$('#tileWidthValue').textContent=d.tileWidth+' px';$('#banner').style.height=d.bannerHeight+'px'}
 function renderManager(){const box=$('#shortcutManager');box.innerHTML='';state.shortcuts.forEach((it,i)=>{const row=document.createElement('div');row.className='manager-item';row.innerHTML=`<div class="manager-thumb">${it.image?`<img src="${it.image}">`:esc(it.emoji||'🖼️')}</div><div><div class="manager-name">${esc(it.name)}</div></div><div class="manager-controls"><button onclick="editShortcut('${it.id}')">সম্পাদনা</button><button class="delete" onclick="delShortcut('${it.id}')">মুছুন</button></div>`;box.append(row)})}
 window.editShortcut=id=>{const item=state.shortcuts.find(x=>x.id===id);if(!item)return;$('#shortcutId').value=id;$('#shortcutName').value=item.name;$('#shortcutEmoji').value=item.emoji||'';pendingShortcutImage=item.image||null;$('#shortcutPreview').innerHTML=item.image?`<img src="${item.image}">`:'ছবির নমুনা';$('#deleteShortcut').style.display='inline-block';openModal('shortcutModal')};
 window.delShortcut=id=>{state.shortcuts=state.shortcuts.filter(x=>x.id!==id);persist();renderShortcuts();renderManager()};
