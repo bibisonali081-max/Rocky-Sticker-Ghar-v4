@@ -148,6 +148,22 @@ button{cursor:pointer}
 .memo-box{border:1.5px solid #cbd5e1;border-radius:14px;padding:13px;background:#fffbeb33}
 .memo-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
 .memo-table th,.memo-table td{border-bottom:1px solid #e2e8f0;padding:6px 5px;text-align:left}
+/* অরজিনাল হাতে লেখা বিল বুকের মতো লুক */
+.memo-box.real-memo{background:#fffdf5;border:2px solid #1e293b;border-radius:10px;padding:14px;box-shadow:0 6px 18px rgba(15,23,42,.08);position:relative}
+.memo-header{text-align:center;border-bottom:2px double #1e293b;padding-bottom:8px;margin-bottom:10px}
+.memo-header h2{margin:0;font-size:20px;color:#0f172a;letter-spacing:.3px}
+.memo-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;border-bottom:1px dashed #64748b;padding-bottom:6px;margin-bottom:8px}
+.memo-box.real-memo .memo-table{border:1px solid #475569;background:#fff}
+.memo-box.real-memo .memo-table th,.memo-box.real-memo .memo-table td{border:1px solid #94a3b8;padding:6px 5px}
+.memo-box.real-memo .memo-table th{background:#f1f5f9;font-size:12px}
+.memo-sign{display:flex;justify-content:space-between;margin-top:16px;padding-top:10px;border-top:1px dashed #64748b;font-size:11px;font-weight:700;color:#334155}
+/* কেনা খাতা কার্ড গ্রিড */
+.ledger-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.ledger-card{border:1px solid #cbd5e1;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,.05);display:flex;flex-direction:column}
+.ledger-card img{width:100%;height:120px;object-fit:cover;background:#eef2ff}
+.ledger-card-body{padding:11px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ledger-card-actions{display:flex;gap:6px;margin-top:auto;padding-top:8px}
+.ledger-card-actions button{flex:1;padding:6px 8px;font-size:12px}
 .table-wrap{width:100%;overflow-x:auto}
 .list-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#f8fafc;flex-wrap:wrap}
 .list-row img{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:0 0 54px}
@@ -362,15 +378,31 @@ button{cursor:pointer}
 
  <section class="page-view" id="billingPage">
   <div class="bill-3col">
-   <!-- বাম দিক: লাইভ হাতে লেখা বিল বুক -->
+   <!-- বাম দিক: অরজিনাল হাতে লেখা বিল বুক -->
    <div class="rsg-panel">
-    <div class="memo-box">
-     <div class="rsg-panel-head" style="margin-bottom:6px"><div><b>Rocky Sticker Ghar</b><div class="hint">শক্তিপুর হাই স্কুল মোড় • লাইভ বিল বুক</div></div><span class="badge" id="billStatusBadge">DUE</span></div>
-     <div class="hint" id="billLiveCust">কাস্টমার / গাড়ি: —</div>
-     <div id="billPlatePreview" style="margin-top:6px"></div>
-     <div class="table-wrap"><table class="memo-table"><thead><tr><th>আইটেম</th><th>Qty</th><th>Rate</th><th>Amt</th><th></th></tr></thead><tbody id="billItemsBody"></tbody></table></div>
-     <div class="rsg-card" style="cursor:default;margin-top:8px"><small>নেট / জমা / বাকি</small><b id="billSummaryText" style="font-size:17px">মোট ₹0 • বাকি ₹0</b></div>
-     <div class="actions-right no-print" style="margin-top:10px">
+    <div class="memo-box real-memo">
+     <div class="memo-header">
+      <h2>রকি স্টিকার ঘর (RSG)</h2>
+      <div class="hint">শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ • ক্যাশ মেমো</div>
+     </div>
+     <div class="memo-meta">
+      <span id="billLiveNo">বিল নং: #NEW</span>
+      <span id="billLiveDate">তারিখ: --</span>
+     </div>
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;font-weight:700">
+      <span id="billLiveCust">কাস্টমার / গাড়ি: —</span>
+      <span class="badge" id="billStatusBadge">DUE</span>
+     </div>
+     <div id="billPlatePreview" style="margin-bottom:6px"></div>
+     <div class="table-wrap">
+      <table class="memo-table">
+       <thead><tr><th>বিবরণ (স্টক / রেডিয়াম)</th><th>Qty</th><th>Rate</th><th>টাকা</th><th></th></tr></thead>
+       <tbody id="billItemsBody"></tbody>
+      </table>
+     </div>
+     <div style="margin-top:8px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-size:14px;font-weight:800;text-align:right" id="billSummaryText">মোট ₹0 • জমা ₹0 • বাকি ₹0</div>
+     <div class="memo-sign"><span>ক্রেতার স্বাক্ষর</span><span>বিক্রেতার স্বাক্ষর (RSG)</span></div>
+     <div class="actions-right no-print" style="margin-top:12px;justify-content:center">
       <button type="button" class="rsg-btn ok" id="saveBillBtn">পেইড ও সেভ</button>
       <button type="button" class="rsg-btn" id="printBillBtn">🖨 প্রিন্ট</button>
       <button type="button" class="rsg-btn light" id="clearBillBtn">খালি</button>
@@ -382,17 +414,10 @@ button{cursor:pointer}
     </div>
    </div>
 
-   <!-- মাঝখান: নরমাল স্টক + রেডিয়াম বিক্রি -->
+   <!-- মাঝখান: নরমাল স্টক + রেডিয়াম স্টক (সার্চসহ) -->
    <div class="rsg-panel" id="billCatalogWrap">
-    <div class="rsg-panel-head"><h3>স্টক ও রেডিয়াম ক্যাটালগ</h3>
-     <div class="actions-right">
-      <button type="button" class="rsg-btn" id="billScanBtn">📷 বারকোড স্ক্যান</button>
-      <input type="file" id="billGalleryScan" accept="image/*" style="display:none">
-      <button type="button" class="rsg-btn" id="billGalleryBtn">🖼 গ্যালারি</button>
-     </div>
-    </div>
-    <div class="camera-box" id="billCamBox"><video id="billCamVideo" playsinline autoplay muted></video><button type="button" class="rsg-btn danger" id="billCamStopBtn" style="width:100%;border-radius:0">ক্যামেরা বন্ধ করুন</button></div>
-    <input type="text" id="billSearch" class="rsg-field" placeholder="নাম বা বারকোড কোড লিখে Enter দিন...">
+    <div class="rsg-panel-head"><h3>স্টক ও রেডিয়াম ক্যাটালগ</h3></div>
+    <input type="text" id="billSearch" class="rsg-field" placeholder="মালের নাম বা বারকোড কোড লিখে সার্চ / Enter দিন..." style="margin-bottom:10px;border:1.5px solid #4f46e5;padding:9px 12px;border-radius:10px;width:100%">
     <div class="cat-chips">
      <button type="button" class="cat-chip active" id="billTabNormal" onclick="setBillTab('normal')">নরমাল স্টক</button>
      <button type="button" class="cat-chip" id="billTabRadium" onclick="setBillTab('radium')">রেডিয়াম বিক্রি (sq.in)</button>
@@ -405,13 +430,22 @@ button{cursor:pointer}
       <label class="rsg-field">লম্বা (inch)<input type="number" id="billRadH" min="0" value="6"></label>
       <label class="rsg-field">রেট / sq.in<input type="number" id="billRadRate" min="0" step="0.1" value="3.5"></label>
      </div>
-     <div class="actions-right"><button type="button" class="rsg-btn primary" id="addRadToBillBtn">+ বিলে রেডিয়াম যোগ করুন</button></div>
+     <div class="actions-right"><button type="button" class="rsg-btn primary" id="addRadToBillBtn" style="width:100%">+ বিলে রেডিয়াম যোগ করুন</button></div>
     </div>
    </div>
 
-   <!-- ডান দিক: কাস্টমার, নম্বর প্লেট ছবি ও পেমেন্ট কন্ট্রোল -->
+   <!-- ডান দিক: বারকোড স্ক্যানার + কাস্টমার ও পেমেন্ট -->
    <div class="rsg-panel" id="billControlWrap">
-    <h3 style="margin:0 0 10px">কাস্টমার ও পেমেন্ট</h3>
+    <h3 style="margin:0 0 10px">স্ক্যানার ও বিল কন্ট্রোল</h3>
+    <div class="actions-right" style="margin-bottom:10px">
+     <button type="button" class="rsg-btn primary" id="billScanBtn" style="flex:1">📷 বারকোড স্ক্যান</button>
+     <input type="file" id="billGalleryScan" accept="image/*" style="display:none">
+     <button type="button" class="rsg-btn" id="billGalleryBtn" style="flex:1">🖼 গ্যালারি</button>
+    </div>
+    <div class="camera-box" id="billCamBox" style="margin-bottom:10px">
+     <video id="billCamVideo" playsinline autoplay muted></video>
+     <button type="button" class="rsg-btn danger" id="billCamStopBtn" style="width:100%;border-radius:0">ক্যামেরা বন্ধ করুন</button>
+    </div>
     <label class="rsg-field">কাস্টমার নাম / গাড়ি নম্বর<input type="text" id="billCust" placeholder="WB-57 বা নাম"></label>
     <label class="rsg-field">নম্বর প্লেট ছবি তুলুন (সেভ থাকবে)<input type="file" id="billPlateFile" accept="image/*" capture="environment"></label>
     <label class="rsg-field">পেমেন্ট মাধ্যম<select id="billPayMode"><option value="cash">নগদ (Cash)</option><option value="upi">অনলাইন (UPI)</option><option value="split">নগদ + UPI ভাগ</option></select></label>
@@ -473,14 +507,16 @@ button{cursor:pointer}
    <div class="rsg-grid-4">
     <label class="rsg-field" id="expWhoWrap">কে / মেশিন / ধরন<select id="expWho"></select></label>
     <label class="rsg-field">কোন অ্যাকাউন্ট থেকে খরচ?<select id="expAccount"></select></label>
-    <label class="rsg-field">বিবরণ<input type="text" id="expNote" placeholder="কালি, পেপার, চা বা বাজার"></label>
+    <label class="rsg-field">বিবরণ (নিচে ক্লিক করুন বা লিখুন)
+     <input type="text" id="expNote" placeholder="কালি, পেপার, চা বা বাজার">
+     <div class="cat-chips" id="expQuickChips" style="margin-top:6px;margin-bottom:0"></div>
+    </label>
     <label class="rsg-field">টাকা (₹)<input type="number" id="expAmt" min="0"></label>
    </div>
    <div class="rsg-grid-2">
     <label class="rsg-field">ছবি (ক্যামেরা/গ্যালারি)<input type="file" id="expFile" accept="image/*" capture="environment"></label>
     <div style="align-self:end"><button type="button" class="rsg-btn primary" id="saveExpBtn">খরচ যোগ ও অ্যাকাউন্ট মাইনাস</button></div>
    </div>
-   <div class="cat-chips" id="expQuickChips" style="margin-top:10px"></div>
    <div class="rsg-grid-4" id="expSummaryGrid" style="margin-top:12px"></div>
    <div id="expList" style="margin-top:12px"></div>
   </div>
@@ -686,7 +722,7 @@ let expenseList=readJSON(KEYS.expense,[]);
 let billHistory=readJSON(KEYS.bills,[]);
 let feedItems=readJSON(KEYS.feed,[]);
 let pushQueue=readJSON(KEYS.queue,[]);
-let billCart=[],editStockId=null,currentExpenseType='সংসার খরচ',stockViewMode='entry',showBuyPrice=false,activeCatFilter='all',billPlateImage='';
+let billCart=[],editStockId=null,editLedgerIndex=-1,currentExpenseType='সংসার খরচ',stockViewMode='entry',showBuyPrice=false,activeCatFilter='all',billPlateImage='';
 let pendingBannerImage=null,pendingShortcutImage=null,camStream=null,billCamStream=null,fbRuntime={ready:false,mode:'none'};
 
 function loadState(){try{const v=JSON.parse(localStorage.getItem(KEYS.dash));return v?{...structuredClone(defaultState),...v,banner:{...defaultState.banner,...v.banner},design:{...defaultState.design,...v.design},shortcuts:Array.isArray(v.shortcuts)?v.shortcuts:defaultState.shortcuts}:structuredClone(defaultState)}catch(_){return structuredClone(defaultState)}}
@@ -945,7 +981,7 @@ $('#saveRadBtn').onclick=()=>{const name=$('#radName').value.trim();if(!name){to
 function renderRadium(){calcRadArea();$('#radStockGrid').innerHTML=radList.map(r=>`<div class="stock-card">${r.image?`<img src="${r.image}" alt="">`:'<div style="height:112px;display:grid;place-items:center;background:#e0e7ff;font-size:30px">🧻</div>'}<div class="stock-body"><b>${esc(r.name)}</b><div class="hint">${r.sqIn} sq.in • বিক্রি ₹${r.sellRate||3.5}/sq.in</div><div class="stock-ops"><button style="background:#fee2e2;color:#b91c1c" onclick="delRad('${r.id}')">মুছুন</button></div></div></div>`).join('')}
 window.delRad=id=>{radList=radList.filter(r=>r.id!==id);writeJSON(KEYS.radium,radList);renderRadium()};
 
-/* Billing (3-col + Radium + Plate photo + Camera Scan) */
+/* Billing (3-col + Real Cash Memo + Radium + Plate photo + Camera Scan) */
 window.setBillTab=t=>{
   $('#billTabNormal').classList.toggle('active',t==='normal');
   $('#billTabRadium').classList.toggle('active',t==='radium');
@@ -970,6 +1006,8 @@ $('#addRadToBillBtn').onclick=()=>{
 };
 window.addStockToBill=id=>{const it=stockList.find(x=>x.id===id);if(!it)return;const ex=billCart.find(c=>c.stockId===id);if(ex)ex.qty+=1;else billCart.push({name:it.name,qty:1,rate:Number(it.sell||0),stockId:it.id,counter:it.counter||'c1'});renderBillMemo()};
 function renderBillMemo(){
+  if($('#billLiveNo')) $('#billLiveNo').textContent = 'বিল নং: #' + (billHistory.length + 101);
+  if($('#billLiveDate')) $('#billLiveDate').textContent = 'তারিখ: ' + isoToday();
   $('#billItemsBody').innerHTML=billCart.map((c,i)=>`<tr><td>${esc(c.name)}</td><td>${c.qty}</td><td>${c.rate}</td><td>${Math.round(c.qty*c.rate)}</td><td><button onclick="remBillItem(${i})">✕</button></td></tr>`).join('');
   const sub=Math.round(billCart.reduce((s,c)=>s+c.qty*c.rate,0)),disc=Number($('#billDisc').value||0),labor=Number($('#billLabor').value||0);
   const mode=$('#billPayMode').value;
@@ -1032,13 +1070,53 @@ function renderOnlineStock(){$('#onlineStockGrid').innerHTML=onlineList.length?o
 $('#syncOnlineNowBtn').onclick=()=>{stockList.forEach(pushToOnlineStock);renderOnlineStock();toast('সিঙ্ক সম্পন্ন')};
 $('#clearOnlineBtn').onclick=()=>{if(!confirm('সব মুছবেন?'))return;onlineList=[];writeJSON(KEYS.online,onlineList);renderOnlineStock()};
 
-/* Ledger (Mahajan — isolated, real deduction on pay) */
-$('#saveLedgerBtn').onclick=()=>{const name=$('#ldName').value.trim(),phone=$('#ldPhone').value.trim(),shop=$('#ldShop').value.trim(),due=Number($('#ldDue').value||0),f=$('#ldFile').files[0];if(!name||due<=0){toast('মহাজনের নাম ও বিল দিন');return}const save=(img)=>{ledgerList.unshift({id:Date.now(),name,phone,shop,due,paid:0,image:img||'',date:isoToday()});$('#ldName').value='';$('#ldPhone').value='';$('#ldShop').value='';$('#ldDue').value='';$('#ldFile').value='';writeJSON(KEYS.ledger,ledgerList);renderLedger();toast('মহাজন বিল শুধু কেনা খাতায় সেভ হয়েছে (ডাবল কাউন্ট হবে না)')};if(f)readImage(f,save,500,.7);else save(null)};
+/* Ledger (Mahajan — card grid, edit, confirm delete, real deduction on pay) */
+$('#saveLedgerBtn').onclick=()=>{
+  const name=$('#ldName').value.trim(),phone=$('#ldPhone').value.trim(),shop=$('#ldShop').value.trim(),due=Number($('#ldDue').value||0),f=$('#ldFile').files[0];
+  if(!name||due<=0){toast('মহাজনের নাম ও বিল দিন');return}
+  const save=(img)=>{
+    if(editLedgerIndex>=0 && ledgerList[editLedgerIndex]){
+      const prev=ledgerList[editLedgerIndex];
+      ledgerList[editLedgerIndex]={...prev,name,phone,shop,due,image:img||prev.image||''};
+      editLedgerIndex=-1;
+      $('#saveLedgerBtn').textContent='মহাজন বিল যোগ';
+      toast('মহাজনের তথ্য আপডেট হয়েছে');
+    }else{
+      ledgerList.unshift({id:Date.now(),name,phone,shop,due,paid:0,image:img||'',date:isoToday()});
+      toast('মহাজন বিল শুধু কেনা খাতায় সেভ হয়েছে (ডাবল কাউন্ট হবে না)');
+    }
+    $('#ldName').value='';$('#ldPhone').value='';$('#ldShop').value='';$('#ldDue').value='';$('#ldFile').value='';
+    writeJSON(KEYS.ledger,ledgerList);renderLedger();
+  };
+  if(f)readImage(f,save,500,.7);else save(null);
+};
 function renderLedger(){
   const totDue=ledgerList.reduce((s,x)=>s+Number(x.due||0),0),totPaid=ledgerList.reduce((s,x)=>s+Number(x.paid||0),0);
   $('#ledgerSummaryGrid').innerHTML=[['মোট বকেয়া (মহাজন পাবে)',totDue,'#dc2626'],['মোট পরিশোধ করা হয়েছে',totPaid,'#059669'],['মোট মহাজন বিল',totDue+totPaid,'#4f46e5']].map(([l,v,c])=>`<div class="rsg-card" style="border-left-color:${c};cursor:default"><small>${l}</small><b>₹${v.toLocaleString('en-IN')}</b></div>`).join('');
-  $('#ledgerList').innerHTML=ledgerList.map((x,i)=>`<div class="list-row">${x.image?`<img src="${x.image}" alt="">`:''}<div style="flex:1"><b>${esc(x.name)} ${x.phone?`• ${esc(x.phone)}`:''}</b><div class="hint">${esc(x.shop||'-')} • ${esc(x.date||'')} • বাকি ₹${x.due} • পরিশোধ ₹${x.paid||0}</div></div><div class="actions-right"><button class="rsg-btn ok" onclick="payMahajan(${i})">পেমেন্ট করুন</button><button class="rsg-btn danger" onclick="delLedger(${i})">মুছুন</button></div></div>`).join('')||'<div class="hint">কোনো মহাজন বিল নেই</div>';
+  $('#ledgerList').className='ledger-grid';
+  $('#ledgerList').innerHTML=ledgerList.map((x,i)=>`
+    <div class="ledger-card">
+      ${x.image?`<img src="${x.image}" alt="">`:'<div style="height:100px;display:grid;place-items:center;background:#e0e7ff;font-size:32px">🏪</div>'}
+      <div class="ledger-card-body">
+        <b>${esc(x.name)}</b>
+        <div class="hint">${x.phone?`📞 ${esc(x.phone)} • `:''}${esc(x.shop||'-')}</div>
+        <div class="hint">তারিখ: ${esc(x.date||'')}</div>
+        <div style="font-size:13px;font-weight:700;color:#b91c1c">বাকি: ₹${x.due} <span style="color:#059669">• পরিশোধ: ₹${x.paid||0}</span></div>
+        <div class="ledger-card-actions">
+          <button class="rsg-btn ok" onclick="payMahajan(${i})">পেমেন্ট</button>
+          <button class="rsg-btn warn" onclick="editLedger(${i})">✏️ এডিট</button>
+          <button class="rsg-btn danger" onclick="delLedger(${i})">🗑 মুছুন</button>
+        </div>
+      </div>
+    </div>`).join('')||'<div class="hint">কোনো মহাজন বিল নেই</div>';
 }
+window.editLedger=i=>{
+  const x=ledgerList[i];if(!x)return;
+  editLedgerIndex=i;
+  $('#ldName').value=x.name||'';$('#ldPhone').value=x.phone||'';$('#ldShop').value=x.shop||'';$('#ldDue').value=x.due||0;
+  $('#saveLedgerBtn').textContent='আপডেট সংরক্ষণ করুন';
+  toast('মহাজনের তথ্য উপরে এসেছে, পরিবর্তন করে সেভ করুন');
+};
 window.payMahajan=i=>{
   const x=ledgerList[i];if(!x)return;
   const pay=Number(prompt(`পেমেন্ট টাকা (বাকি ₹${x.due}):`,x.due)??0);if(pay<=0)return;
@@ -1048,9 +1126,13 @@ window.payMahajan=i=>{
   boardState.entries.unshift({type:'expense',from,to:from,channel:'cash',amount:pay,note:`মহাজন পেমেন্ট: ${x.name}`,date:isoToday()});
   writeJSON(KEYS.board,boardState);writeJSON(KEYS.ledger,ledgerList);renderLedger();toast('পেমেন্ট সেভ ও নির্বাচিত অ্যাকাউন্ট থেকে মাইনাস হয়েছে');
 };
-window.delLedger=i=>{ledgerList.splice(i,1);writeJSON(KEYS.ledger,ledgerList);renderLedger()};
+window.delLedger=i=>{
+  const x=ledgerList[i];if(!x)return;
+  if(!confirm(`আপনি কি নিশ্চিতভাবে "${x.name}"-এর হিসাব মুছে ফেলতে চান?`))return;
+  ledgerList.splice(i,1);writeJSON(KEYS.ledger,ledgerList);renderLedger();toast('মহাজন বিল মুছে ফেলা হয়েছে');
+};
 
-/* Expenses (Real account deduction + machine tracking + quick chips) */
+/* Expenses (Real account deduction + machine tracking + quick chips inside বিবরণ) */
 const SHOP_EXP_OPTS=['বাইক স্টিকার মেশিন','চাবি কাটিং মেশিন','জেরক্স / প্রিন্ট মেশিন','লেমিনেশন মেশিন','পাঞ্চিং নাম্বার প্লেট','চা / নাস্তা','বিদ্যুৎ বিল','দোকান ভাড়া','অন্যান্য'];
 const HOME_QUICK_CHIPS=['বাজার','রেশন','ওষুধ','বিদ্যুৎ বিল','গ্যাস','যাতায়াত','স্কুল/টিউশন'];
 $('#editFamilyNamesBtn').onclick=()=>{const n=prompt('৪ জনের নাম কমা দিয়ে লিখুন:',familyNames.join(', '));if(!n)return;familyNames=n.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);while(familyNames.length<4)familyNames.push('সদস্য '+(familyNames.length+1));writeJSON(KEYS.family,familyNames);renderExpense()};
